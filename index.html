@@ -7,10 +7,14 @@
   <meta name="description" content="Free starter kits and a hand-picked list of tools for turning an idea into a small business, with Claude, ChatGPT or whatever AI agent you already use.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://concepcion.ai/">
+  <link rel="alternate" hreflang="en" href="https://concepcion.ai/">
+  <link rel="alternate" hreflang="es" href="https://concepcion.ai/es/">
+  <link rel="alternate" hreflang="x-default" href="https://concepcion.ai/">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for AI agents">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Concepción">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:title" content="Concepción">
   <meta property="og:description" content="From napkin spark to paying customer, with the AI you already use.">
   <meta property="og:url" content="https://concepcion.ai/">
@@ -38,7 +42,7 @@
   <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <script>(()=>{try{const t=localStorage.getItem('concepcion-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}})()</script>
+  <script>(()=>{try{const s=localStorage,d=document.documentElement,t=s.getItem('concepcion-theme'),l=s.getItem('concepcion-lang');if(t==='light'||t==='dark')d.dataset.theme=t;const{pathname:p,search:q,hash:h}=location,n=(navigator.languages||[navigator.language]).find(x=>/^(es|en)\b/i.test(x));if((p==='/'||p==='/index.html')&&!/[?&]lang=en\b/.test(q)&&(l==='es'||l!=='en'&&/^es/i.test(n)))location.replace('/es/'+q+h)}catch{}})()</script>
   <link rel="preload" href="/fonts/fraunces-latin-2.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/jakarta-latin-4.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css">
@@ -57,7 +61,11 @@
       <a class="nav-extra" href="#story">Story</a>
       <a href="#openness">Why open</a>
     </nav>
-    <button type="button" class="button quiet" id="open-kit" hidden>Launch Kit <span class="count" data-kit-count>0</span></button>
+    <button type="button" class="button quiet" id="open-kit" hidden><span><span class="kit-word">Launch </span>Kit</span> <span class="count" data-kit-count>0</span></button>
+    <div class="langs" role="group" aria-label="Language">
+      <span lang="en" aria-current="page">EN<span class="sr">, English</span></span>
+      <a href="/es/" hreflang="es" lang="es" data-lang-pick="es">ES<span class="sr">, español</span></a>
+    </div>
     <button type="button" class="theme-toggle" id="theme-toggle" hidden><span class="theme-glyph" aria-hidden="true"></span><span><span data-theme-label>Dark</span><span class="theme-word"> mode</span></span></button>
   </header>
 
@@ -133,10 +141,10 @@ Ground rules:
         <svg class="ship" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><path class="hull" d="M3 27h42l-6 12c-9 3-21 3-30 0z"/><path class="sail" d="M12 7c8 3 8 13 0 17zM25 2c11 4 11 17 0 22z"/><path class="mast" d="M11 5v22M24 0v27M37 13v14"/></svg>
         <ol class="ports">
           <li><button type="button" class="port" data-stage="conceive" aria-pressed="false"><span class="buoy" aria-hidden="true">01</span><span class="port-name">Conceive</span><span class="port-summary">Research it, test it on real people, write the one-page spec.</span></button></li>
-          <li><button type="button" class="port" data-stage="make" aria-pressed="false"><span class="buoy" aria-hidden="true">02</span><span class="port-name">Make &amp; Source</span><span class="port-summary">Have your AI draw it, then find a printer or a factory to make it.</span></button></li>
+          <li><button type="button" class="port" data-stage="make" aria-pressed="false"><span class="buoy" aria-hidden="true">02</span><span class="port-name">Make &amp; Source</span><span class="port-summary">Have your AI draw it, then line up a printer, factory or maker.</span></button></li>
           <li><button type="button" class="port" data-stage="ship" aria-pressed="false"><span class="buoy" aria-hidden="true">03</span><span class="port-name">Ship the Site</span><span class="port-summary">Get a domain, a page and a shop window online.</span></button></li>
           <li><button type="button" class="port" data-stage="money" aria-pressed="false"><span class="buoy" aria-hidden="true">04</span><span class="port-name">Take Money</span><span class="port-summary">Set up checkout, sales tax and invoices.</span></button></li>
-          <li><button type="button" class="port" data-stage="humans" aria-pressed="false"><span class="buoy" aria-hidden="true">05</span><span class="port-name">Loop in Humans</span><span class="port-summary">Hire makers, answer email, get on calendars.</span></button></li>
+          <li><button type="button" class="port" data-stage="humans" aria-pressed="false"><span class="buoy" aria-hidden="true">05</span><span class="port-name">Run &amp; Delegate</span><span class="port-summary">Answer customer email, book calls, keep an agent inbox, and hand off errands or specialist jobs.</span></button></li>
           <li><button type="button" class="port" data-stage="grow" aria-pressed="false"><span class="buoy" aria-hidden="true">06</span><span class="port-name">Reach &amp; Grow</span><span class="port-summary">See what works, follow up, and find the next customer.</span></button></li>
         </ol>
       </div>

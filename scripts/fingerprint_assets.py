@@ -36,7 +36,8 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 HASH_LEN = 8
 MAX_JS_PASSES = 6
-STABLE_PATHS = frozenset({"catalog.json", "llms.txt", "llms-full.txt", "SKILL.md"})
+AGENT_FILES = ("catalog.json", "llms.txt", "llms-full.txt", "SKILL.md")
+STABLE_PATHS = frozenset(f"{folder}{name}" for folder in ("", "es/") for name in AGENT_FILES)
 
 FINGERPRINTED_LINK_RELS = frozenset(
     {
@@ -207,9 +208,9 @@ def _replace_attr_value(tag_text: str, attr_name: str, new_value: str) -> str:
 
 
 def stamp_html_files(site_root: Path) -> int:
-    """Stamp local asset URLs in all top-level ``*.html`` files."""
+    """Stamp local asset URLs in every ``*.html`` file, in any language folder."""
     count = 0
-    for html_path in sorted(site_root.glob("*.html")):
+    for html_path in sorted(site_root.rglob("*.html")):
         original = html_path.read_text(encoding="utf-8")
 
         def _replace_tag(match: re.Match[str], base: Path = html_path.parent) -> str:

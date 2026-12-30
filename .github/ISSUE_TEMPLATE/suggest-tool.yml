@@ -29,7 +29,7 @@ body:
     attributes:
       label: Main stage
       description: A guess is fine.
-      options: [Not sure, 01 Conceive, 02 Make & Source, 03 Ship the Site, 04 Take Money, 05 Loop in Humans, 06 Reach & Grow, Several]
+      options: [Not sure, 01 Conceive, 02 Make & Source, 03 Ship the Site, 04 Take Money, 05 Run & Delegate, 06 Reach & Grow, Several]
   - type: textarea
     id: why
     attributes:

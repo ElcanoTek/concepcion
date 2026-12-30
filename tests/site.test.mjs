@@ -7,13 +7,16 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { after, before, describe, it } from 'node:test';
 
+const PAGES = ['index.html', 'es/index.html', '404.html'];
+const AGENT_FILES = ['', 'es/'].flatMap((folder) => ['catalog.json', 'llms.txt', 'llms-full.txt', 'SKILL.md'].map((name) => folder + name));
+
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (name) => readFileSync(join(root, name), 'utf8');
 const hash = (file) => createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 8);
 
 describe('page references', () => {
   it('resolve to real files and ids', () => {
-    for (const page of ['index.html', '404.html']) {
+    for (const page of PAGES) {
       const html = read(page);
       const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
       assert.equal(new Set(ids).size, ids.length, `${page} has duplicate ids`);
@@ -30,23 +33,25 @@ describe('page references', () => {
 
   it('use only real ARIA attributes, so a misspelled one cannot pass unnoticed', () => {
     const real = new Set(['label', 'labelledby', 'describedby', 'controls', 'hidden', 'pressed', 'selected', 'live', 'expanded', 'current', 'modal']);
-    for (const file of ['index.html', '404.html', 'src/app.js']) {
+    for (const file of [...PAGES, 'src/app.js']) {
       for (const [, name] of read(file).matchAll(/\baria-([a-z]+)/g)) assert.ok(real.has(name), `${file}: aria-${name}`);
     }
-    const html = read('index.html');
-    const sections = html.match(/<(section|dialog)\b[^>]*>/g);
-    for (const tag of sections) assert.match(tag, /aria-labelledby="/, tag);
+    for (const page of ['index.html', 'es/index.html']) {
+      for (const tag of read(page).match(/<(section|dialog)\b[^>]*>/g)) assert.match(tag, /aria-labelledby="/, `${page}: ${tag}`);
+    }
   });
 
   it('every id that app.js looks up exists', () => {
-    const html = read('index.html');
-    for (const [, id] of read('src/app.js').matchAll(/\$\('([^']+)'\)/g)) assert.ok(html.includes(`id="${id}"`), id);
+    for (const page of ['index.html', 'es/index.html']) {
+      const html = read(page);
+      for (const [, id] of read('src/app.js').matchAll(/\$\('([^']+)'\)/g)) assert.ok(html.includes(`id="${id}"`), `${page}: ${id}`);
+    }
   });
 });
 
 describe('sitemap', () => {
-  it('lists the page and every agent file', () => {
-    for (const path of ['', 'llms.txt', 'llms-full.txt', 'catalog.json', 'SKILL.md']) assert.ok(read('sitemap.xml').includes(`<loc>https://concepcion.ai/${path}</loc>`), path);
+  it('lists both pages and every agent file', () => {
+    for (const path of ['', 'es/', ...AGENT_FILES]) assert.ok(read('sitemap.xml').includes(`<loc>https://concepcion.ai/${path}</loc>`), path);
   });
 });
 
@@ -62,51 +67,55 @@ describe('layout safeguards', () => {
 });
 
 describe('metadata', () => {
-  const html = read('index.html');
-  const metas = [...html.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"/g)];
-  const meta = (name) => {
-    const found = metas.filter((m) => m[1] === name);
-    assert.equal(found.length, 1, `${name} should appear once`);
-    assert.ok(found[0][2].trim(), `${name} is empty`);
-    return found[0][2];
-  };
-  const image = 'https://concepcion.ai/og-image.png';
+  for (const { page, url, locale, image, file } of [
+    { page: 'index.html', url: 'https://concepcion.ai/', locale: 'en_US', image: 'https://concepcion.ai/og-image.png', file: 'og-image.png' },
+    { page: 'es/index.html', url: 'https://concepcion.ai/es/', locale: 'es_ES', image: 'https://concepcion.ai/es/og-image.png', file: 'es/og-image.png' },
+  ]) describe(page, () => {
+    const html = read(page);
+    const metas = [...html.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"/g)];
+    const meta = (name) => {
+      const found = metas.filter((m) => m[1] === name);
+      assert.equal(found.length, 1, `${name} should appear once`);
+      assert.ok(found[0][2].trim(), `${name} is empty`);
+      return found[0][2];
+    };
 
-  it('has a complete Open Graph card', () => {
-    assert.equal(meta('og:type'), 'website');
-    assert.equal(meta('og:site_name'), 'Concepción');
-    assert.equal(meta('og:locale'), 'en_US');
-    assert.equal(meta('og:url'), 'https://concepcion.ai/');
-    assert.equal(meta('og:image'), image);
-    assert.equal(meta('og:image:secure_url'), image);
-    assert.equal(meta('og:image:type'), 'image/png');
-    for (const name of ['og:title', 'og:description', 'og:image:alt']) meta(name);
-    const png = readFileSync(join(root, 'og-image.png'));
-    assert.equal(png.subarray(1, 4).toString(), 'PNG');
-    assert.equal(meta('og:image:width'), String(png.readUInt32BE(16)));
-    assert.equal(meta('og:image:height'), String(png.readUInt32BE(20)));
-  });
+    it('has a complete Open Graph card', () => {
+      assert.equal(meta('og:type'), 'website');
+      assert.equal(meta('og:site_name'), 'Concepción');
+      assert.equal(meta('og:locale'), locale);
+      assert.equal(meta('og:url'), url);
+      assert.equal(meta('og:image'), image);
+      assert.equal(meta('og:image:secure_url'), image);
+      assert.equal(meta('og:image:type'), 'image/png');
+      for (const name of ['og:title', 'og:description', 'og:image:alt']) meta(name);
+      const png = readFileSync(join(root, file));
+      assert.equal(png.subarray(1, 4).toString(), 'PNG');
+      assert.equal(meta('og:image:width'), String(png.readUInt32BE(16)));
+      assert.equal(meta('og:image:height'), String(png.readUInt32BE(20)));
+    });
 
-  it('has a complete Twitter card that agrees with Open Graph', () => {
-    assert.equal(meta('twitter:card'), 'summary_large_image');
-    assert.equal(meta('twitter:image'), image);
-    for (const name of ['title', 'description', 'image:alt']) assert.equal(meta(`twitter:${name}`), meta(`og:${name}`), name);
-  });
+    it('has a complete Twitter card that agrees with Open Graph', () => {
+      assert.equal(meta('twitter:card'), 'summary_large_image');
+      assert.equal(meta('twitter:image'), image);
+      for (const name of ['title', 'description', 'image:alt']) assert.equal(meta(`twitter:${name}`), meta(`og:${name}`), name);
+    });
 
-  it('has search, app and canonical tags', () => {
-    assert.equal(meta('robots'), 'index, follow, max-image-preview:large');
-    assert.equal(meta('color-scheme'), 'light dark');
-    assert.equal(meta('apple-mobile-web-app-capable'), 'yes');
-    assert.equal(meta('apple-mobile-web-app-title'), 'Concepción');
-    assert.equal(meta('application-name'), 'Concepción');
-    assert.equal(meta('format-detection'), 'telephone=no');
-    assert.ok(meta('description').length <= 170);
-    assert.ok(html.includes('<link rel="canonical" href="https://concepcion.ai/">'));
-    assert.match(read('404.html'), /<meta name="robots" content="noindex">/);
+    it('has search, app and canonical tags', () => {
+      assert.equal(meta('robots'), 'index, follow, max-image-preview:large');
+      assert.equal(meta('color-scheme'), 'light dark');
+      assert.equal(meta('apple-mobile-web-app-capable'), 'yes');
+      assert.equal(meta('apple-mobile-web-app-title'), 'Concepción');
+      assert.equal(meta('application-name'), 'Concepción');
+      assert.equal(meta('format-detection'), 'telephone=no');
+      assert.ok(meta('description').length <= 170);
+      assert.ok(html.includes(`<link rel="canonical" href="${url}">`));
+      assert.match(read('404.html'), /<meta name="robots" content="noindex">/);
+    });
   });
 
   it('fills the screen but never blocks pinch-zoom', () => {
-    for (const page of ['index.html', '404.html']) {
+    for (const page of PAGES) {
       const viewport = read(page).match(/<meta name="viewport" content="([^"]+)"/)[1];
       assert.match(viewport, /viewport-fit=cover/);
       assert.doesNotMatch(viewport, /user-scalable|maximum-scale/);
@@ -115,7 +124,7 @@ describe('metadata', () => {
 
   it('uses the same theme colors in the CSS, meta tags, manifest and script', () => {
     const [, light, dark] = read('src/styles.css').match(/--paper: light-dark\((#\w{6}), (#\w{6})\)/);
-    for (const page of ['index.html', '404.html']) {
+    for (const page of PAGES) {
       assert.ok(read(page).includes(`content="${light}" media="(prefers-color-scheme: light)"`), page);
       assert.ok(read(page).includes(`content="${dark}" media="(prefers-color-scheme: dark)"`), page);
     }
@@ -172,12 +181,16 @@ describe('staged site', () => {
   const staged = (name) => readFileSync(join(site, name), 'utf8');
 
   it('fingerprints CSS, JS, fonts, icons, manifest and the social card', () => {
-    const html = staged('index.html');
-    for (const file of ['src/styles.css', 'src/app.js', 'fonts/fonts.css', 'fonts/fraunces-latin-2.woff2', 'site.webmanifest',
-      'favicon.svg', 'favicon.ico', 'favicon-32x32.png', 'apple-touch-icon.png', 'og-image.png']) {
-      assert.ok(html.includes(`/${file}?v=${hash(join(site, file))}"`), file);
+    for (const [page, card] of [['index.html', 'og-image.png'], ['es/index.html', 'es/og-image.png']]) {
+      const html = staged(page);
+      for (const file of ['src/styles.css', 'src/app.js', 'fonts/fonts.css', 'fonts/fraunces-latin-2.woff2', 'site.webmanifest',
+        'favicon.svg', 'favicon.ico', 'favicon-32x32.png', 'apple-touch-icon.png', card]) {
+        assert.ok(html.includes(`/${file}?v=${hash(join(site, file))}"`), `${page}: ${file}`);
+      }
     }
-    assert.ok(staged('src/app.js').includes(`'./kit.js?v=${hash(join(site, 'src/kit.js'))}'`));
+    for (const [file, module] of [['app.js', 'kit.js'], ['app.js', 'i18n.js'], ['kit.js', 'i18n.js']]) {
+      assert.ok(staged(`src/${file}`).includes(`'./${module}?v=${hash(join(site, 'src', module))}'`), `${file} imports ${module}`);
+    }
     assert.ok(staged('site.webmanifest').includes(`/icon-512.png?v=${hash(join(site, 'icon-512.png'))}`));
     const fonts = [...staged('fonts/fonts.css').matchAll(/url\(\.\/([^?)]+)\?v=(\w{8})\)/g)];
     assert.equal(fonts.length, read('fonts/fonts.css').match(/url\(/g).length);
@@ -185,11 +198,11 @@ describe('staged site', () => {
   });
 
   it('keeps the agent endpoints unhashed and byte-identical', () => {
-    for (const file of ['catalog.json', 'llms.txt', 'llms-full.txt', 'SKILL.md']) {
+    for (const file of AGENT_FILES) {
       assert.equal(staged(file), read(file), file);
-      for (const page of ['index.html', 'src/app.js']) assert.ok(!staged(page).includes(`${file}?v=`), `${file} in ${page}`);
+      for (const page of ['index.html', 'es/index.html', 'src/app.js', 'src/i18n.js']) assert.ok(!staged(page).includes(`${file}?v=`), `${file} in ${page}`);
     }
-    assert.ok(staged('src/app.js').includes("fetch('/catalog.json')"));
+    assert.ok(staged('src/app.js').includes("fetch(lang === 'es' ? '/es/catalog.json' : '/catalog.json')"));
   });
 
   it('publishes no project files', () => {

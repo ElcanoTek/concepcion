@@ -214,7 +214,7 @@ Gives your agent a real Chromium browser—useful as a catch-all MCP when a serv
 
 ### 02 Make & Source
 
-Have your AI draw it, then find a printer or a factory to make it.
+Have your AI draw it, then line up a printer, factory or maker.
 
 #### Printful
 
@@ -340,9 +340,9 @@ Payment links, invoices and, for digital goods that qualify, sales tax handled f
 - Caution: Begin in a sandbox, so no real money moves while you learn. Managed Payments is for eligible digital products only. It does not cover tax on physical goods or services.
 - Note: With Managed Payments, Stripe handles sales tax and VAT in 80-plus countries. In December 2026 that cost 6.4% + $0.30 on a US card, against 2.9% + $0.30 without it. The older @stripe/mcp npm package is deprecated, so use the hosted server.
 
-### 05 Loop in Humans
+### 05 Run & Delegate
 
-Hire makers, answer email, get on calendars.
+Answer customer email, book calls, keep an agent inbox, and hand off errands or specialist jobs.
 
 #### Google Workspace
 

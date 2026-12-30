@@ -1,19 +1,24 @@
-// Wires the page to /catalog.json. Catalog text only ever reaches the page
-// through textContent, and links only through safeUrl().
+// Wires the page to its catalog. Catalog text only ever reaches the page
+// through textContent, and links only through safeUrl(). The words are in i18n.js.
 import {
   ANY, DEFAULT_HARNESS, MAX_IDEA_LENGTH, buildAgentPrompt, buildChecklist, buildKitPrompt,
   buildMcpConfig, buildToolRequest, connectionFor, describeMcp, filterTools,
-  normalizeSelection, safeUrl, selectedTools,
+  languageUrl, normalizeSelection, safeUrl, selectedTools,
 } from './kit.js';
+import { stringsFor } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const KIT_KEY = 'concepcion-kit';
 const THEME_KEY = 'concepcion-theme';
+const LANG_KEY = 'concepcion-lang';
 const SUGGEST_URL = 'https://github.com/ElcanoTek/concepcion/issues/new?template=suggest-tool.yml';
+const lang = document.documentElement.lang === 'es' ? 'es' : 'en';
+const t = stringsFor(lang).ui;
 
 const store = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
-  set(key, value) { try { localStorage.setItem(key, value); } catch { /* private mode */ } },
+  /** Report whether it was really saved. Private modes and full disks can refuse. */
+  set(key, value) { try { localStorage.setItem(key, value); return true; } catch { return false; } },
 };
 
 /** Build an element. Children are nodes or plain text, never markup. */
@@ -59,15 +64,13 @@ async function copyText(source, button, message) {
   } catch {
     if (source.id === 'agent-prompt') expandPrompt(true);
     const how = matchMedia('(pointer: coarse)').matches
-      ? 'touch and hold the highlighted text, then tap Copy' : 'press Ctrl+C, or ⌘C on a Mac';
-    announce(selectText(source)
-      ? `Your browser blocked the copy. The text is selected, so ${how}.`
-      : 'Your browser blocked the copy. Select the text yourself, then copy it.', 12000);
+      ? t.copyByTouch : t.copyByKeyboard;
+    announce(selectText(source) ? t.copyBlockedSelected(how) : t.copyBlocked, 12000);
     return;
   }
   const label = button.dataset.label ?? button.textContent;
   button.dataset.label = label;
-  button.textContent = 'Copied';
+  button.textContent = t.copied;
   setTimeout(() => {
     if (button.dataset.label === label) { button.textContent = label; delete button.dataset.label; }
   }, 1800);
@@ -83,8 +86,8 @@ function setUpTheme() {
   const current = () => root.dataset.theme ?? (system.matches ? 'dark' : 'light');
   const paint = () => {
     const dark = current() === 'dark';
-    button.querySelector('[data-theme-label]').textContent = dark ? 'Light' : 'Dark';
-    button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    button.querySelector('[data-theme-label]').textContent = dark ? t.themeLight : t.themeDark;
+    button.title = dark ? t.toLight : t.toDark;
     if (root.dataset.theme) {
       for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = dark ? '#0A1122' : '#FAF7F1';
     }
@@ -97,6 +100,29 @@ function setUpTheme() {
   system.addEventListener('change', paint);
   button.hidden = false;
   paint();
+}
+
+/* Language. The switcher is two plain links. This remembers the choice, and keeps your place. */
+
+function setUpLanguage() {
+  // "/?lang=en" is the way past the Spanish redirect when nothing can be saved.
+  if (lang === 'en' && new URLSearchParams(location.search).get('lang') === 'en') store.set(LANG_KEY, 'en');
+  for (const link of document.querySelectorAll('[data-lang-pick]')) {
+    const path = link.getAttribute('href');
+    const pick = (event) => {
+      const choice = link.dataset.langPick;
+      const saved = store.set(LANG_KEY, choice);
+      const target = languageUrl(path, location, choice === 'en' && !saved);
+      link.href = target;
+      // A new tab or window opens the link itself.
+      const { button, ctrlKey, metaKey, shiftKey, altKey } = event;
+      if (button !== 0 || ctrlKey || metaKey || shiftKey || altKey) return;
+      event.preventDefault();
+      location.replace(target); // so Back never lands on a page that redirects
+    };
+    link.addEventListener('click', pick);
+    link.addEventListener('auxclick', pick);
+  }
 }
 
 /* Pills: a row of toggle buttons where exactly one is pressed */
@@ -121,12 +147,12 @@ const fillSelect = (select, options) => select.replaceChildren(
 function expandPrompt(open) {
   $('agent-prompt').classList.toggle('expanded', open);
   $('expand-prompt').setAttribute('aria-expanded', String(open));
-  $('expand-prompt').textContent = open ? 'Show less' : 'Read full prompt';
+  $('expand-prompt').textContent = open ? t.showLess : t.readPrompt;
 }
 
 function setUpWorkbench() {
   $('copy-prompt').addEventListener('click', (event) => {
-    copyText($('agent-prompt'), event.currentTarget, 'Copied. Paste it into a new chat with your AI.');
+    copyText($('agent-prompt'), event.currentTarget, t.copiedPrompt);
   });
   $('expand-prompt').addEventListener('click', () => expandPrompt(!$('agent-prompt').classList.contains('expanded')));
   $('copy-prompt').hidden = false;
@@ -137,7 +163,7 @@ function setUpAgents(harnesses, selected, onHarness) {
   const groups = [[$('harness-pills'), harnesses.filter((h) => h.primary)], [$('harness-more'), harnesses.filter((h) => !h.primary)]];
   const show = (id) => {
     for (const [container] of groups) pressPill(container, id);
-    $('agent-prompt').textContent = buildAgentPrompt(id);
+    $('agent-prompt').textContent = buildAgentPrompt(id, lang);
   };
   for (const [container, options] of groups) renderPills(container, options, selected, (id) => { show(id); onHarness(id); });
   show(selected);
@@ -147,12 +173,12 @@ function setUpAgents(harnesses, selected, onHarness) {
 }
 
 function start(catalog) {
-  const anyAgent = { id: ANY, name: 'Any Agent' };
+  const anyAgent = { id: ANY, name: t.anyAgent };
   const stageOf = new Map(catalog.stages.map((s) => [s.id, s]));
   const formatOf = new Map(catalog.formats.map((f) => [f.id, f]));
   const connectionOf = new Map(catalog.connections.map((c) => [c.id, c]));
   const harnessOf = new Map(catalog.harnesses.map((h) => [h.id, h]));
-  const toolOf = new Map(catalog.tools.map((t) => [t.id, t]));
+  const toolOf = new Map(catalog.tools.map((tool) => [tool.id, tool]));
 
   const filters = { stage: 'all', format: 'all', harness: 'all', query: '' };
   const kit = loadKit();
@@ -171,8 +197,6 @@ function start(catalog) {
     };
   }
 
-  const count = (n) => `${n} tool${n === 1 ? '' : 's'}`;
-
   /* Directory */
 
   const fact = (term, detail) => detail && el('div', {}, el('dt', {}, term), el('dd', {}, detail));
@@ -180,8 +204,8 @@ function start(catalog) {
   function toolCard(tool) {
     const stage = stageOf.get(tool.stage);
     const format = formatOf.get(tool.format);
-    const request = buildToolRequest(tool);
-    const text = request && el('pre', { class: 'prompt', tabindex: '0', 'aria-label': `Setup request for ${tool.name}` }, request);
+    const request = buildToolRequest(tool, lang);
+    const text = request && el('pre', { class: 'prompt', tabindex: '0', 'aria-label': t.requestLabel(tool.name) }, request);
 
     const bySponsor = tool.maker === catalog.sponsor.name;
 
@@ -191,49 +215,49 @@ function start(catalog) {
       el('p', { class: 'badges' },
         el('span', { class: `badge format-${tool.format}` }, format.name),
         el('span', { class: 'badge' }, tool.price),
-        bySponsor && el('span', { class: 'badge badge-sponsor' }, `By ${catalog.sponsor.name}`)),
+        bySponsor && el('span', { class: 'badge badge-sponsor' }, t.bySponsor(catalog.sponsor.name))),
       el('p', { class: 'blurb' }, tool.blurb),
       tool.caution && el('p', { class: 'caution' }, tool.caution),
       el('p', { class: 'connection' }),
       el('details', { class: 'more' },
-        el('summary', {}, 'Setup details', el('span', { class: 'sr' }, ` for ${tool.name}`)),
+        el('summary', {}, t.setupDetails, el('span', { class: 'sr' }, t.setupDetailsFor(tool.name))),
         el('dl', { class: 'facts' },
-          fact('You need', `${tool.needs}.`),
-          fact('Type', `${format.term}, by ${tool.maker}`),
-          fact('License', tool.license),
-          tool.harnesses.length > 0 && fact('Connects directly to', tool.harnesses.map((h) => harnessOf.get(h).name).join(', ')),
-          fact('Good to know', tool.note)),
+          fact(t.youNeed, `${tool.needs}.`),
+          fact(t.type, t.typeBy(format.term, tool.maker)),
+          fact(t.license, tool.license),
+          tool.harnesses.length > 0 && fact(t.connectsTo, tool.harnesses.map((h) => harnessOf.get(h).name).join(', ')),
+          fact(t.goodToKnow, tool.note)),
         text,
         text && el('button', {
-          type: 'button', class: 'link', 'aria-label': `Copy setup request for ${tool.name}`,
-          onclick: (event) => copyText(text, event.currentTarget, 'Copied. Paste it into your AI, and it should explain the permissions before you connect.'),
-        }, 'Copy setup request')),
+          type: 'button', class: 'link', 'aria-label': t.copyRequestFor(tool.name),
+          onclick: (event) => copyText(text, event.currentTarget, t.copiedRequest),
+        }, t.copyRequest)),
       el('div', { class: 'tool-actions' },
         el('button', {
           type: 'button', class: 'button add', 'aria-pressed': 'false', onclick: () => toggleTool(tool.id),
         }),
-        externalLink(tool.url, 'Official page', { 'aria-label': `Official page for ${tool.name}` })));
+        externalLink(tool.url, t.officialPage, { 'aria-label': t.officialPageFor(tool.name) })));
   }
 
   const cards = new Map(catalog.tools.map((tool) => [tool.id, toolCard(tool)]));
   const starters = catalog.tools.filter((tool) => tool.starter);
-  const empty = el('li', { class: 'empty', hidden: true }, 'Nothing aboard matches that. If it is something your AI can make, like a logo or a QR code, just ask it. Otherwise try fewer words, or ',
-    externalLink(SUGGEST_URL, 'suggest a tool we should carry'), '.');
+  const empty = el('li', { class: 'empty', hidden: true }, t.emptyBefore,
+    externalLink(SUGGEST_URL, t.emptyLink), '.');
 
   function applyFilters() {
     const total = catalog.tools.length;
     const filtering = Object.values(filters).some((v) => v !== 'all' && v.trim() !== '');
     const found = filtering || showAll ? filterTools(catalog, filters) : starters;
-    const visible = new Set(found.map((t) => t.id));
+    const visible = new Set(found.map((tool) => tool.id));
     // Best match first in a search, catalog order otherwise.
-    const order = [...found, ...catalog.tools.filter((t) => !visible.has(t.id))].map((t) => cards.get(t.id));
+    const order = [...found, ...catalog.tools.filter((tool) => !visible.has(tool.id))].map((tool) => cards.get(tool.id));
     if (order.some((card, i) => $('tools').children[i] !== card)) $('tools').replaceChildren(...order, empty);
     for (const [id, card] of cards) card.hidden = !visible.has(id);
     empty.hidden = visible.size > 0;
-    if (filtering) $('result-count').textContent = `Showing ${visible.size} of ${total} tools.`;
-    else $('result-count').textContent = showAll ? `Showing all ${total} tools.` : `${visible.size} good places to start, out of ${total} tools.`;
+    if (filtering) $('result-count').textContent = t.showing(visible.size, total);
+    else $('result-count').textContent = showAll ? t.showingAll(total) : t.showingStarters(visible.size, total);
     $('show-all').hidden = filtering;
-    $('show-all').textContent = showAll ? `Show only the ${starters.length} starter picks` : `Show all ${total} tools`;
+    $('show-all').textContent = showAll ? t.onlyStarters(starters.length) : t.showAll(total);
     $('clear-filters').hidden = !filtering;
     $('stage').value = filters.stage;
     $('harness').value = filters.harness;
@@ -246,9 +270,9 @@ function start(catalog) {
 
   function setUpDirectory() {
     const all = (name) => ({ id: 'all', name });
-    fillSelect($('stage'), [all('All stages'), ...catalog.stages.map((s) => ({ id: s.id, name: `${s.number} ${s.name}` }))]);
-    fillSelect($('harness'), [all('All agents'), ...catalog.harnesses]);
-    renderPills($('format-pills'), [all('All'), ...catalog.formats], 'all', (id) => { filters.format = id; applyFilters(); });
+    fillSelect($('stage'), [all(t.allStages), ...catalog.stages.map((s) => ({ id: s.id, name: `${s.number} ${s.name}` }))]);
+    fillSelect($('harness'), [all(t.allAgents), ...catalog.harnesses]);
+    renderPills($('format-pills'), [all(t.all), ...catalog.formats], 'all', (id) => { filters.format = id; applyFilters(); });
     $('q').addEventListener('input', () => { filters.query = $('q').value; applyFilters(); });
     $('stage').addEventListener('change', () => { filters.stage = $('stage').value; applyFilters(); });
     $('harness').addEventListener('change', () => { filters.harness = $('harness').value; applyFilters(); });
@@ -273,7 +297,7 @@ function start(catalog) {
       showAll = !showAll;
       applyFilters();
       // Move to the first newly shown card, or back to the top when the list shrinks.
-      const next = showAll ? cards.get(catalog.tools.find((t) => !t.starter).id).querySelector('h3') : $('manifest-title');
+      const next = showAll ? cards.get(catalog.tools.find((tool) => !tool.starter).id).querySelector('h3') : $('manifest-title');
       next.focus();
     });
     $('filters').hidden = false;
@@ -286,48 +310,48 @@ function start(catalog) {
 
   function kitCard(fieldKit, index) {
     const parts = fieldKit.tools.map((id) => {
-      const t = toolOf.get(id);
+      const tool = toolOf.get(id);
       return el('li', {},
-        el('strong', {}, t.name),
-        t.maker === catalog.sponsor.name && ' ',
-        t.maker === catalog.sponsor.name && el('span', { class: 'badge badge-sponsor' }, `By ${catalog.sponsor.name}`),
-        fieldKit.optional.includes(id) && ' (optional)',
+        el('strong', {}, tool.name),
+        tool.maker === catalog.sponsor.name && ' ',
+        tool.maker === catalog.sponsor.name && el('span', { class: 'badge badge-sponsor' }, t.bySponsor(catalog.sponsor.name)),
+        fieldKit.optional.includes(id) && t.optional,
         `: ${fieldKit.toolRoles[id]}.`);
     });
-    const followUp = fieldKit.followUpPrompt && el('pre', { class: 'prompt', tabindex: '0', 'aria-label': 'Weekly follow-up prompt' }, fieldKit.followUpPrompt);
+    const followUp = fieldKit.followUpPrompt && el('pre', { class: 'prompt', tabindex: '0', 'aria-label': t.followUpLabel }, fieldKit.followUpPrompt);
     return el('article', { class: index === 0 ? 'kit featured' : 'kit', 'data-kit': fieldKit.id },
       el('div', { class: 'kit-lid' },
-        el('p', { class: 'kit-number' }, `Kit ${fieldKit.number}`),
+        el('p', { class: 'kit-number' }, t.kitNumber(fieldKit.number)),
         el('h3', {}, fieldKit.name),
         el('p', { class: 'kit-pitch' }, fieldKit.pitch),
         el('p', { class: 'kit-note' }, fieldKit.note)),
       el('div', { class: 'kit-body' },
-        el('h4', {}, 'This Saturday'),
-        el('p', { class: 'saturday' }, fieldKit.saturday, el('small', {}, 'About two hours. No new accounts.')),
+        el('h4', {}, t.thisSaturday),
+        el('p', { class: 'saturday' }, fieldKit.saturday, el('small', {}, t.saturdayNote)),
         el('dl', { class: 'facts' },
-          fact('Cash before the first sale', fieldKit.cashBeforeFirstSale),
-          fact('Hands-on time', fieldKit.handsOnTime),
-          fact('Calendar time', fieldKit.calendarTime)),
+          fact(t.cash, fieldKit.cashBeforeFirstSale),
+          fact(t.handsOn, fieldKit.handsOnTime),
+          fact(t.calendar, fieldKit.calendarTime)),
         el('button', {
-          type: 'button', class: 'button primary', 'aria-label': `Start this kit: ${fieldKit.name}`,
+          type: 'button', class: 'button primary', 'aria-label': t.startKitNamed(fieldKit.name),
           onclick: () => { openKit(); loadFieldKit(fieldKit.id); },
-        }, 'Start this kit'),
+        }, t.startKit),
         el('details', { class: 'more', open: wide && index === 0 },
-          el('summary', {}, 'See what is inside', el('span', { class: 'sr' }, ` ${fieldKit.name}`)),
-          el('h4', {}, 'In the box'),
+          el('summary', {}, t.seeInside, el('span', { class: 'sr' }, ` ${fieldKit.name}`)),
+          el('h4', {}, t.inTheBox),
           el('ul', { class: 'parts' }, ...parts),
-          el('h4', {}, 'Assembly, after Saturday'),
+          el('h4', {}, t.assembly),
           el('ol', { class: 'steps' }, ...fieldKit.steps.map((step) => el('li', {}, step))),
-          followUp && el('h4', {}, 'Your weekly follow-up prompt'),
+          followUp && el('h4', {}, t.followUpTitle),
           followUp,
           followUp && el('button', {
             type: 'button', class: 'link',
-            onclick: (event) => copyText(followUp, event.currentTarget, 'Copied. Save it with your Friday reminder, and paste it into your AI each week.'),
-          }, 'Copy follow-up prompt'),
+            onclick: (event) => copyText(followUp, event.currentTarget, t.copiedFollowUp),
+          }, t.copyFollowUp),
           el('dl', { class: 'facts' },
-            fact('Your job', fieldKit.humanJob),
-            fact('It works when', fieldKit.firstProof),
-            fact('Check first', fieldKit.legalNote)))));
+            fact(t.yourJob, fieldKit.humanJob),
+            fact(t.worksWhen, fieldKit.firstProof),
+            fact(t.checkFirst, fieldKit.legalNote)))));
   }
 
   /* Launch Kit */
@@ -338,7 +362,7 @@ function start(catalog) {
     if (!kit.ids.length) kit.fieldKitId = null;
     previous = null;
     renderKit();
-    announce(`${toolOf.get(id).name} ${removing ? 'removed' : 'added'}. ${count(kit.ids.length)} in your kit.`);
+    announce((removing ? t.removed : t.added)(toolOf.get(id).name, t.toolCount(kit.ids.length)));
   }
 
   function loadFieldKit(id) {
@@ -348,7 +372,7 @@ function start(catalog) {
     kit.fieldKitId = fieldKit?.id ?? null;
     tab = 'prompt';
     renderKit();
-    if (fieldKit) announce(`${fieldKit.name} loaded with ${count(kit.ids.length)}.`);
+    if (fieldKit) announce(t.kitLoaded(fieldKit.name, t.toolCount(kit.ids.length)));
   }
 
   function renderKit() {
@@ -361,19 +385,19 @@ function start(catalog) {
       const button = card.querySelector('.add');
       card.classList.toggle('chosen', on);
       button.setAttribute('aria-pressed', String(on));
-      const label = on ? 'In your kit' : 'Add to kit';
+      const label = on ? t.inKit : t.addToKit;
       button.textContent = label;
       button.setAttribute('aria-label', `${label}: ${toolOf.get(id).name}`);
       const state = connectionFor(toolOf.get(id), kit.harness);
       const line = card.querySelector('.connection');
       line.dataset.state = state;
       line.textContent = state === 'direct' && kit.harness !== ANY
-        ? `${connectionOf.get(state).name} to ${harnessOf.get(kit.harness).name}` : connectionOf.get(state).name;
+        ? t.connectedTo(connectionOf.get(state).name, harnessOf.get(kit.harness).name) : connectionOf.get(state).name;
     }
 
     document.querySelector('[data-kit-count]').textContent = n;
-    document.querySelector('[data-kit-summary]').textContent = `${count(n)} selected`;
-    document.querySelector('[data-kit-names]').textContent = tools.map((t) => t.name).join(', ');
+    document.querySelector('[data-kit-summary]').textContent = t.selected(n);
+    document.querySelector('[data-kit-names]').textContent = tools.map((tool) => tool.name).join(', ');
     $('kitbar').hidden = n === 0;
     document.body.classList.toggle('has-kit', n > 0);
 
@@ -383,18 +407,18 @@ function start(catalog) {
     $('empty-kit').hidden = n === 0;
     const loaded = catalog.fieldKits.find((k) => k.id === kit.fieldKitId);
     $('kit-loaded').hidden = !(previous && loaded);
-    if (loaded) $('kit-loaded').firstElementChild.textContent = `${loaded.name} replaced the tools you had picked.`;
+    if (loaded) $('kit-loaded').firstElementChild.textContent = t.kitReplaced(loaded.name);
 
     $('picked').replaceChildren(...(n
       ? tools.map((tool, i) => el('li', {}, tool.name, el('button', {
-        type: 'button', 'aria-label': `Remove ${tool.name}`,
+        type: 'button', 'aria-label': t.remove(tool.name),
         onclick: () => {
           toggleTool(tool.id);
           const left = $('picked').querySelectorAll('button');
           (left[i] ?? left[i - 1] ?? $('close-kit')).focus();
         },
       }, '×')))
-      : [el('li', { class: 'none' }, 'Empty so far. Add tools from the directory, or start from a Field Kit above.')]));
+      : [el('li', { class: 'none' }, t.kitEmpty)]));
     renderOutput();
   }
 
@@ -404,27 +428,26 @@ function start(catalog) {
       const config = buildMcpConfig(catalog, kit.ids, kit.harness);
       const chat = known?.kind === 'chat';
       return {
-        label: chat ? 'Copy server addresses' : 'Copy MCP config',
-        note: describeMcp(config, known),
+        label: chat ? t.copyAddresses : t.copyConfig,
+        note: describeMcp(config, known, lang),
         text: config.text,
         copied: chat || kit.harness === 'fleet'
-          ? 'Copied. Add these one at a time, and read what each one asks for.'
-          : `Copied. Paste it into your agent’s MCP config file, ${config.file}.`,
+          ? t.copiedAddresses : t.copiedConfig(config.file),
       };
     }
     if (tab === 'checklist') {
       return {
-        label: 'Copy checklist',
-        note: 'This one is for you, rather than your AI.',
+        label: t.copyChecklist,
+        note: t.checklistNote,
         text: buildChecklist(catalog, kit).map((item) => `[ ] ${item}`).join('\n'),
-        copied: 'Copied. Save it in your notes.',
+        copied: t.copiedChecklist,
       };
     }
     return {
-      label: 'Copy setup prompt',
-      note: 'Paste this into a new chat with your AI. It tells the AI to ask before it installs or spends anything.',
+      label: t.copySetup,
+      note: t.setupNote,
       text: buildKitPrompt(catalog, kit),
-      copied: 'Copied. Paste it into a new chat with your AI.',
+      copied: t.copiedPrompt,
     };
   }
 
@@ -451,7 +474,7 @@ function start(catalog) {
 
   function setUpKit(harnesses) {
     fillSelect($('kit-harness'), harnesses);
-    fillSelect($('kit-preset'), [{ id: '', name: 'None' }, ...catalog.fieldKits]);
+    fillSelect($('kit-preset'), [{ id: '', name: t.none }, ...catalog.fieldKits]);
     $('open-kit').addEventListener('click', openKit);
     $('kitbar-open').addEventListener('click', openKit);
     $('close-kit').addEventListener('click', () => $('kit-dialog').close());
@@ -467,14 +490,14 @@ function start(catalog) {
       Object.assign(kit, previous);
       previous = null;
       renderKit();
-      announce('Your earlier picks are back.');
+      announce(t.picksBack);
       $('kit-preset').focus();
     });
     $('empty-kit').addEventListener('click', () => {
       Object.assign(kit, { ids: [], fieldKitId: null });
       previous = null;
       renderKit();
-      announce('Kit emptied.');
+      announce(t.kitEmptied);
       $('kit-preset').focus();
     });
     $('copy-kit').addEventListener('click', (event) => copyText($('output-text'), event.currentTarget, output().copied));
@@ -503,18 +526,19 @@ function start(catalog) {
 }
 
 setUpTheme();
+setUpLanguage();
 setUpWorkbench();
 try {
-  const response = await fetch('/catalog.json');
+  const response = await fetch(lang === 'es' ? '/es/catalog.json' : '/catalog.json');
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   start(await response.json());
 } catch (error) {
   console.error('Could not load the catalog', error);
-  const plainText = () => el('a', { href: '/llms-full.txt' }, 'the plain-text version');
+  const plainText = () => el('a', { href: lang === 'es' ? '/es/llms-full.txt' : '/llms-full.txt' }, t.plainText);
   for (const port of document.querySelectorAll('.port')) port.disabled = true;
-  $('tools').replaceChildren(el('li', { class: 'empty' }, 'The directory did not load. Refresh to try again, or read ', plainText(), '.'));
-  $('kit-grid').replaceChildren(el('p', { class: 'notice' }, 'The Field Kits did not load. Refresh to try again, or read ', plainText(), '.'));
-  announce('The directory and Field Kits did not load. Refresh the page to try again.', 12000);
+  $('tools').replaceChildren(el('li', { class: 'empty' }, t.loadFailedTools, plainText(), '.'));
+  $('kit-grid').replaceChildren(el('p', { class: 'notice' }, t.loadFailedKits, plainText(), '.'));
+  announce(t.loadFailed, 12000);
 }
 // The directory changes the page height, so honor a #section link once it is in place.
 if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();

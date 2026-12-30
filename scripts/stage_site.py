@@ -21,9 +21,10 @@ ROOT = Path(__file__).resolve().parent.parent
 FILES = (
     "index.html", "404.html", "robots.txt", "sitemap.xml", "site.webmanifest", "_headers",
     "catalog.json", "llms.txt", "llms-full.txt", "SKILL.md",
+    "es/index.html", "es/catalog.json", "es/llms.txt", "es/llms-full.txt", "es/SKILL.md", "es/og-image.png",
     "favicon.svg", "favicon.ico", "favicon-32x32.png", "apple-touch-icon.png",
     "icon-192.png", "icon-512.png", "og-image.png",
-    "src/styles.css", "src/app.js", "src/kit.js", "fonts/fonts.css", "fonts/OFL-NOTICES.txt",
+    "src/styles.css", "src/app.js", "src/kit.js", "src/i18n.js", "fonts/fonts.css", "fonts/OFL-NOTICES.txt",
 )
 
 

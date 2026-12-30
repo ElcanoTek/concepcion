@@ -39,6 +39,7 @@ jobs:
       - name: Test before deploy
         run: |
           python3 scripts/sync_agent_files.py --check
+          python3 scripts/check_prompt_injection.py
           node --test tests/*.test.mjs
 
       # Copies the public files and runs fingerprint_assets.py. Fails if any file is missing.

@@ -90,7 +90,7 @@ describe('catalog', () => {
       assert.doesNotMatch(read(file), /Made by Elcano\b|Elcano OSS|profitable B2B|stay out of the directory/, file);
     }
     assert.doesNotMatch(catalog.sponsor.disclosure, /profitable|B2B|left out/i);
-    assert.match(read('src/app.js'), /badge-sponsor[\s\S]*By \$\{catalog\.sponsor\.name\}/);
+    assert.match(read('src/app.js'), /badge-sponsor[\s\S]*t\.bySponsor\(catalog\.sponsor\.name\)/);
   });
 
   it('carries exactly the 18 tools we chose, stage by stage', () => {
@@ -107,7 +107,8 @@ describe('catalog', () => {
 
   it('leaves out what an agent can make, and what an established company already covers', () => {
     const cut = /firecrawl|tally|anthropic skills|figma|canva|\bpolar\b|mercury|shopkeeper|\bresend\b|cal\.com|\bbuffer\b|mailerlite|posthog|marketing skills|\bfaire\b/i;
-    for (const file of ['src/data/catalog.json', 'llms.txt', 'llms-full.txt', 'SKILL.md', 'index.html', 'README.md', 'src/kit.js']) {
+    for (const file of ['src/data/catalog.json', 'llms.txt', 'llms-full.txt', 'SKILL.md', 'index.html', 'README.md', 'src/kit.js', 'src/i18n.js',
+      'src/data/catalog.es.json', 'es/llms.txt', 'es/llms-full.txt', 'es/SKILL.md', 'es/index.html']) {
       assert.equal(read(file).match(cut)?.[0], undefined, file);
     }
     assert.ok(!catalog.tools.some((t) => t.id === 'stripe-managed'), 'Managed Payments lives on the Stripe card');
