@@ -6,11 +6,11 @@ import { describe, it } from 'node:test';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (name) => readFileSync(`${root}/${name}`, 'utf8');
-const HTML = ['index.html', '404.html'];
-const JS = ['src/app.js', 'src/kit.js'];
+const HTML = ['index.html', 'es/index.html', '404.html'];
+const JS = ['src/app.js', 'src/kit.js', 'src/i18n.js'];
 const CSS = ['src/styles.css', 'fonts/fonts.css'];
-const AGENT = ['catalog.json', 'llms.txt', 'llms-full.txt', 'SKILL.md'];
-const PUBLIC = [...HTML, ...JS, ...CSS, ...AGENT, 'src/data/catalog.json', 'site.webmanifest', 'favicon.svg', 'robots.txt', 'sitemap.xml', '_headers'];
+const AGENT = ['', 'es/'].flatMap((folder) => ['catalog.json', 'llms.txt', 'llms-full.txt', 'SKILL.md'].map((name) => folder + name));
+const PUBLIC = [...HTML, ...JS, ...CSS, ...AGENT, 'src/data/catalog.json', 'src/data/catalog.es.json', 'site.webmanifest', 'favicon.svg', 'robots.txt', 'sitemap.xml', '_headers'];
 const tags = (html, name) => html.match(new RegExp(`<${name}\\b[^>]*>`, 'gi')) ?? [];
 const attr = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`, 'i'))?.[1];
 const isLocal = (url) => /^\/(?!\/)/.test(url);
@@ -20,7 +20,11 @@ describe('no third-party runtime assets', () => {
     it(`${file} loads only local files`, () => {
       const html = read(file);
       for (const link of tags(html, 'link')) {
-        if (attr(link, 'rel') === 'canonical') continue;
+        // These name our own address and are never fetched.
+        if (attr(link, 'rel') === 'canonical' || attr(link, 'hreflang')) {
+          assert.match(attr(link, 'href'), /^https:\/\/concepcion\.ai\/(es\/)?$/, link);
+          continue;
+        }
         assert.ok(isLocal(attr(link, 'href')), link);
       }
       for (const name of ['script', 'img', 'source', 'video', 'audio', 'use', 'image']) {
@@ -44,7 +48,7 @@ describe('no third-party runtime assets', () => {
   it('JS fetches only the local catalog and imports only local modules', () => {
     for (const file of JS) {
       const js = read(file);
-      for (const [, arg] of js.matchAll(/\bfetch\(([^)]*)\)/g)) assert.equal(arg, "'/catalog.json'", file);
+      for (const [, arg] of js.matchAll(/\bfetch\(([^)]*)\)/g)) assert.equal(arg, "lang === 'es' ? '/es/catalog.json' : '/catalog.json'", file);
       for (const [, from] of js.matchAll(/\b(?:from|import)\s*\(?\s*'([^']+)'/g)) assert.match(from, /^\.\//, file);
       assert.doesNotMatch(js, /XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts/, file);
     }
@@ -82,13 +86,16 @@ describe('no injection routes', () => {
         }
       } else if (value && typeof value === 'object') Object.values(value).forEach(walk);
     };
-    const catalog = JSON.parse(read('catalog.json'));
-    walk(catalog);
-    for (const tool of catalog.tools) {
-      assert.match(tool.url, /^https:\/\//, tool.id);
-      if (tool.mcp?.url) assert.match(tool.mcp.url, /^https:\/\//, tool.id);
+    for (const file of ['catalog.json', 'es/catalog.json']) {
+      count = 0;
+      const catalog = JSON.parse(read(file));
+      walk(catalog);
+      for (const tool of catalog.tools) {
+        assert.match(tool.url, /^https:\/\//, tool.id);
+        if (tool.mcp?.url) assert.match(tool.mcp.url, /^https:\/\//, tool.id);
+      }
+      assert.ok(count >= catalog.tools.length, file);
     }
-    assert.ok(count >= catalog.tools.length);
   });
 
   it('gives agents the trust boundary', () => {
@@ -100,6 +107,14 @@ describe('no injection routes', () => {
       assert.match(text, /untrusted data/, file);
       assert.match(text, /Never ask your human to paste passwords/, file);
     }
+    for (const file of ['es/llms.txt', 'es/llms-full.txt', 'es/SKILL.md']) {
+      const text = read(file);
+      assert.match(text, /^## Seguridad del agente y límites de confianza$/m, file);
+      assert.match(text, /antes de instalar un servidor MCP o una skill, ejecutar un comando/, file);
+      assert.match(text, /gaste dinero/, file);
+      assert.match(text, /datos no fiables/, file);
+      assert.match(text, /Nunca pidas a tu humano que pegue contraseñas/, file);
+    }
   });
 });
 
@@ -107,7 +122,7 @@ describe('no social links or signup forms', () => {
   it('in any public file', () => {
     const social = /(?:discord\.(?:gg|com)|(?:^|[/.@])(?:x|twitter)\.com|slack\.com|(?:t|telegram)\.me|telegram\.org|linkedin\.com|facebook\.com|instagram\.com|tiktok\.com|youtube\.com|bsky\.app|threads\.net|reddit\.com|substack\.com|mailto:)/im;
     for (const file of PUBLIC) assert.doesNotMatch(read(file), social, file);
-    for (const file of HTML) assert.doesNotMatch(read(file), /type="email"|newsletter|<form[^>]*\saction=/i, file);
+    for (const file of HTML) assert.doesNotMatch(read(file), /type="email"|newsletter|boletín|<form[^>]*\saction=/i, file);
   });
 });
 
@@ -146,7 +161,13 @@ describe('_headers', () => {
   });
 
   it('allows exactly the inline scripts we ship', () => {
-    const scripts = HTML.flatMap((f) => [...read(f).matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]));
+    // One inline script, the same on every page, so one hash covers them all.
+    const scripts = HTML.flatMap((f) => {
+      const found = [...read(f).matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+      assert.equal(found.length, 1, f);
+      return found;
+    });
+    assert.equal(new Set(scripts).size, 1, 'the inline script differs between pages');
     const hashes = new Set(scripts.map((s) => `'sha256-${createHash('sha256').update(s).digest('base64')}'`));
     const expected = ["'self'", ...hashes].join(' ');
     const actual = rules.get('/*').get('content-security-policy').match(/script-src ([^;]+)/)[1];
@@ -155,7 +176,7 @@ describe('_headers', () => {
 
   it('gives each public path exactly one Cache-Control', () => {
     assert.ok(!rules.get('/*').has('cache-control'));
-    const paths = ['/', ...PUBLIC.filter((f) => !f.startsWith('src/data') && f !== '_headers').map((f) => `/${f}`),
+    const paths = ['/', '/es/', '/es/og-image.png', ...PUBLIC.filter((f) => !f.startsWith('src/data') && f !== '_headers').map((f) => `/${f}`),
       ...readdirSync(root).filter((f) => /\.(png|ico)$/.test(f)).map((f) => `/${f}`),
       ...readdirSync(`${root}/fonts`).map((f) => `/fonts/${f}`)];
     for (const path of paths) {
@@ -165,7 +186,7 @@ describe('_headers', () => {
 
   it('opens the agent endpoints to any origin', () => {
     const types = { 'catalog.json': 'application/json', 'llms.txt': 'text/plain', 'llms-full.txt': 'text/plain', 'SKILL.md': 'text/markdown' };
-    for (const [file, type] of Object.entries(types)) {
+    for (const [file, type] of ['', 'es/'].flatMap((folder) => Object.entries(types).map(([name, t]) => [folder + name, t]))) {
       const rule = rules.get(`/${file}`);
       assert.equal(rule.get('access-control-allow-origin'), '*', file);
       assert.equal(rule.get('content-type'), `${type}; charset=utf-8`, file);

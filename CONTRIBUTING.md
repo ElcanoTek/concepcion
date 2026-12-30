@@ -27,6 +27,17 @@ A tool should help someone with a small budget get closer to a paying customer. 
 
 Makers may suggest their own tools. Say so in the pull request. Listings cannot be bought. ElcanoTek’s own business tools stay out too, for the reason given in the README.
 
+## Both languages, every time
+
+Every pull request that touches copy, tools, stages or Field Kits must update both English and Spanish:
+
+- `index.html` and `es/index.html`
+- `src/data/catalog.json` and `src/data/catalog.es.json`
+- both halves of `src/i18n.js`, for buttons, messages and prompts
+- both halves of `scripts/agent_text.py`, for the words around the data in the agent files
+
+Then run `python3 scripts/sync_agent_files.py`. If you do not write Spanish, draft it with your AI and say so in the pull request, so someone can check it.
+
 ## Adding a tool
 
 1. Add an entry to `src/data/catalog.json`, next to others in the same stage.
@@ -35,11 +46,13 @@ Makers may suggest their own tools. Say so in the pull request. Listings cannot 
 4. Keep the blurb under 180 characters. Say what it does for a shopkeeper, in plain words.
 5. Give it a plain `price` (Free, Free to start, Pay per sale or Paid), a `license`, a `difficulty`, what it `needs`, and the `keywords` a shopper would search for.
 6. Use `caution` for anything that could cost money, leak data or surprise someone, because it always shows on the card. Use `note` for setup details.
-7. If the number of tools changed, update the count in `index.html`, `README.md` and this file.
-8. Run:
+7. Add the same entry to `src/data/catalog.es.json`, in Spanish. Ids, links and commands stay identical, and a test checks.
+8. If the number of tools changed, update the count in `index.html`, `es/index.html`, `README.md` and this file.
+9. Run:
 
 ```sh
 python3 scripts/sync_agent_files.py
+python3 scripts/check_prompt_injection.py
 node --test tests/*.test.mjs
 ```
 
@@ -47,7 +60,7 @@ Update `lastVerified` only when you have rechecked every link.
 
 ## Changing a Field Kit
 
-Keep it to five tools, each with a job in `toolRoles`. The AI makes the pages, artwork and words, so no tool is there for that. Include one step on marketing or ads, and mark the ones a beginner can skip in `optional`. `saturday` must be one two-hour task that needs no new accounts. Times and costs are rough estimates, so say where yours come from in the pull request.
+Keep it to five tools, each with a job in `toolRoles`. The AI makes the pages, artwork and words, so no tool is there for that. Include one step on marketing or ads, and mark the ones a beginner can skip in `optional`. `saturday` must be one two-hour task that needs no new accounts. Times and costs are rough estimates, so say where yours come from in the pull request. Make the same change in `src/data/catalog.es.json`.
 
 ## House rules
 

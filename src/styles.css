@@ -105,7 +105,7 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
 .more summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 .facts { display: grid; gap: .7rem; }
 .facts dt { font-size: .875rem; font-weight: 700; }
-.facts dd { color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+.facts dd { overflow-wrap: anywhere; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
 
 /* Top bar */
 .topbar { position: relative; z-index: 2; display: flex; align-items: center; gap: .75rem; padding-block: max(1rem, env(safe-area-inset-top)) 1rem; }
@@ -121,6 +121,17 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
 .theme-toggle { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .5rem; border: 0; background: none; font-size: .9375rem; font-weight: 500; }
 .theme-glyph { width: 1.1rem; height: 1.1rem; border: 2px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); transition: rotate .4s; }
 :root[data-theme='dark'] .theme-glyph { rotate: 180deg; }
+/* The language you are reading sits in a chip. The other one is a full-size link. */
+.langs { display: flex; align-items: center; font-size: .9375rem; font-weight: 600; line-height: 1.75rem; }
+.langs [aria-current] { padding-inline: .55rem; border-radius: 2rem; background: var(--wash); color: var(--marian-ink); }
+.langs a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; color: var(--ink); text-decoration: none; }
+.langs a:hover { text-decoration: underline; }
+/* One row of nav and controls only fits the long labels on a wide screen. */
+@media (max-width: 75rem) {
+  .theme-word, .kit-word:lang(es) { display: none; }
+  .theme-toggle [data-theme-label] { text-transform: capitalize; }
+  .topbar nav { gap: 1.25rem; }
+}
 
 /* Hero */
 .hero { position: relative; padding-block: clamp(1rem, 3vw, 2.5rem) var(--section); }
@@ -395,10 +406,12 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
   .hero .rose { top: auto; right: -24rem; bottom: -9rem; width: 32rem; opacity: .2; }
   .hero .rhumb { display: none; }
 }
-@media (max-width: 52rem) {
+@media (max-width: 60rem) {
   .topbar { flex-wrap: wrap; }
   .topbar nav { order: 1; flex: 0 0 100%; justify-content: space-between; gap: .5rem; margin: -.25rem 0 0; }
   .topbar nav a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; font-size: .9375rem; white-space: nowrap; }
+}
+@media (max-width: 52rem) {
   .elephant dl, .safety dl { grid-template-columns: 1fr; }
   .lost main { align-content: start; padding-top: 18vh; }
   .lost .rose { right: -11rem; bottom: -17rem; width: 38rem; opacity: .8; }
@@ -414,8 +427,11 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
   .search { grid-column: 1 / -1; }
   .featured .steps, .featured .more .facts, .featured .kit-body > .facts { grid-template-columns: 1fr; gap: .7rem; }
   /* Story comes straight after Town Square, so the phone nav can spare it. */
-  .kitbar-names, .theme-word, .nav-extra { display: none !important; }
-  .topbar { padding-bottom: .25rem; }
+  .kitbar-names, .nav-extra { display: none !important; }
+  .topbar { column-gap: .5rem; padding-bottom: .25rem; }
+  /* The half-moon says it on its own here. Screen readers still get the word. */
+  .theme-toggle { justify-content: center; min-width: 2.75rem; }
+  .theme-toggle > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .hero { padding-top: .5rem; }
   .hero-grid { gap: 1.4rem; }
   .tagline { margin-top: 1rem; }
@@ -425,9 +441,14 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
   .bench .button, .kit .primary { width: 100%; }
   .kit-link { width: 100%; text-align: center; }
 }
+@media (max-width: 26rem) {
+  .kit-word { display: none; }
+  .topbar nav { gap: .25rem; }
+  .topbar nav a { font-size: .875rem; }
+}
 @media (max-width: 21.5rem) {
   .topbar { column-gap: .4rem; }
-  .topbar nav a { font-size: .8125rem; }
+  .topbar nav a { font-size: .75rem; }
   #open-kit { padding-inline: .7rem; }
 }
 @media (max-width: 26rem) { .filters .field:not(.search) select { padding-inline: .5rem; } }

@@ -44,6 +44,19 @@ jobs:
       - name: Check generated agent files
         run: python3 scripts/sync_agent_files.py --check
 
+  prompt-injection:
+    name: Prompt injection guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Look for hidden text, hijacks and unsafe commands
+        run: python3 scripts/check_prompt_injection.py
+
   stage:
     name: Stage site
     runs-on: ubuntu-latest
@@ -61,7 +74,7 @@ jobs:
   ci-gate:
     name: CI gate
     if: always()
-    needs: [test, agent-files, stage]
+    needs: [test, agent-files, prompt-injection, stage]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}

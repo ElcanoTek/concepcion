@@ -1,6 +1,7 @@
 {
   "name": "Concepción",
   "version": "1.0.0",
+  "language": "en",
   "url": "https://concepcion.ai",
   "repository": "https://github.com/ElcanoTek/concepcion",
   "tagline": "Turn an idea into a small business, with the AI you already use. Go from napkin spark to paying customer.",
@@ -71,7 +72,7 @@
       "id": "make",
       "number": "02",
       "name": "Make & Source",
-      "summary": "Have your AI draw it, then find a printer or a factory to make it."
+      "summary": "Have your AI draw it, then line up a printer, factory or maker."
     },
     {
       "id": "ship",
@@ -88,8 +89,8 @@
     {
       "id": "humans",
       "number": "05",
-      "name": "Loop in Humans",
-      "summary": "Hire makers, answer email, get on calendars."
+      "name": "Run & Delegate",
+      "summary": "Answer customer email, book calls, keep an agent inbox, and hand off errands or specialist jobs."
     },
     {
       "id": "grow",

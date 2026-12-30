@@ -18,7 +18,7 @@
   <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <script>(()=>{try{const t=localStorage.getItem('concepcion-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}})()</script>
+  <script>(()=>{try{const s=localStorage,d=document.documentElement,t=s.getItem('concepcion-theme'),l=s.getItem('concepcion-lang');if(t==='light'||t==='dark')d.dataset.theme=t;const{pathname:p,search:q,hash:h}=location,n=(navigator.languages||[navigator.language]).find(x=>/^(es|en)\b/i.test(x));if((p==='/'||p==='/index.html')&&!/[?&]lang=en\b/.test(q)&&(l==='es'||l!=='en'&&/^es/i.test(n)))location.replace('/es/'+q+h)}catch{}})()</script>
   <link rel="preload" href="/fonts/fraunces-latin-2.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/jakarta-latin-4.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css">
@@ -30,6 +30,7 @@
     <h1>You have sailed off the chart</h1>
     <p>There is no page here. Old mapmakers would have drawn a sea monster, and we have a link.</p>
     <p><a class="button primary" href="/">Back to the workbench</a></p>
+    <p lang="es">¿Buscas la versión en español? <a href="/es/" hreflang="es">Ir a /es/</a></p>
   </main>
 </body>
 </html>

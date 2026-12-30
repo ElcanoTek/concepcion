@@ -67,10 +67,10 @@ Every tool has a connection state:
 ## Stages
 
 - 01 Conceive: Research it, test it on real people, write the one-page spec.
-- 02 Make & Source: Have your AI draw it, then find a printer or a factory to make it.
+- 02 Make & Source: Have your AI draw it, then line up a printer, factory or maker.
 - 03 Ship the Site: Get a domain, a page and a shop window online.
 - 04 Take Money: Set up checkout, sales tax and invoices.
-- 05 Loop in Humans: Hire makers, answer email, get on calendars.
+- 05 Run & Delegate: Answer customer email, book calls, keep an agent inbox, and hand off errands or specialist jobs.
 - 06 Reach & Grow: See what works, follow up, and find the next customer.
 
 ## Field Kits

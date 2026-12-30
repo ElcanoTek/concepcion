@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the PNG/ICO icons and the social card.
+"""Generate the PNG/ICO icons and the social cards.
 
 Usage:
     python3 scripts/generate_assets.py
@@ -86,7 +86,7 @@ def font(name: str, size: int, **axes: int) -> ImageFont.FreeTypeFont:
     return face
 
 
-def og_image() -> None:
+def og_image(lines: tuple[str, ...], target: str) -> None:
     card = rasterize(compass_svg(), 1200, 630)
     draw = ImageDraw.Draw(card)
     title = font("fraunces-latin-2.woff2", 124, optical=144, weight=500)
@@ -95,13 +95,14 @@ def og_image() -> None:
         draw.text((x, baseline), part, font=title, fill=color, anchor="ls")
         x += draw.textlength(part, font=title)
     lead = font("fraunces-latin-4.woff2", 43, optical=48, weight=400)
-    for i, line in enumerate(("From napkin spark to", "paying customer, with the", "agent you already run.")):
+    for i, line in enumerate(lines):
         draw.text((72, 352 + i * 54), line, font=lead, fill=INK, anchor="ls")
     draw.text((72, 560), "concepcion.ai", font=font("jetbrains-latin-4.woff2", 26), fill=MUTED, anchor="ls")
-    card.convert("RGB").save(ROOT / "og-image.png", optimize=True)
+    card.convert("RGB").save(ROOT / target, optimize=True)
 
 
 if __name__ == "__main__":
     icons()
-    og_image()
-    print("Wrote icons and og-image.png")
+    og_image(("From napkin spark to", "paying customer, with the", "agent you already run."), "og-image.png")
+    og_image(("De la chispa al cliente", "que paga, con el agente", "de IA que ya usas."), "es/og-image.png")
+    print("Wrote icons, og-image.png and es/og-image.png")

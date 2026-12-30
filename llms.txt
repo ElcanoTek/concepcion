@@ -76,14 +76,15 @@ When you help your human, prefer portable choices over ones that only work in yo
 - [Full guide](https://concepcion.ai/llms-full.txt): every stage, tool and Field Kit in one file
 - [Catalog JSON](https://concepcion.ai/catalog.json): the same data, structured
 - [Agent Skill](https://concepcion.ai/SKILL.md): a cross-agent skill your human can choose to install
+- [En español](https://concepcion.ai/es/llms.txt): this guide in Spanish
 
 ## Stages
 
 - 01 Conceive: Research it, test it on real people, write the one-page spec. Tools: Hostile Customer, Playwright.
-- 02 Make & Source: Have your AI draw it, then find a printer or a factory to make it. Tools: Printful, Lulu, Thomasnet, Maker Ops.
+- 02 Make & Source: Have your AI draw it, then line up a printer, factory or maker. Tools: Printful, Lulu, Thomasnet, Maker Ops.
 - 03 Ship the Site: Get a domain, a page and a shop window online. Tools: Cloudflare, Shopify, Etsy, GitHub.
 - 04 Take Money: Set up checkout, sales tax and invoices. Tools: Stripe.
-- 05 Loop in Humans: Hire makers, answer email, get on calendars. Tools: Google Workspace, Upwork, RentAHuman, AgentMail.
+- 05 Run & Delegate: Answer customer email, book calls, keep an agent inbox, and hand off errands or specialist jobs. Tools: Google Workspace, Upwork, RentAHuman, AgentMail.
 - 06 Reach & Grow: See what works, follow up, and find the next customer. Tools: Google Business Profile, Mailchimp, First Ad.
 
 ## Field Kits

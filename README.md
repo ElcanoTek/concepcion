@@ -2,7 +2,7 @@
 
 Turn an idea into a small business, with the AI you already use. At [concepcion.ai](https://concepcion.ai).
 
-Concepción is a hand-picked catalog of tools and starter kits for making a thing, selling it and getting paid. It works with Claude, ChatGPT and other AI agents. People browse it as a website. Agents read the same data as plain files.
+Concepción is a hand-picked catalog of tools and starter kits for making a thing, selling it and getting paid. It works with Claude, ChatGPT and other AI agents. People browse it as a website. Agents read the same data as plain files. Everything comes in English at [/](https://concepcion.ai/) and in Spanish at [/es/](https://concepcion.ai/es/).
 
 The name is Spanish for "conception". It was also the ship Juan Sebastián Elcano sailed on as master in 1519, stripped and burned off Bohol two years later so the rest of the fleet could carry on.
 
@@ -25,6 +25,8 @@ We do not want one giant platform, with its own private plugins, to rule the age
 | [/catalog.json](https://concepcion.ai/catalog.json) | The same data, structured |
 | [/SKILL.md](https://concepcion.ai/SKILL.md) | A cross-agent skill |
 
+The Spanish versions have the same names under `/es/`, such as [/es/llms.txt](https://concepcion.ai/es/llms.txt).
+
 ## Run it locally
 
 You need Node 22 or later and Python 3.10 or later. There is nothing to install.
@@ -37,11 +39,13 @@ node --test tests/*.test.mjs
 
 ## How it fits together
 
-- `src/data/catalog.json` is the single source of truth (see [docs/TOOL-SELECTION.md](docs/TOOL-SELECTION.md) for the sourced rationale behind every kept and cut tool).
-- `scripts/sync_agent_files.py` generates `catalog.json`, `llms.txt`, `llms-full.txt` and `SKILL.md` from it. Do not edit those four by hand.
-- `src/kit.js` holds the filtering, prompt and config logic. `src/app.js` puts it on the page.
+- `src/data/catalog.json` is the single source of truth (see [docs/TOOL-SELECTION.md](docs/TOOL-SELECTION.md) for the sourced rationale behind every kept and cut tool). `src/data/catalog.es.json` is the same catalog in Spanish.
+- `scripts/sync_agent_files.py` generates `catalog.json`, `llms.txt`, `llms-full.txt` and `SKILL.md` from them, at the root and under `es/`. The words around the data are in `scripts/agent_text.py`. Do not edit the generated files by hand.
+- `src/kit.js` holds the filtering, prompt and config logic. `src/app.js` puts it on the page. `src/i18n.js` holds their words in both languages.
+- `index.html` and `es/index.html` are the same page in English and Spanish. Opening `/` goes to `/es/` for a reader who picked ES in the top bar, or who has picked nothing and has a Spanish browser.
+- `scripts/check_prompt_injection.py` looks for hidden text, hijacked instructions and unsafe commands in everything agents read. CI requires it.
 - `scripts/stage_site.py` copies the public files to `_site/` and fingerprints them.
-- `scripts/generate_assets.py` redraws the icons and social card. It needs `rsvg-convert` and Pillow.
+- `scripts/generate_assets.py` redraws the icons and social cards. It needs `rsvg-convert` and Pillow.
 - `_headers` sets the security and caching headers on Cloudflare Pages.
 
 The site has no dependencies, trackers, or third-party requests. The tests keep it that way.
