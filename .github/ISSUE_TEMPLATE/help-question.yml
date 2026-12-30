@@ -1,0 +1,26 @@
+name: I am stuck, or I have a question
+description: Ask anything about starting small with an AI agent. No question is too basic
+title: "Question: "
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Please leave out customer details, API keys and private addresses.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: stuck
+    attributes:
+      label: Where did you get stuck?
+      description: Paste any error message, with keys and personal details removed.
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Which AI are you using?
+      placeholder: Claude on the web, ChatGPT, Claude Code

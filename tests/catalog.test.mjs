@@ -1,0 +1,196 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { describe, it } from 'node:test';
+import { DEFAULT_HARNESS, buildAgentPrompt } from '../src/kit.js';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const read = (name) => readFileSync(`${root}/${name}`, 'utf8');
+const catalog = JSON.parse(read('src/data/catalog.json'));
+const idSet = (list) => new Set(list.map((x) => x.id));
+
+const REQUIRED = ['id', 'name', 'maker', 'stage', 'format', 'price', 'license', 'connection', 'difficulty', 'needs', 'blurb', 'keywords', 'url'];
+const OPTIONAL = ['starter', 'harnesses', 'mcp', 'install', 'caution', 'note'];
+
+describe('catalog', () => {
+  it('has the expected shape', () => {
+    assert.equal(catalog.stages.length, 6);
+    assert.equal(catalog.fieldKits.length, 4);
+    assert.ok(catalog.tools.length >= 24 && catalog.tools.length <= 40);
+    assert.match(catalog.lastVerified, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(catalog.trustBoundary.length >= 5);
+  });
+
+  it('uses unique, well-formed ids', () => {
+    for (const key of ['stages', 'formats', 'connections', 'harnesses', 'tools', 'fieldKits']) {
+      assert.equal(idSet(catalog[key]).size, catalog[key].length, key);
+      for (const { id } of catalog[key]) assert.match(id, /^[a-z0-9]+(-[a-z0-9]+)*$/);
+    }
+    assert.equal(new Set(catalog.tools.map((t) => t.url)).size, catalog.tools.length, 'tool URLs are unique');
+  });
+
+  it('has valid tools', () => {
+    const [stages, formats, harnesses] = [idSet(catalog.stages), idSet(catalog.formats), idSet(catalog.harnesses)];
+    for (const tool of catalog.tools) {
+      for (const field of REQUIRED) assert.ok(tool[field]?.length, `${tool.id} needs ${field}`);
+      for (const field of Object.keys(tool)) assert.ok([...REQUIRED, ...OPTIONAL].includes(field), `${tool.id}: unknown field ${field}`);
+      assert.ok(stages.has(tool.stage), `${tool.id} stage`);
+      assert.ok(formats.has(tool.format), `${tool.id} format`);
+      assert.ok(tool.harnesses.every((h) => harnesses.has(h)), `${tool.id} harnesses`);
+      assert.ok(tool.blurb.length <= 180, `${tool.id} blurb is too long`);
+      assert.ok(['Free', 'Free to start', 'Pay per sale', 'Paid'].includes(tool.price), `${tool.id} price`);
+      assert.ok(['beginner', 'some-setup', 'developer'].includes(tool.difficulty), `${tool.id} difficulty`);
+      assert.ok(idSet(catalog.connections).has(tool.connection), `${tool.id} connection`);
+      assert.equal(tool.harnesses.length > 0, tool.connection === 'direct', `${tool.id}: only direct tools list agents`);
+      for (const word of tool.keywords) assert.match(word, /^[a-z0-9-]+$/, `${tool.id} keyword`);
+      if (tool.format === 'mcp') assert.ok(tool.mcp, `${tool.id} needs mcp`);
+      if (tool.format === 'skill') assert.ok(tool.install, `${tool.id} needs install`);
+      if (tool.mcp) {
+        assert.ok(['oauth', 'none'].includes(tool.mcp.auth), `${tool.id} auth`);
+        if (tool.mcp.transport === 'http') assert.ok(tool.mcp.url);
+        else assert.ok(tool.mcp.transport === 'stdio' && tool.mcp.command && Array.isArray(tool.mcp.args));
+      }
+    }
+  });
+
+  it('never offers a chat app a tool that runs on a computer', () => {
+    const chat = catalog.harnesses.filter((h) => h.kind === 'chat').map((h) => h.id);
+    assert.deepEqual(chat, ['claude-app', 'chatgpt']);
+    for (const tool of catalog.tools.filter((t) => t.mcp?.transport === 'stdio')) {
+      assert.ok(!tool.harnesses.some((h) => chat.includes(h)), tool.id);
+    }
+    for (const { id, kind, skillPath } of catalog.harnesses) assert.equal(Boolean(skillPath), kind === 'developer', id);
+  });
+
+  it('starts with six picks that a beginner can use', () => {
+    const starters = catalog.tools.filter((t) => t.starter);
+    assert.equal(starters.length, 6);
+    for (const tool of starters) assert.ok(tool.difficulty !== 'developer' && tool.connection !== 'developer', tool.id);
+  });
+
+  it('keeps B2B and BSL sponsor tools out while listing only free MIT starter tools from ElcanoTek', () => {
+    assert.ok(!catalog.formats.some((f) => f.id === 'elcano'));
+    const allowedElcano = new Set(['hostile-customer', 'maker-ops', 'shopkeeper', 'first-ad']);
+    const elcanoTools = catalog.tools.filter((t) => /elcano/i.test(JSON.stringify([t.id, t.name, t.maker, t.url, t.mcp, t.install])));
+    assert.deepEqual(new Set(elcanoTools.map((t) => t.id)), allowedElcano);
+    for (const tool of elcanoTools) {
+      assert.equal(tool.license, 'MIT', tool.id);
+      assert.equal(tool.price, 'Free', tool.id);
+      assert.equal(tool.maker, 'ElcanoTek', tool.id);
+    }
+    for (const tool of catalog.tools) {
+      assert.doesNotMatch(tool.license, /BSL/, tool.id);
+    }
+    assert.doesNotMatch(JSON.stringify(catalog.fieldKits), /elcano|fleet/i);
+    for (const file of ['llms.txt', 'llms-full.txt']) assert.ok(read(file).includes(catalog.sponsor.disclosure), file);
+    for (const file of ['index.html', 'README.md']) {
+      assert.match(read(file), /Hostile Customer[\s\S]*Maker Ops[\s\S]*Shopkeeper[\s\S]*First Ad[\s\S]*goodwill/, file);
+      assert.doesNotMatch(read(file), /Made by Elcano|Elcano OSS/, file);
+    }
+  });
+
+  it('fills the forms and growth gaps with tools checked against their vendors', () => {
+    const servers = { buffer: 'https://mcp.buffer.com/mcp', mailerlite: 'https://mcp.mailerlite.com/mcp', tally: 'https://api.tally.so/mcp' };
+    const find = (id) => catalog.tools.find((t) => t.id === id);
+    for (const [id, url] of Object.entries(servers)) assert.deepEqual(find(id).mcp, { transport: 'http', url, auth: 'oauth' }, id);
+    const google = find('google-business-profile');
+    assert.equal(google.connection, 'assisted');
+    assert.match(google.caution, /Online-only shops are not eligible/);
+    const [book, , , service] = catalog.fieldKits;
+    assert.ok(book.tools.includes('tally') && !book.optional.includes('tally'));
+    assert.ok(service.optional.includes('google-business-profile'));
+  });
+
+  it('keeps tool names plain, since the badge says what kind they are', () => {
+    for (const { name } of catalog.tools) assert.doesNotMatch(name, / (MCP|API)$/, name);
+  });
+
+  it('has field kits that point at real tools', () => {
+    const tools = idSet(catalog.tools);
+    for (const kit of catalog.fieldKits) {
+      assert.ok(kit.tools.length >= 3 && kit.tools.length <= 5, kit.id);
+      assert.equal(new Set(kit.tools).size, kit.tools.length, kit.id);
+      for (const id of kit.tools) assert.ok(tools.has(id), `${kit.id}: ${id}`);
+      for (const field of ['name', 'pitch', 'note', 'humanJob', 'firstProof', 'saturday', 'cashBeforeFirstSale', 'handsOnTime', 'calendarTime', 'planFor', 'legalNote']) assert.ok(kit[field], `${kit.id} ${field}`);
+      assert.ok(kit.steps.length >= 3, kit.id);
+      assert.deepEqual(Object.keys(kit.toolRoles).sort(), [...kit.tools].sort(), kit.id);
+      assert.ok(kit.optional.every((id) => kit.tools.includes(id)) && kit.optional.length < kit.tools.length, kit.id);
+      for (const id of kit.tools) assert.notEqual(catalog.tools.find((t) => t.id === id).difficulty, 'developer', `${kit.id}: ${id}`);
+    }
+    assert.equal(catalog.fieldKits[0].id, 'keepsake-book');
+  });
+});
+
+describe('agent files', () => {
+  it('are in sync with the catalog', () => {
+    execFileSync('python3', ['scripts/sync_agent_files.py', '--check'], { cwd: root, stdio: 'pipe' });
+  });
+
+  it('cover every tool and field kit', () => {
+    const full = read('llms-full.txt');
+    for (const tool of catalog.tools) assert.ok(full.includes(`#### ${tool.name}\n`) && full.includes(tool.url), tool.id);
+    for (const kit of catalog.fieldKits) assert.ok(full.includes(kit.name), kit.id);
+  });
+
+  it('carry the legal boundary, the fallback, and each kit\'s Saturday task', () => {
+    for (const file of ['llms.txt', 'llms-full.txt', 'SKILL.md']) {
+      const text = read(file);
+      assert.ok(text.includes(catalog.legalBoundary), file);
+      assert.match(text, /^## First: what can you do here\?$/m, file);
+    }
+    assert.match(read('SKILL.md'), /If you cannot open it, say so, do not guess/);
+    for (const kit of catalog.fieldKits) assert.ok(read('llms-full.txt').includes(kit.saturday), kit.id);
+  });
+
+  it('state the openness principle and its standards', () => {
+    for (const file of ['llms.txt', 'llms-full.txt', 'SKILL.md']) {
+      const text = read(file);
+      assert.match(text, /^## Openness & Interoperability$/m, file);
+      for (const { url } of catalog.openness.standards) assert.ok(text.includes(url), `${file}: ${url}`);
+    }
+    for (const { url } of catalog.openness.standards) assert.ok(read('README.md').includes(url), `README: ${url}`);
+  });
+
+  it('has valid skill frontmatter', () => {
+    const [, front] = read('SKILL.md').match(/^---\n([\s\S]*?)\n---\n/);
+    assert.match(front, /^name: concepcion$/m);
+    const description = front.match(/^description: (.+)$/m)[1];
+    assert.ok(description.length <= 1024);
+    assert.ok(!description.includes(': '), 'an unquoted ": " would break the YAML');
+  });
+});
+
+describe('index.html', () => {
+  const html = read('index.html');
+
+  it('has the sections in order, and links to each of them', () => {
+    const order = ['field-kits', 'chart', 'manifest', 'town-square', 'story', 'openness'].map((id) => html.indexOf(`id="${id}"`));
+    assert.deepEqual(order, [...order].sort((a, b) => a - b));
+    assert.ok(order[0] > html.indexOf('id="bench-title"'));
+  });
+
+  it('ships the default prompt, so copying works before the catalog loads', () => {
+    assert.ok(html.includes(`aria-label="Prompt for your AI">${buildAgentPrompt(DEFAULT_HARNESS)}</pre>`));
+  });
+
+  it('links only to issue forms that exist', () => {
+    const links = [...`${html}${read('CONTRIBUTING.md')}${read('src/app.js')}`.matchAll(/issues\/new\?template=([\w-]+\.yml)/g)].map((m) => m[1]);
+    assert.equal(new Set(links).size, 4);
+    for (const name of links) assert.match(read(`.github/ISSUE_TEMPLATE/${name}`), /^name: /, name);
+    assert.match(read('.github/ISSUE_TEMPLATE/config.yml'), /^blank_issues_enabled: true$/m);
+  });
+
+  it('matches the catalog where it repeats it', () => {
+    for (const stage of catalog.stages) {
+      assert.ok(html.includes(`data-stage="${stage.id}"`), stage.id);
+      assert.ok(html.includes(`<span class="port-name">${stage.name.replace('&', '&amp;')}</span><span class="port-summary">${stage.summary}</span>`), stage.id);
+    }
+    assert.ok(html.includes(`<p>${catalog.tools.length} tools worth carrying.`), 'tool count');
+    assert.ok(html.includes(catalog.openness.title) && html.includes(catalog.openness.statement) && html.includes(catalog.openness.caveat), 'openness');
+    for (const { name, url, summary } of catalog.openness.standards) {
+      assert.ok(html.includes(`<a href="${url}" rel="noopener noreferrer">${name}</a><p>${summary}</p>`), name);
+    }
+    assert.ok(html.includes(`<time datetime="${catalog.lastVerified}">`), 'last checked date');
+  });
+});

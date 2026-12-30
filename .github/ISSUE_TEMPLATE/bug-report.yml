@@ -1,0 +1,25 @@
+name: Report a problem
+description: A dead link, a wrong fact, or something broken on the site
+title: "Problem: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Please leave out customer details, API keys and private addresses.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options: [Dead or wrong link, Outdated setup instructions, Page looks or works wrong, Accessibility, Something else]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Browser and device, or which agent you use

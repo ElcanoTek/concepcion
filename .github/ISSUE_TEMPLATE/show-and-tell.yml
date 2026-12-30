@@ -1,0 +1,35 @@
+name: I made a thing
+description: Show us what you built, finished or not
+title: "I made: "
+labels: [show-and-tell]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Please leave out customer details, API keys and private addresses.
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you make, and who is it for?
+      description: Pictures are welcome. Drag them in here.
+    validations:
+      required: true
+  - type: textarea
+    id: lesson
+    attributes:
+      label: What went wrong, or what would you do differently?
+    validations:
+      required: true
+  - type: dropdown
+    id: kit
+    attributes:
+      label: Did you start from a Field Kit?
+      options: ["No", The Custom Keepsake Book, The Niche Digital Kit, The Small-Batch Physical Good, The Solo Local Service]
+  - type: input
+    id: numbers
+    attributes:
+      label: Roughly what did it cost, and how long did it take?
+      description: Only if you are happy to share. It helps us fix our estimates.
+  - type: input
+    id: link
+    attributes:
+      label: Where can people see it?
