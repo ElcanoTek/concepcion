@@ -214,7 +214,7 @@ function start(catalog) {
 
   const cards = new Map(catalog.tools.map((tool) => [tool.id, toolCard(tool)]));
   const starters = catalog.tools.filter((tool) => tool.starter);
-  const empty = el('li', { class: 'empty', hidden: true }, 'Nothing aboard matches that. Try fewer words, or ',
+  const empty = el('li', { class: 'empty', hidden: true }, 'Nothing aboard matches that. If it is something your AI can make, like a logo or a QR code, just ask it. Otherwise try fewer words, or ',
     externalLink(SUGGEST_URL, 'suggest a tool we should carry'), '.');
 
   function applyFilters() {

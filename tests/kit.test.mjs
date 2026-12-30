@@ -33,8 +33,8 @@ describe('filterTools', () => {
   });
 
   it('filters by harness', () => {
-    assert.ok(!ids(filterTools(catalog, { harness: 'fleet' })).includes('resend'));
-    assert.ok(ids(filterTools(catalog, { harness: 'claude-code' })).includes('resend'));
+    assert.ok(!ids(filterTools(catalog, { harness: 'fleet' })).includes('mailchimp'));
+    assert.ok(ids(filterTools(catalog, { harness: 'claude-code' })).includes('mailchimp'));
   });
 
   it('searches without regard to case or accents, and needs every word', () => {
@@ -45,32 +45,31 @@ describe('filterTools', () => {
 
   it('finds the obvious things a shopkeeper would type', () => {
     assert.deepEqual(search('printer').sort(), ['lulu', 'maker-ops', 'printful']);
-    assert.deepEqual(search('taxes').sort(), ['polar', 'stripe-managed']);
-    assert.deepEqual(search('tax').sort(), ['polar', 'stripe-managed']);
+    assert.deepEqual(search('taxes'), ['stripe']);
+    assert.deepEqual(search('tax'), ['stripe']);
     assert.equal(search('book')[0], 'lulu');
-    assert.equal(search('social')[0], 'buffer');
     assert.equal(search('reviews')[0], 'google-business-profile');
-    assert.equal(search('form')[0], 'tally');
-    assert.deepEqual(search('email list'), ['mailerlite']);
-    for (const id of ['stripe', 'polar', 'shopify']) assert.ok(search('sell').includes(id), id);
-    for (const word of ['candle', 'newsletter', 'invoice', 'hire', 'domain', 'logo', 'calendar', 'bank', 'margin', 'critique']) assert.ok(search(word).length, word);
+    assert.equal(search('form')[0], 'google-workspace');
+    assert.deepEqual(search('email list'), ['mailchimp']);
+    for (const id of ['stripe', 'etsy', 'shopify']) assert.ok(search('sell').includes(id), id);
+    for (const word of ['candle', 'newsletter', 'invoice', 'hire', 'domain', 'calendar', 'booking', 'errand', 'analytics', 'margin', 'critique']) assert.ok(search(word).length, word);
   });
 
   it('matches from the start of words, so "ads" is not in "reads" or "downloads"', () => {
-    assert.deepEqual(search('ads').sort(), ['first-ad', 'marketing-skills']);
-    assert.ok(tool('polar').keywords.includes('downloads'), 'the trap is still there');
+    assert.deepEqual(search('ads'), ['first-ad']);
+    assert.ok(tool('stripe').keywords.includes('downloads'), 'the trap is still there');
     assert.deepEqual(search('rinter'), []);
   });
 
   it('combines filters', () => {
-    const found = filterTools(catalog, { stage: 'money', format: 'mcp', query: 'bank' });
-    assert.deepEqual(ids(found), ['mercury']);
+    const found = filterTools(catalog, { stage: 'humans', format: 'mcp', query: 'inbox' });
+    assert.deepEqual(ids(found), ['agentmail']);
   });
 });
 
 describe('selection', () => {
   it('drops unknown ids and duplicates, and uses catalog order', () => {
-    assert.deepEqual(normalizeSelection(catalog, ['stripe', 'nope', 'canva', 'stripe', '__proto__']), ['canva', 'stripe']);
+    assert.deepEqual(normalizeSelection(catalog, ['stripe', 'nope', 'lulu', 'stripe', '__proto__']), ['lulu', 'stripe']);
   });
 
   it('survives junk from localStorage', () => {
@@ -92,6 +91,7 @@ describe('prompts', () => {
       assert.match(prompt, FALLBACK);
       assert.match(prompt, /Ask me before you install anything/);
       assert.match(prompt, /Never ask me to paste passwords/);
+      assert.match(prompt, /Do not send me to a subscription for it\./);
     }
     assert.equal(buildAgentPrompt('nonsense'), buildAgentPrompt('any'));
   });
@@ -126,15 +126,16 @@ describe('prompts', () => {
 
   it('copes with an empty kit, and hands over the clicks when there is no direct route', () => {
     assert.match(buildKitPrompt(catalog), /None yet/);
-    const fleet = buildKitPrompt(catalog, { ids: ['resend'], harness: 'fleet' });
+    assert.match(buildKitPrompt(catalog), /Do not suggest a paid subscription for anything you can make\./);
+    const fleet = buildKitPrompt(catalog, { ids: ['mailchimp'], harness: 'fleet' });
     assert.match(fleet, /I will use the website\. Give me the exact clicks/);
-    assert.ok(!fleet.includes(tool('resend').mcp.url));
-    assert.doesNotMatch(buildKitPrompt(catalog, { ids: ['resend'], harness: 'claude-code' }), /I will use the website/);
+    assert.ok(!fleet.includes(tool('mailchimp').mcp.url));
+    assert.doesNotMatch(buildKitPrompt(catalog, { ids: ['mailchimp'], harness: 'claude-code' }), /I will use the website/);
   });
 
   it('copies a request about a tool, never a bare address', () => {
-    const canva = buildToolRequest(tool('canva'));
-    assert.match(canva, /^Help me connect Canva\. Its server address is https:\/\/mcp\.canva\.com\/mcp/);
+    const mailchimp = buildToolRequest(tool('mailchimp'));
+    assert.match(mailchimp, /^Help me connect Mailchimp\. Its server address is https:\/\/mcp\.mailchimp\.com\/mcp/);
     for (const t of catalog.tools) {
       const request = buildToolRequest(t);
       assert.equal(request === null, !t.mcp && !t.install, t.id);
@@ -157,7 +158,7 @@ describe('prompts', () => {
 });
 
 describe('buildMcpConfig', () => {
-  const picks = ['playwright', 'stripe', 'lulu', 'resend'];
+  const picks = ['playwright', 'stripe', 'lulu', 'mailchimp'];
   const parse = (harness) => JSON.parse(buildMcpConfig(catalog, picks, harness).text);
 
   it('writes each JSON dialect', () => {
@@ -175,7 +176,7 @@ describe('buildMcpConfig', () => {
 
   it('skips tools without a server or a confirmed route', () => {
     assert.equal(buildMcpConfig(catalog, picks, 'any').count, 3);
-    assert.deepEqual(buildMcpConfig(catalog, picks, 'fleet').skipped, ['Playwright', 'Resend']);
+    assert.deepEqual(buildMcpConfig(catalog, picks, 'fleet').skipped, ['Playwright', 'Mailchimp']);
     assert.equal(buildMcpConfig(catalog, ['lulu'], 'claude-code').text, '');
   });
 });
