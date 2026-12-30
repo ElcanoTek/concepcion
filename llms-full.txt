@@ -43,42 +43,42 @@ Concepción is Spanish for "conception". It was also the 90-ton ship on which Ju
 
 Times and costs are our own rough estimates, not quotes or promises. Check current prices before you spend.
 
-### 1. The Custom Keepsake Book
+### 1. The Print-on-Demand Product
 
-Two people answer questions separately, then together. Your AI lays out the pages and a printer binds one copy, just for them.
+A custom book, poster, shirt, mug or niche gift—printed and shipped one at a time, with zero boxes stacked in your hallway.
 
-- This Saturday (about two hours, no new accounts): Write twelve questions worth answering. Try them on one real couple, then make one ugly sample page.
-- Cash before the first sale: About $40 to $100, for one or two proofs with shipping
-- Hands-on time: 15 to 25 hours
-- Calendar time: 3 to 5 weeks, mostly waiting for proofs
+- This Saturday (about two hours, no new accounts): Pick one specific niche buyer, sketch three bold ideas, and show them to five people who actually fit that niche before opening any account.
+- Cash before the first sale: About $60 to $150, for one sample plus an initial $50–$100 ad test
+- Hands-on time: 12 to 20 hours
+- Calendar time: 2 to 4 weeks, mostly waiting for the sample and a 7-day ad read
 - Plan for: the next month, with this Saturday’s task first
 
 Tools:
 
-- Tally: Collect each partner’s answers in a private form
-- Canva: Lay out the pages and export a print-ready PDF
-- Lulu: Print and bind one copy at a time, ordered by hand on the website
-- Stripe: Take payment through a simple payment link
-- Etsy makers (optional): Find a bookbinder for a deluxe edition
+- Canva: Design the artwork, mockups and ad images
+- Printful: Print and ship one item at a time on demand (or use Lulu for books)
+- Stripe: Take payment with a simple payment link before building a whole store
+- First Ad: Run a disciplined $50–$100 first ad test with a hard stop-loss
+- Buffer (optional): Schedule product-in-use posts so strangers can find you organically
 
 Steps after Saturday:
 
-1. Turn your questions into a Tally form. Each partner fills out one alone, then they fill out the last one together.
-2. Paste the answers into your AI, edit the draft, and lay out a PDF at the printer’s page size.
-3. Order one proof copy. Fix what looks wrong and order again if you need to.
-4. Share a photo of the proof with a payment link.
-5. Do the first five orders by hand: collect the answers, make the PDF, place the print order yourself. Automate only after that.
+1. Design one product in Canva and order a single physical sample (use Printful for apparel/posters/gifts or Lulu for books).
+2. Check your real landed margin—print cost, shipping and payment fee—so you know what you can afford to spend to win a customer.
+3. Take honest photos of the sample in natural light and put up a simple Stripe payment link.
+4. Market it: schedule a week of real-world posts with Buffer, share it in communities that allow it, and run a capped $50–$100 first ad test using First Ad with three distinct hooks.
+5. Fulfill the first five orders by hand, review your 7-day ad numbers, and cut whatever did not convert before automating or scaling.
 
-- The human's job: Hold the proof. Decide whether you would give it to someone you love.
-- It works when: One couple you have never met pays for a copy.
-- Check first: A book is a physical product, so you may need to register for and collect sales tax yourself. Ask a tax professional where you live. Get permission before you share anyone’s answers or photos.
+- The human's job: Hold the sample in daylight. Decide whether you would pay full price for it yourself.
+- It works when: A stranger clicks your post or ad and buys one at full margin.
+- Check first: Physical goods may require you to register for and collect sales tax where you live. Ask a tax professional, and use only artwork and fonts you have the right to sell.
 
 ### 2. The Niche Digital Kit
 
 A workbook, template pack or tiny web tool for people with one oddly specific problem. Make it once and sell the download.
 
 - This Saturday (about two hours, no new accounts): Find ten people online complaining about the same small thing. Write down their exact words, then sketch the one page that would help.
-- Cash before the first sale: $0 to $30, for a domain if you want one. Polar takes a cut of each sale
+- Cash before the first sale: $0 to $120, for a domain and an optional $50–$100 ad test. Polar takes a cut of each sale
 - Hands-on time: 10 to 20 hours
 - Calendar time: 1 to 2 weeks
 - Plan for: the next two weeks, with this Saturday’s task first
@@ -89,15 +89,15 @@ Tools:
 - Canva: Design the workbook or template and export it
 - Polar: Take payment, handle sales tax and deliver the file
 - Cloudflare (optional): Host a landing page on your own domain
-- Resend (optional): Email buyers a week later
+- First Ad (optional): Test $50–$100 of search or social ads once the page converts
 
 Steps after Saturday:
 
-1. Pick the complaint you understand best.
-2. Build the smallest version that would help, and give it to three people for free.
-3. Fix what confused them, then set it up in Polar’s test sandbox.
-4. Go live and show it where you found the complaint, if the rules there allow it.
-5. Email every buyer a week later and ask what was missing.
+1. Pick the complaint you understand best and build the smallest version that solves it.
+2. Give it to three people for free, fix what confused them, and set it up in Polar’s test sandbox.
+3. Publish a crisp landing page on Cloudflare Pages and share it where you found the complaint (where community rules allow).
+4. Market and advertise it: once organic visitors convert, run a capped $50–$100 ad test with First Ad (Google Search, Reddit or Meta) using the exact words buyers used in step 1.
+5. Email every buyer a week later to ask what was missing, and kill or double down on ads after 7 days.
 
 - The human's job: Know the niche. Your AI can write a beekeeping planner, but you have to know what beekeepers forget.
 - It works when: A stranger pays without asking for a discount.
@@ -108,7 +108,7 @@ Steps after Saturday:
 A board game, a desk gadget, a very good hook. Design it, get three quotes, make fifty and photograph them properly.
 
 - This Saturday (about two hours, no new accounts): Make an ugly prototype from cardboard, clay or whatever is in the drawer. Watch two people use it and say nothing.
-- Cash before the first sale: About $500 to $3,000 or more, for samples, a small batch, photos and shipping
+- Cash before the first sale: About $500 to $3,000 or more, for samples, a small batch, photos, shipping and launch ads
 - Hands-on time: 40 hours or more
 - Calendar time: 2 to 4 months, mostly waiting for quotes and samples
 - Plan for: the next three months, in stages, with this Saturday’s task first
@@ -125,9 +125,9 @@ Steps after Saturday:
 
 1. Improve the prototype until strangers understand it without help.
 2. Write a one-page spec and send the same one to three manufacturers.
-3. Pay for a sample before you pay for a batch.
+3. Pay for a sample before you pay for a batch, and inspect it in person.
 4. Take pre-orders only once you have a sample you trust and a delivery date you believe.
-5. Make a small batch, photograph it well, then pitch ten independent stores.
+5. Market and advertise it: photograph the finished batch well, pitch ten independent shops on Faire, and run a capped $100–$200 ad test (Meta, Reddit or Google Search) to prove strangers buy at your real margin.
 
 - The human's job: Approve the sample in person. No AI can feel a sharp edge.
 - It works when: Ten pre-orders at a price that covers the second batch.
@@ -138,7 +138,7 @@ Steps after Saturday:
 Tutoring, detailing, event design, consulting. You do the work people hire you for, and your AI does the parts you put off.
 
 - This Saturday (about two hours, no new accounts): Write down what you do, where, and what it costs, in five lines. Send it to five people who might need it or know someone who does.
-- Cash before the first sale: $0 to $50, for a domain if you want one, plus any license or insurance your work requires
+- Cash before the first sale: $0 to $100, for a domain and an optional local ad test, plus any license or insurance your work requires
 - Hands-on time: 5 to 10 hours, plus the actual work
 - Calendar time: 1 to 2 weeks
 - Plan for: the next two weeks, with this Saturday’s task first
@@ -148,15 +148,15 @@ Tools:
 - Cal.com: Let people book without six emails
 - Stripe: Send an invoice or a payment link
 - Cloudflare (optional): Host one page that says what you do
-- Marketing Skills (optional): Sharpen the words on that page
+- First Ad (optional): Run a tightly geo-targeted local ad test once your booking link works
 - Google Business Profile (optional): Show up on Google Maps and collect reviews, if you meet customers in person
 
 Steps after Saturday:
 
 1. Do one job for someone you know, at your real price.
-2. Set up a booking link with real opening hours.
-3. Send the invoice the same day the job is done.
-4. Ask for one honest sentence you may quote, then publish your page.
+2. Set up a booking link with real opening hours and send the invoice the same day the job is done.
+3. Ask for one honest sentence you may quote, publish a clean one-page site, and claim your Google Business Profile for local Maps reviews.
+4. Advertise locally: once your offer converts referrals, run a small $50–$100 geo-targeted Google Search or neighborhood ad test with First Ad and a strict daily cap.
 5. Put a 20-minute reminder in your calendar every Friday, and use the follow-up prompt below.
 
 - The human's job: Turn up on time and be good at it.

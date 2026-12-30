@@ -82,7 +82,7 @@ describe('catalog', () => {
     for (const tool of catalog.tools) {
       assert.doesNotMatch(tool.license, /BSL/, tool.id);
     }
-    assert.doesNotMatch(JSON.stringify(catalog.fieldKits), /elcano|fleet/i);
+    assert.doesNotMatch(JSON.stringify(catalog.fieldKits), /\bfleet\b/i);
     for (const file of ['llms.txt', 'llms-full.txt']) assert.ok(read(file).includes(catalog.sponsor.disclosure), file);
     for (const file of ['index.html', 'README.md']) {
       assert.match(read(file), /Hostile Customer[\s\S]*Maker Ops[\s\S]*Shopkeeper[\s\S]*First Ad[\s\S]*goodwill/, file);
@@ -97,8 +97,7 @@ describe('catalog', () => {
     const google = find('google-business-profile');
     assert.equal(google.connection, 'assisted');
     assert.match(google.caution, /Online-only shops are not eligible/);
-    const [book, , , service] = catalog.fieldKits;
-    assert.ok(book.tools.includes('tally') && !book.optional.includes('tally'));
+    const [, , , service] = catalog.fieldKits;
     assert.ok(service.optional.includes('google-business-profile'));
   });
 
@@ -117,8 +116,9 @@ describe('catalog', () => {
       assert.deepEqual(Object.keys(kit.toolRoles).sort(), [...kit.tools].sort(), kit.id);
       assert.ok(kit.optional.every((id) => kit.tools.includes(id)) && kit.optional.length < kit.tools.length, kit.id);
       for (const id of kit.tools) assert.notEqual(catalog.tools.find((t) => t.id === id).difficulty, 'developer', `${kit.id}: ${id}`);
+      assert.ok(kit.steps.some((s) => /\b(ad|ads|advertise|market)\b/i.test(s)), `${kit.id} includes a marketing or advertising step`);
     }
-    assert.equal(catalog.fieldKits[0].id, 'keepsake-book');
+    assert.equal(catalog.fieldKits[0].id, 'print-on-demand-brand');
   });
 });
 

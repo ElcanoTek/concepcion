@@ -1352,43 +1352,43 @@
   ],
   "fieldKits": [
     {
-      "id": "keepsake-book",
+      "id": "print-on-demand-brand",
       "number": "1",
-      "name": "The Custom Keepsake Book",
-      "pitch": "Two people answer questions separately, then together. Your AI lays out the pages and a printer binds one copy, just for them.",
-      "note": "Start with one proof copy in your hands before you spend anything on marketing.",
+      "name": "The Print-on-Demand Product",
+      "pitch": "A custom book, poster, shirt, mug or niche gift—printed and shipped one at a time, with zero boxes stacked in your hallway.",
+      "note": "Order one sample to hold in your hands before you spend a dollar on ads.",
       "tools": [
-        "tally",
         "canva",
-        "lulu",
+        "printful",
         "stripe",
-        "etsy"
+        "first-ad",
+        "buffer"
       ],
       "toolRoles": {
-        "tally": "Collect each partner’s answers in a private form",
-        "canva": "Lay out the pages and export a print-ready PDF",
-        "lulu": "Print and bind one copy at a time, ordered by hand on the website",
-        "stripe": "Take payment through a simple payment link",
-        "etsy": "Find a bookbinder for a deluxe edition"
+        "canva": "Design the artwork, mockups and ad images",
+        "printful": "Print and ship one item at a time on demand (or use Lulu for books)",
+        "stripe": "Take payment with a simple payment link before building a whole store",
+        "first-ad": "Run a disciplined $50–$100 first ad test with a hard stop-loss",
+        "buffer": "Schedule product-in-use posts so strangers can find you organically"
       },
       "optional": [
-        "etsy"
+        "buffer"
       ],
-      "saturday": "Write twelve questions worth answering. Try them on one real couple, then make one ugly sample page.",
+      "saturday": "Pick one specific niche buyer, sketch three bold ideas, and show them to five people who actually fit that niche before opening any account.",
       "steps": [
-        "Turn your questions into a Tally form. Each partner fills out one alone, then they fill out the last one together.",
-        "Paste the answers into your AI, edit the draft, and lay out a PDF at the printer’s page size.",
-        "Order one proof copy. Fix what looks wrong and order again if you need to.",
-        "Share a photo of the proof with a payment link.",
-        "Do the first five orders by hand: collect the answers, make the PDF, place the print order yourself. Automate only after that."
+        "Design one product in Canva and order a single physical sample (use Printful for apparel/posters/gifts or Lulu for books).",
+        "Check your real landed margin—print cost, shipping and payment fee—so you know what you can afford to spend to win a customer.",
+        "Take honest photos of the sample in natural light and put up a simple Stripe payment link.",
+        "Market it: schedule a week of real-world posts with Buffer, share it in communities that allow it, and run a capped $50–$100 first ad test using First Ad with three distinct hooks.",
+        "Fulfill the first five orders by hand, review your 7-day ad numbers, and cut whatever did not convert before automating or scaling."
       ],
-      "humanJob": "Hold the proof. Decide whether you would give it to someone you love.",
-      "firstProof": "One couple you have never met pays for a copy.",
-      "cashBeforeFirstSale": "About $40 to $100, for one or two proofs with shipping",
-      "handsOnTime": "15 to 25 hours",
-      "calendarTime": "3 to 5 weeks, mostly waiting for proofs",
+      "humanJob": "Hold the sample in daylight. Decide whether you would pay full price for it yourself.",
+      "firstProof": "A stranger clicks your post or ad and buys one at full margin.",
+      "cashBeforeFirstSale": "About $60 to $150, for one sample plus an initial $50–$100 ad test",
+      "handsOnTime": "12 to 20 hours",
+      "calendarTime": "2 to 4 weeks, mostly waiting for the sample and a 7-day ad read",
       "planFor": "the next month, with this Saturday’s task first",
-      "legalNote": "A book is a physical product, so you may need to register for and collect sales tax yourself. Ask a tax professional where you live. Get permission before you share anyone’s answers or photos."
+      "legalNote": "Physical goods may require you to register for and collect sales tax where you live. Ask a tax professional, and use only artwork and fonts you have the right to sell."
     },
     {
       "id": "digital-kit",
@@ -1401,31 +1401,31 @@
         "canva",
         "polar",
         "cloudflare",
-        "resend"
+        "first-ad"
       ],
       "toolRoles": {
         "firecrawl": "Find people describing the problem in their own words",
         "canva": "Design the workbook or template and export it",
         "polar": "Take payment, handle sales tax and deliver the file",
         "cloudflare": "Host a landing page on your own domain",
-        "resend": "Email buyers a week later"
+        "first-ad": "Test $50–$100 of search or social ads once the page converts"
       },
       "optional": [
         "firecrawl",
         "cloudflare",
-        "resend"
+        "first-ad"
       ],
       "saturday": "Find ten people online complaining about the same small thing. Write down their exact words, then sketch the one page that would help.",
       "steps": [
-        "Pick the complaint you understand best.",
-        "Build the smallest version that would help, and give it to three people for free.",
-        "Fix what confused them, then set it up in Polar’s test sandbox.",
-        "Go live and show it where you found the complaint, if the rules there allow it.",
-        "Email every buyer a week later and ask what was missing."
+        "Pick the complaint you understand best and build the smallest version that solves it.",
+        "Give it to three people for free, fix what confused them, and set it up in Polar’s test sandbox.",
+        "Publish a crisp landing page on Cloudflare Pages and share it where you found the complaint (where community rules allow).",
+        "Market and advertise it: once organic visitors convert, run a capped $50–$100 ad test with First Ad (Google Search, Reddit or Meta) using the exact words buyers used in step 1.",
+        "Email every buyer a week later to ask what was missing, and kill or double down on ads after 7 days."
       ],
       "humanJob": "Know the niche. Your AI can write a beekeeping planner, but you have to know what beekeepers forget.",
       "firstProof": "A stranger pays without asking for a discount.",
-      "cashBeforeFirstSale": "$0 to $30, for a domain if you want one. Polar takes a cut of each sale",
+      "cashBeforeFirstSale": "$0 to $120, for a domain and an optional $50–$100 ad test. Polar takes a cut of each sale",
       "handsOnTime": "10 to 20 hours",
       "calendarTime": "1 to 2 weeks",
       "planFor": "the next two weeks, with this Saturday’s task first",
@@ -1460,13 +1460,13 @@
       "steps": [
         "Improve the prototype until strangers understand it without help.",
         "Write a one-page spec and send the same one to three manufacturers.",
-        "Pay for a sample before you pay for a batch.",
+        "Pay for a sample before you pay for a batch, and inspect it in person.",
         "Take pre-orders only once you have a sample you trust and a delivery date you believe.",
-        "Make a small batch, photograph it well, then pitch ten independent stores."
+        "Market and advertise it: photograph the finished batch well, pitch ten independent shops on Faire, and run a capped $100–$200 ad test (Meta, Reddit or Google Search) to prove strangers buy at your real margin."
       ],
       "humanJob": "Approve the sample in person. No AI can feel a sharp edge.",
       "firstProof": "Ten pre-orders at a price that covers the second batch.",
-      "cashBeforeFirstSale": "About $500 to $3,000 or more, for samples, a small batch, photos and shipping",
+      "cashBeforeFirstSale": "About $500 to $3,000 or more, for samples, a small batch, photos, shipping and launch ads",
       "handsOnTime": "40 hours or more",
       "calendarTime": "2 to 4 months, mostly waiting for quotes and samples",
       "planFor": "the next three months, in stages, with this Saturday’s task first",
@@ -1482,32 +1482,32 @@
         "calcom",
         "stripe",
         "cloudflare",
-        "marketing-skills",
+        "first-ad",
         "google-business-profile"
       ],
       "toolRoles": {
         "calcom": "Let people book without six emails",
         "stripe": "Send an invoice or a payment link",
         "cloudflare": "Host one page that says what you do",
-        "marketing-skills": "Sharpen the words on that page",
+        "first-ad": "Run a tightly geo-targeted local ad test once your booking link works",
         "google-business-profile": "Show up on Google Maps and collect reviews, if you meet customers in person"
       },
       "optional": [
         "cloudflare",
-        "marketing-skills",
+        "first-ad",
         "google-business-profile"
       ],
       "saturday": "Write down what you do, where, and what it costs, in five lines. Send it to five people who might need it or know someone who does.",
       "steps": [
         "Do one job for someone you know, at your real price.",
-        "Set up a booking link with real opening hours.",
-        "Send the invoice the same day the job is done.",
-        "Ask for one honest sentence you may quote, then publish your page.",
+        "Set up a booking link with real opening hours and send the invoice the same day the job is done.",
+        "Ask for one honest sentence you may quote, publish a clean one-page site, and claim your Google Business Profile for local Maps reviews.",
+        "Advertise locally: once your offer converts referrals, run a small $50–$100 geo-targeted Google Search or neighborhood ad test with First Ad and a strict daily cap.",
         "Put a 20-minute reminder in your calendar every Friday, and use the follow-up prompt below."
       ],
       "humanJob": "Turn up on time and be good at it.",
       "firstProof": "A second booking from the same customer.",
-      "cashBeforeFirstSale": "$0 to $50, for a domain if you want one, plus any license or insurance your work requires",
+      "cashBeforeFirstSale": "$0 to $100, for a domain and an optional local ad test, plus any license or insurance your work requires",
       "handsOnTime": "5 to 10 hours, plus the actual work",
       "calendarTime": "1 to 2 weeks",
       "planFor": "the next two weeks, with this Saturday’s task first",
