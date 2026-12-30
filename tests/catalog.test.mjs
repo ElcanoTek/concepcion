@@ -86,9 +86,10 @@ describe('catalog', () => {
     assert.doesNotMatch(JSON.stringify(catalog.fieldKits), /\bfleet\b/i);
     for (const file of ['llms.txt', 'llms-full.txt']) assert.ok(read(file).includes(catalog.sponsor.disclosure), file);
     for (const file of ['index.html', 'README.md']) {
-      assert.match(read(file), /three free MIT starter skills[\s\S]*Hostile Customer[\s\S]*Maker Ops[\s\S]*First Ad[\s\S]*goodwill/, file);
-      assert.doesNotMatch(read(file), /Made by Elcano|Elcano OSS/, file);
+      assert.match(read(file), /advertising technology company[\s\S]*clearly marked as ours/, file);
+      assert.doesNotMatch(read(file), /Made by Elcano\b|Elcano OSS|profitable B2B|stay out of the directory/, file);
     }
+    assert.doesNotMatch(catalog.sponsor.disclosure, /profitable|B2B|left out/i);
   });
 
   it('carries exactly the 18 tools we chose, stage by stage', () => {
@@ -195,6 +196,18 @@ describe('agent files', () => {
     for (const { url } of catalog.openness.standards) assert.ok(read('README.md').includes(url), `README: ${url}`);
   });
 
+  it('gives clear security and browser-use guidance to humans and agents', () => {
+    const html = read('index.html');
+    assert.match(html, /own computer/i);
+    assert.match(html, /dedicated accounts/i);
+    assert.match(html, /catch-all/i);
+    for (const file of ['llms.txt', 'llms-full.txt', 'SKILL.md']) {
+      const text = read(file);
+      assert.match(text, /own computer/i, file);
+      assert.match(text, /browser use/i, file);
+    }
+  });
+
   it('has valid skill frontmatter', () => {
     const [, front] = read('SKILL.md').match(/^---\n([\s\S]*?)\n---\n/);
     assert.match(front, /^name: concepcion$/m);
@@ -208,7 +221,7 @@ describe('index.html', () => {
   const html = read('index.html');
 
   it('has the sections in order, and links to each of them', () => {
-    const order = ['field-kits', 'chart', 'manifest', 'town-square', 'story', 'openness'].map((id) => html.indexOf(`id="${id}"`));
+    const order = ['field-kits', 'chart', 'manifest', 'safety', 'town-square', 'story', 'openness'].map((id) => html.indexOf(`id="${id}"`));
     assert.deepEqual(order, [...order].sort((a, b) => a - b));
     assert.ok(order[0] > html.indexOf('id="bench-title"'));
   });
