@@ -2,7 +2,7 @@
 
 ## The Town Square
 
-Our town square is [GitHub Issues](https://github.com/ElcanoTek/concepcion/issues). There is no Discord, forum or feed. You need a free GitHub account and no code.
+Our town square lives on [GitHub Issues](https://github.com/ElcanoTek/concepcion/issues), where everything is tracked in public. You only need a free GitHub account and no code.
 
 - [I made a thing](https://github.com/ElcanoTek/concepcion/issues/new?template=show-and-tell.yml): show it, finished or not
 - [I am stuck](https://github.com/ElcanoTek/concepcion/issues/new?template=help-question.yml): ask a question
