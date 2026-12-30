@@ -90,6 +90,7 @@ describe('catalog', () => {
       assert.doesNotMatch(read(file), /Made by Elcano\b|Elcano OSS|profitable B2B|stay out of the directory/, file);
     }
     assert.doesNotMatch(catalog.sponsor.disclosure, /profitable|B2B|left out/i);
+    assert.match(read('src/app.js'), /badge-sponsor[\s\S]*By \$\{catalog\.sponsor\.name\}/);
   });
 
   it('carries exactly the 18 tools we chose, stage by stage', () => {

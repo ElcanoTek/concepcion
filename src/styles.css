@@ -241,6 +241,7 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
 .badge { padding: .15rem .55rem; border: 1px solid var(--line); border-radius: .3rem; color: var(--muted); font-size: .8125rem; font-weight: 500; }
 .badge[class*='format-'] { border-color: currentColor; color: var(--marian-ink); }
 .badge.format-human { color: var(--sea); }
+.badge.badge-sponsor { border-color: var(--gilt-ink); background: light-dark(#FAF1DE, #272011); color: var(--gilt-ink); font-weight: 600; }
 .blurb { text-wrap: pretty; }
 .caution { padding-left: .8rem; border-left: 2px solid var(--gilt); color: var(--muted); font-size: .9rem; line-height: 1.5; }
 .connection { display: flex; align-items: baseline; gap: .5rem; font-size: .9rem; font-weight: 600; }

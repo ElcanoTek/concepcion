@@ -183,12 +183,15 @@ function start(catalog) {
     const request = buildToolRequest(tool);
     const text = request && el('pre', { class: 'prompt', tabindex: '0', 'aria-label': `Setup request for ${tool.name}` }, request);
 
+    const bySponsor = tool.maker === catalog.sponsor.name;
+
     return el('li', { class: 'tool', 'data-tool': tool.id },
       el('p', { class: 'tool-stage' }, el('span', { class: 'tool-number' }, stage.number), ` ${stage.name}`),
       el('h3', { tabindex: '-1' }, tool.name),
       el('p', { class: 'badges' },
         el('span', { class: `badge format-${tool.format}` }, format.name),
-        el('span', { class: 'badge' }, tool.price)),
+        el('span', { class: 'badge' }, tool.price),
+        bySponsor && el('span', { class: 'badge badge-sponsor' }, `By ${catalog.sponsor.name}`)),
       el('p', { class: 'blurb' }, tool.blurb),
       tool.caution && el('p', { class: 'caution' }, tool.caution),
       el('p', { class: 'connection' }),
@@ -282,8 +285,15 @@ function start(catalog) {
   const wide = matchMedia('(min-width: 62.01rem)').matches;
 
   function kitCard(fieldKit, index) {
-    const parts = fieldKit.tools.map((id) => el('li', {}, el('strong', {}, toolOf.get(id).name),
-      fieldKit.optional.includes(id) && ' (optional)', `: ${fieldKit.toolRoles[id]}.`));
+    const parts = fieldKit.tools.map((id) => {
+      const t = toolOf.get(id);
+      return el('li', {},
+        el('strong', {}, t.name),
+        t.maker === catalog.sponsor.name && ' ',
+        t.maker === catalog.sponsor.name && el('span', { class: 'badge badge-sponsor' }, `By ${catalog.sponsor.name}`),
+        fieldKit.optional.includes(id) && ' (optional)',
+        `: ${fieldKit.toolRoles[id]}.`);
+    });
     const followUp = fieldKit.followUpPrompt && el('pre', { class: 'prompt', tabindex: '0', 'aria-label': 'Weekly follow-up prompt' }, fieldKit.followUpPrompt);
     return el('article', { class: index === 0 ? 'kit featured' : 'kit', 'data-kit': fieldKit.id },
       el('div', { class: 'kit-lid' },
