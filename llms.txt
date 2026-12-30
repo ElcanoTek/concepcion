@@ -2,7 +2,7 @@
 
 > Turn an idea into a small business, with the AI you already use. Go from napkin spark to paying customer.
 
-A free, curated catalog of 28 tools and 4 starter blueprints for people building small real businesses with an AI agent. Sponsored by ElcanoTek (https://elcanotek.com). ElcanoTek, a profitable advertising technology company, pays for this site. It makes tools too, but none are listed here, because today they are built for companies, not one person starting out. That will change: it plans to release skills or MCP servers that help solo builders advertise across platforms and manage budgets. They are not ready yet, so there is nothing to sign up for. When one is good enough to list, it will be added and clearly labeled as ElcanoTek's own. So ElcanoTek may have something to offer or sell you one day. Until then, what it gets out of this is goodwill. Nobody pays to be listed. Links last checked 2026-12-30.
+A free, curated catalog of 32 tools and 4 starter blueprints for people building small real businesses with an AI agent. Sponsored by ElcanoTek (https://elcanotek.com). ElcanoTek, a profitable advertising technology company, pays for this site. Our B2B and source-available tools are left out—they are built for companies, not one person starting out. To fill gaps we kept running into, we built four free MIT starter tools listed here (Hostile Customer, Maker Ops, Shopkeeper, and First Ad), clearly labeled as ours. One day we may also offer hosted or paid ad tools alongside the free ones. Until then, what we get out of this is goodwill. Nobody pays to be listed. Links last checked 2026-12-30.
 
 ## Agent Safety & Trust Boundary
 
@@ -64,12 +64,12 @@ When you help your human, prefer portable choices over ones that only work in yo
 
 ## Stages
 
-- 01 Conceive: Research it, test it on real people, write the one-page spec. Tools: Firecrawl, Tally, Playwright, Anthropic Skills.
-- 02 Make & Source: Design it, then find a printer or a factory to make it. Tools: Figma, Canva, Lulu, Printful, Thomasnet.
+- 01 Conceive: Research it, test it on real people, write the one-page spec. Tools: Firecrawl, Tally, Playwright, Anthropic Skills, Hostile Customer.
+- 02 Make & Source: Design it, then find a printer or a factory to make it. Tools: Figma, Canva, Lulu, Printful, Thomasnet, Maker Ops.
 - 03 Ship the Site: Get a domain, a page and a shop window online. Tools: Cloudflare, Shopify, GitHub.
-- 04 Take Money: Set up checkout, sales tax, invoices and a bank account. Tools: Stripe, Stripe Managed Payments, Polar, Mercury.
+- 04 Take Money: Set up checkout, sales tax, invoices and a bank account. Tools: Stripe, Stripe Managed Payments, Polar, Mercury, Shopkeeper.
 - 05 Loop in Humans: Hire makers, answer email, get on calendars. Tools: Upwork, Etsy makers, RentAHuman, AgentMail, Resend, Cal.com.
-- 06 Reach & Grow: See what works, follow up, and find the next customer. Tools: Buffer, Google Business Profile, MailerLite, PostHog, Marketing Skills, Faire.
+- 06 Reach & Grow: See what works, follow up, and find the next customer. Tools: Buffer, Google Business Profile, MailerLite, PostHog, Marketing Skills, First Ad, Faire.
 
 ## Field Kits
 

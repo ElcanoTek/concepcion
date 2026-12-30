@@ -44,7 +44,7 @@ describe('filterTools', () => {
   });
 
   it('finds the obvious things a shopkeeper would type', () => {
-    assert.deepEqual(search('printer').sort(), ['lulu', 'printful']);
+    assert.deepEqual(search('printer').sort(), ['lulu', 'maker-ops', 'printful']);
     assert.deepEqual(search('taxes').sort(), ['polar', 'stripe-managed']);
     assert.deepEqual(search('tax').sort(), ['polar', 'stripe-managed']);
     assert.equal(search('book')[0], 'lulu');
@@ -53,11 +53,11 @@ describe('filterTools', () => {
     assert.equal(search('form')[0], 'tally');
     assert.deepEqual(search('email list'), ['mailerlite']);
     for (const id of ['stripe', 'polar', 'shopify']) assert.ok(search('sell').includes(id), id);
-    for (const word of ['candle', 'newsletter', 'invoice', 'hire', 'domain', 'logo', 'calendar', 'bank']) assert.ok(search(word).length, word);
+    for (const word of ['candle', 'newsletter', 'invoice', 'hire', 'domain', 'logo', 'calendar', 'bank', 'margin', 'critique']) assert.ok(search(word).length, word);
   });
 
   it('matches from the start of words, so "ads" is not in "reads" or "downloads"', () => {
-    assert.deepEqual(search('ads'), ['marketing-skills']);
+    assert.deepEqual(search('ads').sort(), ['first-ad', 'marketing-skills']);
     assert.ok(tool('polar').keywords.includes('downloads'), 'the trap is still there');
     assert.deepEqual(search('rinter'), []);
   });

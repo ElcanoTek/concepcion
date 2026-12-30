@@ -69,16 +69,23 @@ describe('catalog', () => {
     for (const tool of starters) assert.ok(tool.difficulty !== 'developer' && tool.connection !== 'developer', tool.id);
   });
 
-  it('recommends none of our sponsor\'s own tools, and says why', () => {
+  it('keeps B2B and BSL sponsor tools out while listing only free MIT starter tools from ElcanoTek', () => {
     assert.ok(!catalog.formats.some((f) => f.id === 'elcano'));
+    const allowedElcano = new Set(['hostile-customer', 'maker-ops', 'shopkeeper', 'first-ad']);
+    const elcanoTools = catalog.tools.filter((t) => /elcano/i.test(JSON.stringify([t.id, t.name, t.maker, t.url, t.mcp, t.install])));
+    assert.deepEqual(new Set(elcanoTools.map((t) => t.id)), allowedElcano);
+    for (const tool of elcanoTools) {
+      assert.equal(tool.license, 'MIT', tool.id);
+      assert.equal(tool.price, 'Free', tool.id);
+      assert.equal(tool.maker, 'ElcanoTek', tool.id);
+    }
     for (const tool of catalog.tools) {
-      assert.doesNotMatch(JSON.stringify([tool.id, tool.name, tool.maker, tool.url, tool.mcp, tool.install]), /elcano/i, tool.id);
       assert.doesNotMatch(tool.license, /BSL/, tool.id);
     }
     assert.doesNotMatch(JSON.stringify(catalog.fieldKits), /elcano|fleet/i);
     for (const file of ['llms.txt', 'llms-full.txt']) assert.ok(read(file).includes(catalog.sponsor.disclosure), file);
     for (const file of ['index.html', 'README.md']) {
-      assert.match(read(file), /built for companies, not one person starting out[\s\S]*advertise across platforms and manage budgets[\s\S]*aren’t ready yet[\s\S]*label it clearly as ours[\s\S]*sell, you one day[\s\S]*goodwill/, file);
+      assert.match(read(file), /Hostile Customer[\s\S]*Maker Ops[\s\S]*Shopkeeper[\s\S]*First Ad[\s\S]*goodwill/, file);
       assert.doesNotMatch(read(file), /Made by Elcano|Elcano OSS/, file);
     }
   });

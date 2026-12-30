@@ -2,7 +2,7 @@
 
 > Turn an idea into a small business, with the AI you already use. Go from napkin spark to paying customer.
 
-Generated from https://concepcion.ai/catalog.json. Links last checked 2026-12-30. ElcanoTek, a profitable advertising technology company, pays for this site. It makes tools too, but none are listed here, because today they are built for companies, not one person starting out. That will change: it plans to release skills or MCP servers that help solo builders advertise across platforms and manage budgets. They are not ready yet, so there is nothing to sign up for. When one is good enough to list, it will be added and clearly labeled as ElcanoTek's own. So ElcanoTek may have something to offer or sell you one day. Until then, what it gets out of this is goodwill. Nobody pays to be listed.
+Generated from https://concepcion.ai/catalog.json. Links last checked 2026-12-30. ElcanoTek, a profitable advertising technology company, pays for this site. Our B2B and source-available tools are left out—they are built for companies, not one person starting out. To fill gaps we kept running into, we built four free MIT starter tools listed here (Hostile Customer, Maker Ops, Shopkeeper, and First Ad), clearly labeled as ours. One day we may also offer hosted or paid ad tools alongside the free ones. Until then, what we get out of this is goodwill. Nobody pays to be listed.
 
 ## Agent Safety & Trust Boundary
 
@@ -222,6 +222,19 @@ Ready-made know-how for documents, spreadsheets, slide decks and design. Handy w
 - Install, after approval: `npx skills add anthropics/skills`
 - Note: Read the license of each skill. The document skills carry their own terms.
 
+#### Hostile Customer
+
+Turns your AI into a skeptical buyer with 10 seconds on a phone and a simplicity editor that cuts half the bloat before you spend a dollar.
+
+- Type: Teaches your AI (Agent Skill), by ElcanoTek
+- Price: Free. License: MIT
+- Difficulty: beginner. Needs: Any AI chat, or a terminal to install
+- Connection: Connects directly
+- Connects directly to: Claude Code, Codex, Antigravity, Crush, Hermes, OpenClaw, Fleet
+- Official link: https://github.com/ElcanoTek/hostile-customer-skill
+- Install, after approval: `npx skills add ElcanoTek/hostile-customer-skill`
+- Note: Free MIT skill built by our sponsor ElcanoTek. Chat-app users can paste the raw SKILL.md directly into Claude or ChatGPT.
+
 ### 02 Make & Source
 
 Design it, then find a printer or a factory to make it.
@@ -285,6 +298,19 @@ A long-running directory of North American manufacturers. Have your agent draft 
 - Connection: Your AI helps, you click
 - Official link: https://www.thomasnet.com
 - Note: The site blocks many bots, so expect to do the searching in your own browser.
+
+#### Maker Ops
+
+Playbooks for printer and factory quotes, fixed-scope briefs for hiring human helpers, and fulfilling your first ten real orders by hand.
+
+- Type: Teaches your AI (Agent Skill), by ElcanoTek
+- Price: Free. License: MIT
+- Difficulty: beginner. Needs: Any AI chat, or a terminal to install
+- Connection: Connects directly
+- Connects directly to: Claude Code, Codex, Antigravity, Crush, Hermes, OpenClaw, Fleet
+- Official link: https://github.com/ElcanoTek/maker-ops-skill
+- Install, after approval: `npx skills add ElcanoTek/maker-ops-skill`
+- Note: Free MIT skill built by our sponsor ElcanoTek. Chat-app users can paste the raw SKILL.md directly into Claude or ChatGPT.
 
 ### 03 Ship the Site
 
@@ -385,6 +411,19 @@ Ask your business bank account a question in plain English. Your agent can reque
 - Official link: https://docs.mercury.com/docs/what-is-mercury-mcp
 - MCP server: https://mcp.mercury.com/mcp (streamable HTTP, auth: oauth)
 - Caution: Connect it read-only. Add write access later, if you ever miss it.
+
+#### Shopkeeper
+
+Local calculator for real margins, payment fees, break-even ad spend, print book spine widths, UTM links, and pre-launch checks.
+
+- Type: Connects to your AI (MCP server), by ElcanoTek
+- Price: Free. License: MIT
+- Difficulty: some-setup. Needs: Node.js 20+ (runs locally, zero API keys)
+- Connection: Connects directly
+- Connects directly to: Claude Code, Codex, Antigravity, Crush, Hermes, OpenClaw, Fleet
+- Official link: https://github.com/ElcanoTek/shopkeeper-mcp
+- MCP command, after approval: `npx -y github:ElcanoTek/shopkeeper-mcp`
+- Note: Free MIT MCP server built by our sponsor ElcanoTek. Zero external dependencies or network calls.
 
 ### 05 Loop in Humans
 
@@ -527,6 +566,20 @@ A marketer's playbook in skill form: page copy, search, pricing and launches. Yo
 - Connects directly to: Claude Code, Codex, Antigravity, Crush, Hermes, OpenClaw, Fleet
 - Official link: https://github.com/coreyhaines31/marketingskills
 - Install, after approval: `npx skills add coreyhaines31/marketingskills`
+
+#### First Ad
+
+Walks you through a disciplined first $50-$200 ad test across Meta, Google, Reddit, TikTok, or Etsy Ads—turning off the traps that burn budget.
+
+- Type: Teaches your AI (Agent Skill), by ElcanoTek
+- Price: Free. License: MIT
+- Difficulty: beginner. Needs: Any AI chat, or a terminal to install
+- Connection: Connects directly
+- Connects directly to: Claude Code, Codex, Antigravity, Crush, Hermes, OpenClaw, Fleet
+- Official link: https://github.com/ElcanoTek/first-ad-skill
+- Install, after approval: `npx skills add ElcanoTek/first-ad-skill`
+- Caution: You approve every dollar, daily cap, and ad before it goes live. Set a hard stop-loss before spending.
+- Note: Free MIT skill built by our sponsor ElcanoTek. Chat-app users can paste the raw SKILL.md directly into Claude or ChatGPT.
 
 #### Faire
 
