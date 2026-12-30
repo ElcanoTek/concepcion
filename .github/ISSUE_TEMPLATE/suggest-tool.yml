@@ -1,0 +1,52 @@
+name: Suggest a tool or Field Kit
+description: Something that helps a small business get from idea to paying customer
+title: "Suggest: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Please leave out customer details, API keys and private addresses.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you suggesting?
+      options: [A tool, A Field Kit]
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official link
+      description: The vendor's own page or repository, starting with https://. Leave blank for a Field Kit.
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Main stage
+      description: A guess is fine.
+      options: [Not sure, 01 Conceive, 02 Make & Source, 03 Ship the Site, 04 Take Money, 05 Loop in Humans, 06 Reach & Grow, Several]
+  - type: textarea
+    id: why
+    attributes:
+      label: What does it let a small business do?
+      description: For a Field Kit, list the steps, the tools, and the part only a person can do.
+    validations:
+      required: true
+  - type: input
+    id: terms
+    attributes:
+      label: License or pricing
+      placeholder: Free, free to start, a cut of each sale
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Do you have a connection to it?
+      description: Makers are welcome to suggest their own work. We just want to know.
+      options: ["No, I only use it", "Yes, I make it or work there", "Yes, I am paid to promote it"]
+    validations:
+      required: true

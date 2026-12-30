@@ -1,0 +1,53 @@
+# Contributing
+
+## The Town Square
+
+Our town square is [GitHub Issues](https://github.com/ElcanoTek/concepcion/issues). There is no Discord, forum or feed. You need a free GitHub account and no code.
+
+- [I made a thing](https://github.com/ElcanoTek/concepcion/issues/new?template=show-and-tell.yml): show it, finished or not
+- [I am stuck](https://github.com/ElcanoTek/concepcion/issues/new?template=help-question.yml): ask a question
+- [Suggest a tool or Field Kit](https://github.com/ElcanoTek/concepcion/issues/new?template=suggest-tool.yml)
+- [Report a problem](https://github.com/ElcanoTek/concepcion/issues/new?template=bug-report.yml)
+
+Everything there is public. Never post customer details, API keys or private addresses. Be kind to beginners, because most of us are one at something. If you are promoting your own work, say so.
+
+If you would rather change the site yourself, open a pull request.
+
+## What belongs here
+
+A tool should help someone with a small budget get closer to a paying customer. It should also be:
+
+- real and maintained, with an official page
+- usable through an agent, or worth pausing the agent for
+- clear about what it costs
+
+Makers may suggest their own tools. Say so in the pull request. Listings cannot be bought. ElcanoTek’s own business tools stay out too, for the reason given in the README.
+
+## Adding a tool
+
+1. Add an entry to `src/data/catalog.json`, next to others in the same stage.
+2. Check the link, endpoint and install command against the vendor's own docs. Avoid deprecated packages.
+3. Set `connection` honestly: `direct` if an agent has an open-standard or documented route, `assisted` if the person clicks through a website, `developer` if it takes code or a server. List `harnesses` only for `direct` tools. A tool that runs a local command cannot list a chat app.
+4. Keep the blurb under 180 characters. Say what it does for a shopkeeper, in plain words.
+5. Give it a plain `price` (Free, Free to start, Pay per sale or Paid), a `license`, a `difficulty`, what it `needs`, and the `keywords` a shopper would search for.
+6. Use `caution` for anything that could cost money, leak data or surprise someone, because it always shows on the card. Use `note` for setup details.
+7. If the number of tools changed, update the count in `index.html`.
+8. Run:
+
+```sh
+python3 scripts/sync_agent_files.py
+node --test tests/*.test.mjs
+```
+
+Update `lastVerified` only when you have rechecked every link.
+
+## Changing a Field Kit
+
+Keep it to five tools, each with a job in `toolRoles`, and mark the ones a beginner can skip in `optional`. `saturday` must be one two-hour task that needs no new accounts. Times and costs are rough estimates, so say where yours come from in the pull request.
+
+## House rules
+
+- No third-party scripts, fonts, images, embeds or trackers.
+- Catalog text reaches the page through `textContent` only.
+- No secrets in examples. Prefer OAuth endpoints.
+- No social links, chat servers or signup forms. The Town Square is enough.

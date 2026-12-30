@@ -1,0 +1,71 @@
+# Cache control and security headers for Cloudflare Pages (concepcion.ai).
+#
+# Cloudflare Pages applies EVERY rule that matches a path, and comma-joins
+# duplicate headers instead of overriding them. So the catch-all below must
+# not set Cache-Control, and each path matches at most one Cache-Control rule.
+#
+# The script hash covers the inline theme script in index.html and 404.html.
+# If you edit that script, tests/security.test.mjs prints the new hash.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-7XjX3mWtZI0FPrp4sVSD4EyXBTbYi+TzqwgoE2Dc0fY='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# Pages name a release, so they are always rechecked.
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/404.html
+  Cache-Control: no-cache
+
+# Requested with a ?v=<content hash> (scripts/fingerprint_assets.py), so each URL never changes.
+/src/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Agent endpoints. Stable URLs, always revalidated, readable from any origin.
+/catalog.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=0, must-revalidate
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=0, must-revalidate
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=0, must-revalidate
+/SKILL.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Crawlers and browsers also fetch these without a hash, so they are revalidated.
+/robots.txt
+  Cache-Control: public, max-age=0, must-revalidate
+/sitemap.xml
+  Cache-Control: public, max-age=0, must-revalidate
+/site.webmanifest
+  Cache-Control: public, max-age=0, must-revalidate
+/favicon.svg
+  Cache-Control: public, max-age=0, must-revalidate
+/favicon.ico
+  Cache-Control: public, max-age=0, must-revalidate
+/favicon-32x32.png
+  Cache-Control: public, max-age=0, must-revalidate
+/apple-touch-icon.png
+  Cache-Control: public, max-age=0, must-revalidate
+/icon-192.png
+  Cache-Control: public, max-age=0, must-revalidate
+/icon-512.png
+  Cache-Control: public, max-age=0, must-revalidate
+/og-image.png
+  Cache-Control: public, max-age=0, must-revalidate
