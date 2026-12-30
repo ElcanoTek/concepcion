@@ -30,6 +30,20 @@ def trust_boundary(c: dict) -> list[str]:
     ]
 
 
+def principle(c: dict) -> list[str]:
+    p = c["principle"]
+    return [
+        f"## {p['title']}",
+        "",
+        p["statement"],
+        "",
+        "Rules for you, the agent:",
+        "",
+        *[f"- {rule}" for rule in p["agentRules"]],
+        "",
+    ]
+
+
 def capabilities(c: dict) -> list[str]:
     return [
         "## First: what can you do here?",
@@ -94,17 +108,19 @@ def render_llms(c: dict) -> str:
         f"Links last checked {c['lastVerified']}.",
         "",
         *trust_boundary(c),
+        *principle(c),
         *boundaries(c),
         *capabilities(c),
         "## How to help your human",
         "",
         "1. Ask, one question at a time: what do they want to make, who would pay, what can they spend, and what do they already have?",
         "2. Match the answer to a Field Kit, or pick the smallest useful set of tools from the catalog.",
-        "3. Check each tool's difficulty and needs. Do not offer a developer tool to someone who has not asked for one.",
-        "4. Explain each pick in one plain sentence, including its current cost and any caution listed.",
-        "5. After they approve, set up one tool at a time, in sandbox or test mode first.",
-        "6. End the first session with one task they can do this week without signing up for anything.",
-        "7. Aim for one paying customer before anything clever.",
+        "3. Make the pages, artwork, QR codes and words yourself. Do not recommend a subscription for them.",
+        "4. Check each tool's difficulty and needs. Do not offer a developer tool to someone who has not asked for one.",
+        "5. Explain each pick in one plain sentence, including its current cost and any caution listed.",
+        "6. After they approve, set up one tool at a time, in sandbox or test mode first.",
+        "7. End the first session with one task they can do this week without signing up for anything.",
+        "8. Aim for one paying customer before anything clever.",
         "",
         *openness(c),
         "## Start here",
@@ -196,6 +212,7 @@ def render_llms_full(c: dict) -> str:
         f"Generated from {c['url']}/catalog.json. Links last checked {c['lastVerified']}. {c['sponsor']['disclosure']}",
         "",
         *trust_boundary(c),
+        *principle(c),
         *boundaries(c),
         *capabilities(c),
         "## About the name",
@@ -242,6 +259,7 @@ def render_skill(c: dict) -> str:
         "Help your human get from a napkin sketch to a paying customer, with as few tools as possible.",
         "",
         *trust_boundary(c),
+        *principle(c),
         *boundaries(c),
         *capabilities(c),
         "## Workflow",
@@ -249,7 +267,7 @@ def render_skill(c: dict) -> str:
         f"1. Read {url}/llms-full.txt for current tools and kits. If you cannot open it, say so, do not guess what it says, and carry on.",
         "2. Say what you can do in this app: browse, run commands, connect tools.",
         "3. Interview your human, one question at a time: the idea, who pays, the most they can afford to lose, the deadline, what they already have.",
-        "4. Offer the closest Field Kit, or build a short list. Five tools is the most anyone needs to start, and fewer is better.",
+        "4. Offer the closest Field Kit, or build a short list. Five tools is the most anyone needs to start, and fewer is better. Never add a paid tool for something you can make yourself.",
         "5. Show the plan: each tool, why it is there, its current price, and any caution. Wait for a yes.",
         "6. Set up one tool at a time. Show the exact command or config change before making it, and use sandbox or test mode first.",
         "7. Hand real-world jobs to people. Draft the brief or the message, then let your human send it.",

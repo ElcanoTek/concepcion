@@ -9,6 +9,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (name) => readFileSync(`${root}/${name}`, 'utf8');
 const catalog = JSON.parse(read('src/data/catalog.json'));
 const idSet = (list) => new Set(list.map((x) => x.id));
+const find = (id) => catalog.tools.find((t) => t.id === id);
 
 const REQUIRED = ['id', 'name', 'maker', 'stage', 'format', 'price', 'license', 'connection', 'difficulty', 'needs', 'blurb', 'keywords', 'url'];
 const OPTIONAL = ['starter', 'harnesses', 'mcp', 'install', 'caution', 'note'];
@@ -17,7 +18,7 @@ describe('catalog', () => {
   it('has the expected shape', () => {
     assert.equal(catalog.stages.length, 6);
     assert.equal(catalog.fieldKits.length, 4);
-    assert.ok(catalog.tools.length >= 24 && catalog.tools.length <= 40);
+    assert.ok(catalog.tools.length >= 14 && catalog.tools.length <= 22);
     assert.match(catalog.lastVerified, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(catalog.trustBoundary.length >= 5);
   });
@@ -65,13 +66,13 @@ describe('catalog', () => {
 
   it('starts with six picks that a beginner can use', () => {
     const starters = catalog.tools.filter((t) => t.starter);
-    assert.equal(starters.length, 6);
+    assert.deepEqual(new Set(starters.map((t) => t.id)), new Set(['hostile-customer', 'printful', 'cloudflare', 'stripe', 'google-workspace', 'google-business-profile']));
     for (const tool of starters) assert.ok(tool.difficulty !== 'developer' && tool.connection !== 'developer', tool.id);
   });
 
-  it('keeps B2B and BSL sponsor tools out while listing only free MIT starter tools from ElcanoTek', () => {
+  it('keeps B2B and BSL sponsor tools out while listing only free MIT starter skills from ElcanoTek', () => {
     assert.ok(!catalog.formats.some((f) => f.id === 'elcano'));
-    const allowedElcano = new Set(['hostile-customer', 'maker-ops', 'shopkeeper', 'first-ad']);
+    const allowedElcano = new Set(['hostile-customer', 'maker-ops', 'first-ad']);
     const elcanoTools = catalog.tools.filter((t) => /elcano/i.test(JSON.stringify([t.id, t.name, t.maker, t.url, t.mcp, t.install])));
     assert.deepEqual(new Set(elcanoTools.map((t) => t.id)), allowedElcano);
     for (const tool of elcanoTools) {
@@ -85,20 +86,53 @@ describe('catalog', () => {
     assert.doesNotMatch(JSON.stringify(catalog.fieldKits), /\bfleet\b/i);
     for (const file of ['llms.txt', 'llms-full.txt']) assert.ok(read(file).includes(catalog.sponsor.disclosure), file);
     for (const file of ['index.html', 'README.md']) {
-      assert.match(read(file), /Hostile Customer[\s\S]*Maker Ops[\s\S]*Shopkeeper[\s\S]*First Ad[\s\S]*goodwill/, file);
+      assert.match(read(file), /three free MIT starter skills[\s\S]*Hostile Customer[\s\S]*Maker Ops[\s\S]*First Ad[\s\S]*goodwill/, file);
       assert.doesNotMatch(read(file), /Made by Elcano|Elcano OSS/, file);
     }
   });
 
-  it('fills the forms and growth gaps with tools checked against their vendors', () => {
-    const servers = { buffer: 'https://mcp.buffer.com/mcp', mailerlite: 'https://mcp.mailerlite.com/mcp', tally: 'https://api.tally.so/mcp' };
-    const find = (id) => catalog.tools.find((t) => t.id === id);
-    for (const [id, url] of Object.entries(servers)) assert.deepEqual(find(id).mcp, { transport: 'http', url, auth: 'oauth' }, id);
+  it('carries exactly the 18 tools we chose, stage by stage', () => {
+    const byStage = Object.fromEntries(catalog.stages.map(({ id }) => [id, catalog.tools.filter((t) => t.stage === id).map((t) => t.id)]));
+    assert.deepEqual(byStage, {
+      conceive: ['hostile-customer', 'playwright'],
+      make: ['printful', 'lulu', 'thomasnet', 'maker-ops'],
+      ship: ['cloudflare', 'shopify', 'etsy', 'github'],
+      money: ['stripe'],
+      humans: ['google-workspace', 'upwork', 'rentahuman', 'agentmail'],
+      grow: ['google-business-profile', 'mailchimp', 'first-ad'],
+    });
+  });
+
+  it('leaves out what an agent can make, and what an established company already covers', () => {
+    const cut = /firecrawl|tally|anthropic skills|figma|canva|\bpolar\b|mercury|shopkeeper|\bresend\b|cal\.com|\bbuffer\b|mailerlite|posthog|marketing skills|\bfaire\b/i;
+    for (const file of ['src/data/catalog.json', 'llms.txt', 'llms-full.txt', 'SKILL.md', 'index.html', 'README.md', 'src/kit.js']) {
+      assert.equal(read(file).match(cut)?.[0], undefined, file);
+    }
+    assert.ok(!catalog.tools.some((t) => t.id === 'stripe-managed'), 'Managed Payments lives on the Stripe card');
+    assert.match(find('stripe').note, /Managed Payments[\s\S]*6\.4% \+ \$0\.30/);
+    assert.match(find('stripe').caution, /digital products only/);
+  });
+
+  it('is honest about the young, the merged and the easily misused', () => {
+    assert.match(find('rentahuman').caution, /young marketplace/);
+    assert.match(find('agentmail').caution, /^Not for customers: use Google Workspace/);
+    assert.match(find('agentmail').blurb, /you and your agent/);
+    assert.match(find('printful').note, /FYUL/);
+    assert.match(find('thomasnet').maker, /Xometry/);
+    assert.equal(find('etsy').url, 'https://www.etsy.com/sell');
+  });
+
+  it('keeps Google and Mailchimp safe for beginners', () => {
+    const workspace = find('google-workspace');
+    assert.equal(workspace.connection, 'assisted');
+    assert.equal(workspace.mcp, undefined);
+    assert.match(workspace.caution, /keep approval on[\s\S]*Google Cloud project/);
+    assert.deepEqual(find('mailchimp').mcp, { transport: 'http', url: 'https://mcp.mailchimp.com/mcp', auth: 'oauth' });
+    assert.match(find('mailchimp').caution, /off until you turn them on/);
     const google = find('google-business-profile');
     assert.equal(google.connection, 'assisted');
     assert.match(google.caution, /Online-only shops are not eligible/);
-    const [, , , service] = catalog.fieldKits;
-    assert.ok(service.optional.includes('google-business-profile'));
+    assert.ok(catalog.fieldKits.find((k) => k.id === 'local-service').optional.includes('google-business-profile'));
   });
 
   it('keeps tool names plain, since the badge says what kind they are', () => {
@@ -141,6 +175,15 @@ describe('agent files', () => {
     }
     assert.match(read('SKILL.md'), /If you cannot open it, say so, do not guess/);
     for (const kit of catalog.fieldKits) assert.ok(read('llms-full.txt').includes(kit.saturday), kit.id);
+  });
+
+  it('tell agents to build it before they recommend buying it', () => {
+    const { title, statement, agentRules } = catalog.principle;
+    assert.match(statement, /QR code[\s\S]*Do not pay a monthly subscription/);
+    assert.match(agentRules[0], /Do not recommend a paid subscription[\s\S]*QR codes[\s\S]*mockups[\s\S]*simple forms[\s\S]*landing pages/);
+    for (const file of ['llms.txt', 'llms-full.txt', 'SKILL.md']) {
+      for (const text of [`## ${title}\n`, statement, ...agentRules]) assert.ok(read(file).includes(text), `${file}: ${text}`);
+    }
   });
 
   it('state the openness principle and its standards', () => {
@@ -187,6 +230,8 @@ describe('index.html', () => {
       assert.ok(html.includes(`<span class="port-name">${stage.name.replace('&', '&amp;')}</span><span class="port-summary">${stage.summary}</span>`), stage.id);
     }
     assert.ok(html.includes(`<p>${catalog.tools.length} tools worth carrying.`), 'tool count');
+    assert.ok(read('README.md').includes(`the catalog is ${catalog.tools.length} tools`), 'README tool count');
+    assert.ok(read('CONTRIBUTING.md').includes(`The catalog holds ${catalog.tools.length} tools.`), 'CONTRIBUTING tool count');
     assert.ok(html.includes(catalog.openness.title) && html.includes(catalog.openness.statement) && html.includes(catalog.openness.caveat), 'openness');
     for (const { name, url, summary } of catalog.openness.standards) {
       assert.ok(html.includes(`<a href="${url}" rel="noopener noreferrer">${name}</a><p>${summary}</p>`), name);
