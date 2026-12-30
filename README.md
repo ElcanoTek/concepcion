@@ -8,7 +8,7 @@ The name is Spanish for "conception". It was also the ship Juan Sebastián Elcan
 
 ## Build it before you buy it
 
-Your AI can make the page, the artwork, the QR code and the words from scratch. Do not pay a monthly subscription for what an agent can build in ten seconds.
+Your AI can make the page, the artwork, the QR code and the words from scratch. Do not pay a monthly subscription for what your AI can build directly.
 
 So the catalog is 18 tools, not hundreds. It carries the real-world rails an agent cannot fake: payments, printing, domains, email, listings and people. We favor boring, long-established companies built to last, plus a few specialist tools that genuinely pull their weight.
 
@@ -58,4 +58,4 @@ The [issues page](https://github.com/ElcanoTek/concepcion/issues) is our town sq
 
 The code is [MIT](LICENSE). The bundled fonts use the [SIL Open Font License](fonts/OFL-NOTICES.txt).
 
-Concepción is sponsored by [ElcanoTek](https://elcanotek.com), a profitable B2B adtech company. Our business and source-available tools stay out of the directory. To fill gaps we kept hitting, we built three free MIT starter skills listed here ([Hostile Customer](https://github.com/ElcanoTek/hostile-customer-skill), [Maker Ops](https://github.com/ElcanoTek/maker-ops-skill), and [First Ad](https://github.com/ElcanoTek/first-ad-skill)), clearly labeled as ours. One day we may also offer hosted or paid ad tools alongside the free ones. Until then, what we get out of this is goodwill. Nobody pays to be listed.
+Concepción is sponsored by [ElcanoTek](https://elcanotek.com), an advertising technology company. The site is free, has no ads or trackers, and nobody pays to be listed. Any tools made by ElcanoTek—including [Hostile Customer](https://github.com/ElcanoTek/hostile-customer-skill), [Maker Ops](https://github.com/ElcanoTek/maker-ops-skill), and [First Ad](https://github.com/ElcanoTek/first-ad-skill)—are clearly marked as ours.
