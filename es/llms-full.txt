@@ -54,7 +54,7 @@ Cada herramienta tiene un estado de conexión:
 
 ## Sobre el nombre
 
-Una concepción es el momento en que algo empieza, y la Concepción fue la nao en la que Juan Sebastián Elcano zarpó de España como maestre en 1519. La nao cruzó el Pacífico, pero nunca volvió a casa: en 1521, sin gente suficiente, su tripulación rescató lo que aún servía y la quemó frente a Bohol. Elcano siguió adelante y en 1522 llegó a España al mando de la Victoria y completó la primera vuelta al mundo.
+Una concepción es el momento en que algo empieza, y la Concepción fue la nao en la que Juan Sebastián Elcano zarpó de España en 1519. A mitad de camino, sin marineros suficientes, la tripulación tuvo que abandonarla y pasar a la Victoria. Elcano la llevó el resto del viaje y completó la primera vuelta al mundo en 1522.
 
 ## Kits de campo
 
