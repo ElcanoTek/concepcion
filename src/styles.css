@@ -81,12 +81,14 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
 .link { min-height: 1.75rem; padding: 0 .25rem; border: 0; background: none; color: var(--marian-ink); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
 .pills { display: flex; flex-wrap: wrap; gap: .4rem; }
 .pill {
+  display: inline-flex; align-items: center; gap: .45rem;
   min-height: 2.25rem; padding: .3rem .7rem;
   border: 1px solid var(--edge); border-radius: 2rem; background: transparent;
   font-size: .875rem; font-weight: 500;
 }
 .pill:hover { border-color: var(--marian); background: var(--wash); }
 .pill[aria-pressed='true'] { border-color: var(--marian); background: var(--marian); color: var(--on-accent); }
+.logo { flex: none; width: 1rem; height: 1rem; }
 .field { display: grid; gap: .35rem; font-size: .875rem; font-weight: 600; }
 .field small { color: var(--muted); font-size: inherit; font-weight: 400; }
 .field input, .field select, .field textarea {
@@ -140,6 +142,8 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
   grid-template: 'title bench' auto 'entry bench' 1fr / minmax(0, 1fr) minmax(0, 31rem);
   gap: 2rem clamp(2rem, 5vw, 5rem);
 }
+/* Wide enough for the eight main agents in two rows of four. */
+@media (min-width: 80rem) { .hero-grid { grid-template-columns: minmax(0, 1fr) 32.5rem; } .agents .pills { column-gap: .35rem; } .agents .pill { padding-inline: .55rem; } }
 .hero-title { grid-area: title; }
 .hero h1 {
   margin-left: -.03em;
@@ -172,6 +176,7 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
 #agent-prompt { height: 13rem; }
 .agents { display: grid; gap: .5rem; }
 .agents .more .pills { margin-top: .4rem; }
+.agents-label { margin-bottom: .1rem; font-size: .875rem; font-weight: 600; }
 .bench-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; }
 .kit-link { padding-block: .4rem; font-weight: 600; }
 .bench-note { color: var(--muted); font-size: .9375rem; }
@@ -368,7 +373,6 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
 .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .drawer-head h2 { font-size: 2rem; }
 .drawer .notice { margin: 0; }
-.drawer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .picked { display: flex; flex-wrap: wrap; gap: .4rem; }
 .picked li { display: flex; align-items: center; padding-left: .7rem; border: 1px solid var(--edge); border-radius: .4rem; background: var(--card); font-size: .9rem; }
 .picked .none { padding: 0; border: 0; background: none; color: var(--muted); }
@@ -433,11 +437,12 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
   .theme-toggle { justify-content: center; min-width: 2.75rem; }
   .theme-toggle > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .hero { padding-top: .5rem; }
-  .hero-grid { gap: 1.4rem; }
+  .hero-grid { gap: 1.1rem; }
   .tagline { margin-top: 1rem; }
   .subtag { margin-top: .6rem; font-size: 1rem; }
-  .bench { gap: .8rem; padding: 1.1rem; }
+  .bench { gap: .7rem; padding: 1.1rem; }
   .agents { gap: 0; }
+  .agents-label { margin-bottom: .4rem; }
   .bench .button, .kit .primary { width: 100%; }
   .kit-link { width: 100%; text-align: center; }
 }
@@ -462,6 +467,12 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
   .tool-actions a, .standards a, .doors a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .kit-link { padding-block: .65rem; }
   .more summary { min-height: 2.75rem; }
+}
+/* Three agents to a row, even at 360px, so the copy button stays near the top. */
+@media (max-width: 26rem) {
+  .bench { padding-inline: .9rem; }
+  .agents .pills { column-gap: .3rem; }
+  .agents .pill { gap: .35rem; padding-inline: .45rem; font-size: .875rem; }
 }
 
 @media (max-width: 40rem) {

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Concepción: turn an idea into a small business with your AI</title>
-  <meta name="description" content="Free starter kits and a hand-picked list of tools for turning an idea into a small business, with Claude, ChatGPT or whatever AI agent you already use.">
+  <meta name="description" content="Free starter kits and a hand-picked list of tools for turning an idea into a small business, with Claude, ChatGPT, Grok, Gemini, Hermes or any AI agent.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://concepcion.ai/">
   <link rel="alternate" hreflang="en" href="https://concepcion.ai/">
@@ -76,7 +76,7 @@
         <div class="hero-title">
           <h1 id="title" lang="es">Concepci<span class="spark">ó</span>n</h1>
           <p class="tagline">Turn an idea into a small business, with the AI you already use.</p>
-          <p class="subtag">Free starter kits and a hand-picked list of tools for making a thing, selling it and getting your first paying customer. Works with Claude, ChatGPT and other AI agents.</p>
+          <p class="subtag">Free starter kits and a hand-picked list of tools for making a thing, selling it and getting your first paying customer. Works with Claude, ChatGPT, Grok, Gemini, Hermes and more.</p>
         </div>
 
         <div class="entry">
@@ -90,7 +90,7 @@
 
         <section class="bench" aria-labelledby="bench-title">
           <h2 id="bench-title">Give this to your AI</h2>
-          <p>Copy the prompt and paste it into a new chat. It will interview you, then suggest a plan.</p>
+          <p>Paste this into a new chat. It will interview you, then suggest a plan.</p>
           <div class="agents" id="agents" role="group" aria-label="Your AI" hidden>
             <div class="pills" id="harness-pills"></div>
             <details class="more" id="more-agents">
@@ -241,7 +241,7 @@ Ground rules:
         <div>
           <h2 id="openness-title">Change your mind on Tuesday, and your shop stays open</h2>
           <p class="creed">We do not want one giant platform, with its own private plugins, to rule the agent economy. So we favor open standards that travel. If you switch agents next month, your tools and your know-how should come along.</p>
-          <p>The Launch Kit already works this way. Pick your tools once, and it writes the setup for Claude, ChatGPT, Codex, Antigravity, Crush, Hermes, OpenClaw or Fleet.</p>
+          <p>The Launch Kit already works this way. Pick your tools once, and it writes the setup for Claude, ChatGPT, Grok, Gemini, Hermes, Codex, Cursor, GitHub Copilot and the rest of the agents on our list.</p>
           <p class="caveat">Plenty of tools listed here are commercial, and not every agent supports every standard yet. Each card tells you whether a tool connects to the agent you picked.</p>
         </div>
         <ul class="standards">
@@ -272,10 +272,15 @@ Ground rules:
     </div>
     <p class="notice" id="kit-loaded" hidden><span></span> <button type="button" class="link" id="undo-load">Undo</button></p>
     <label class="field"><span>What are you building? <small>Optional. It stays in this browser.</small></span><textarea id="idea" rows="2" maxlength="400" placeholder="A field guide to the bakeries of Bilbao"></textarea></label>
-    <div class="drawer-row">
-      <label class="field"><span>Your AI</span><select id="kit-harness"></select></label>
-      <label class="field"><span>Start from a Field Kit</span><select id="kit-preset"></select></label>
+    <div class="agents" role="group" aria-labelledby="kit-agents-label">
+      <p class="agents-label" id="kit-agents-label">Your AI</p>
+      <div class="pills" id="kit-harness-pills"></div>
+      <details class="more" id="kit-more-agents">
+        <summary>More agents</summary>
+        <div class="pills" id="kit-harness-more"></div>
+      </details>
     </div>
+    <label class="field"><span>Start from a Field Kit</span><select id="kit-preset"></select></label>
     <ul class="picked" id="picked" aria-label="Tools in your kit"></ul>
     <div class="tabs" role="tablist" aria-label="Launch Kit output">
       <button type="button" role="tab" id="tab-prompt" aria-controls="kit-output" aria-selected="true">Setup prompt</button>

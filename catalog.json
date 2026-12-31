@@ -141,25 +141,46 @@
   "harnesses": [
     {
       "id": "claude-app",
-      "name": "Claude app / web",
+      "name": "Claude",
       "kind": "chat",
       "primary": true,
+      "icon": "claude",
       "configFile": "Claude's connector settings",
-      "connectionNote": "Free Claude accounts can add one custom connector. Paid plans can add more."
+      "connectionNote": "This is the Claude app or claude.ai on the web. Free accounts can add one custom connector. Paid plans can add more."
     },
     {
       "id": "chatgpt",
       "name": "ChatGPT",
       "kind": "chat",
       "primary": true,
+      "icon": "chatgpt",
       "configFile": "ChatGPT's settings",
       "connectionNote": "Look for each tool under Settings, then Plugins. Adding a server address yourself currently needs a Business, Enterprise or Edu plan, on the web."
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "kind": "chat",
+      "primary": true,
+      "icon": "gemini",
+      "configFile": "Gemini's Connected Apps settings",
+      "connectionNote": "Gemini can link Google Workspace, including Gmail, Calendar and Drive, under Settings, then Connected Apps. It can also add a server by its address, but for now only on the web, in English, for adults in the US with a personal Google account, so we do not count it as a direct route."
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "kind": "chat",
+      "primary": true,
+      "icon": "grok",
+      "configFile": "Grok's connector settings",
+      "connectionNote": "Add a server at grok.com/connectors: choose New Connector, then Custom. On a Business or Enterprise plan, an admin has to allow it first. For tools that run on your own computer, pick Grok CLI under More agents."
     },
     {
       "id": "claude-code",
       "name": "Claude Code",
       "kind": "developer",
       "primary": true,
+      "icon": "claude",
       "configFile": ".mcp.json",
       "skillPath": "~/.claude/skills/concepcion/SKILL.md"
     },
@@ -168,6 +189,7 @@
       "name": "Codex",
       "kind": "developer",
       "primary": true,
+      "icon": "codex",
       "configFile": "~/.codex/config.toml",
       "skillPath": "~/.agents/skills/concepcion/SKILL.md"
     },
@@ -175,39 +197,81 @@
       "id": "antigravity",
       "name": "Antigravity",
       "kind": "developer",
-      "primary": false,
+      "primary": true,
+      "icon": "antigravity",
       "configFile": "~/.gemini/config/mcp_config.json",
-      "skillPath": ".agents/skills/concepcion/SKILL.md"
-    },
-    {
-      "id": "crush",
-      "name": "Crush",
-      "kind": "developer",
-      "primary": false,
-      "configFile": "crush.json",
-      "skillPath": "~/.config/crush/skills/concepcion/SKILL.md"
+      "skillPath": ".agents/skills/concepcion/SKILL.md",
+      "connectionNote": "Antigravity comes as a desktop app and as a command-line tool. Both read the same MCP config file."
     },
     {
       "id": "hermes",
       "name": "Hermes",
       "kind": "developer",
-      "primary": false,
+      "primary": true,
+      "icon": "hermes",
       "configFile": "~/.hermes/config.yaml",
       "skillPath": "~/.hermes/skills/concepcion/SKILL.md"
+    },
+    {
+      "id": "grok-cli",
+      "name": "Grok CLI",
+      "kind": "developer",
+      "primary": false,
+      "icon": "grok",
+      "configFile": "~/.grok/config.toml",
+      "skillPath": "~/.agents/skills/concepcion/SKILL.md"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "kind": "developer",
+      "primary": false,
+      "icon": "cursor",
+      "configFile": ".cursor/mcp.json",
+      "skillPath": ".cursor/skills/concepcion/SKILL.md"
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "kind": "developer",
+      "primary": false,
+      "icon": "opencode",
+      "configFile": "opencode.json",
+      "skillPath": "~/.agents/skills/concepcion/SKILL.md"
     },
     {
       "id": "openclaw",
       "name": "OpenClaw",
       "kind": "developer",
       "primary": false,
+      "icon": "openclaw",
       "configFile": "~/.openclaw/openclaw.json",
       "skillPath": "~/.agents/skills/concepcion/SKILL.md"
+    },
+    {
+      "id": "crush",
+      "name": "Crush",
+      "kind": "developer",
+      "primary": false,
+      "icon": "crush",
+      "configFile": "crush.json",
+      "skillPath": "~/.config/crush/skills/concepcion/SKILL.md"
+    },
+    {
+      "id": "copilot",
+      "name": "GitHub Copilot",
+      "kind": "developer",
+      "primary": false,
+      "icon": "copilot",
+      "configFile": "~/.copilot/mcp-config.json",
+      "skillPath": ".github/skills/concepcion/SKILL.md"
     },
     {
       "id": "fleet",
       "name": "Fleet",
       "kind": "developer",
       "primary": false,
+      "icon": "fleet",
       "configFile": "Fleet's hosted connector directory",
       "skillPath": "skills/concepcion/SKILL.md in your config bundle"
     }
@@ -242,13 +306,17 @@
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
+        "grok-cli",
+        "cursor",
+        "opencode",
         "openclaw",
+        "crush",
+        "copilot",
         "fleet"
       ],
       "install": "npx skills add ElcanoTek/hostile-customer-skill",
-      "note": "Free MIT skill built by our sponsor ElcanoTek. Chat-app users can paste the raw SKILL.md directly into Claude or ChatGPT.",
+      "note": "Free MIT skill built by our sponsor ElcanoTek. Chat-app users can paste the raw SKILL.md directly into Claude, ChatGPT, Grok or Gemini.",
       "starter": true
     },
     {
@@ -278,9 +346,13 @@
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
-        "openclaw"
+        "grok-cli",
+        "cursor",
+        "opencode",
+        "openclaw",
+        "crush",
+        "copilot"
       ],
       "mcp": {
         "transport": "stdio",
@@ -411,13 +483,17 @@
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
+        "grok-cli",
+        "cursor",
+        "opencode",
         "openclaw",
+        "crush",
+        "copilot",
         "fleet"
       ],
       "install": "npx skills add ElcanoTek/maker-ops-skill",
-      "note": "Free MIT skill built by our sponsor ElcanoTek. Chat-app users can paste the raw SKILL.md directly into Claude or ChatGPT."
+      "note": "Free MIT skill built by our sponsor ElcanoTek. Chat-app users can paste the raw SKILL.md directly into Claude, ChatGPT, Grok or Gemini."
     },
     {
       "id": "cloudflare",
@@ -451,9 +527,13 @@
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
+        "grok-cli",
+        "cursor",
+        "opencode",
         "openclaw",
+        "crush",
+        "copilot",
         "fleet"
       ],
       "mcp": {
@@ -492,9 +572,13 @@
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
-        "openclaw"
+        "grok-cli",
+        "cursor",
+        "opencode",
+        "openclaw",
+        "crush",
+        "copilot"
       ],
       "install": "npx skills add Shopify/shopify-ai-toolkit",
       "caution": "It is a monthly bill, so start it when you are ready to take orders, not before.",
@@ -557,9 +641,13 @@
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
+        "grok-cli",
+        "cursor",
+        "opencode",
         "openclaw",
+        "crush",
+        "copilot",
         "fleet"
       ],
       "mcp": {
@@ -604,12 +692,17 @@
       "harnesses": [
         "claude-app",
         "chatgpt",
+        "grok",
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
+        "grok-cli",
+        "cursor",
+        "opencode",
         "openclaw",
+        "crush",
+        "copilot",
         "fleet"
       ],
       "mcp": {
@@ -685,12 +778,17 @@
       "harnesses": [
         "claude-app",
         "chatgpt",
+        "grok",
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
-        "openclaw"
+        "grok-cli",
+        "cursor",
+        "opencode",
+        "openclaw",
+        "crush",
+        "copilot"
       ],
       "mcp": {
         "transport": "http",
@@ -747,12 +845,17 @@
       "harnesses": [
         "claude-app",
         "chatgpt",
+        "grok",
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
-        "openclaw"
+        "grok-cli",
+        "cursor",
+        "opencode",
+        "openclaw",
+        "crush",
+        "copilot"
       ],
       "mcp": {
         "transport": "http",
@@ -813,12 +916,17 @@
       "harnesses": [
         "claude-app",
         "chatgpt",
+        "grok",
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
-        "openclaw"
+        "grok-cli",
+        "cursor",
+        "opencode",
+        "openclaw",
+        "crush",
+        "copilot"
       ],
       "mcp": {
         "transport": "http",
@@ -861,14 +969,18 @@
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
+        "grok-cli",
+        "cursor",
+        "opencode",
         "openclaw",
+        "crush",
+        "copilot",
         "fleet"
       ],
       "install": "npx skills add ElcanoTek/first-ad-skill",
       "caution": "You approve every dollar, daily cap, and ad before it goes live. Set a hard stop-loss before spending.",
-      "note": "Free MIT skill built by our sponsor ElcanoTek. Chat-app users can paste the raw SKILL.md directly into Claude or ChatGPT."
+      "note": "Free MIT skill built by our sponsor ElcanoTek. Chat-app users can paste the raw SKILL.md directly into Claude, ChatGPT, Grok or Gemini."
     }
   ],
   "fieldKits": [

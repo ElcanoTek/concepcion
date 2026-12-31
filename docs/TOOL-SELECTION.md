@@ -4,7 +4,7 @@ Concepción’s directory was cut from 32 listings down to **18** after two inde
 
 ## The Two Selection Rules
 
-1. **Build it before you buy it.** Modern AI agents (Claude, ChatGPT, Codex, Antigravity, Crush, Hermes, OpenClaw) natively generate clean HTML/CSS/SVG, print layouts, flyers, QR codes, copy, simple forms, and deterministic scripts directly. Never tell a solo entrepreneur to pay a monthly subscription for something their AI can build from scratch.
+1. **Build it before you buy it.** Modern AI agents (Claude, ChatGPT, Grok, Gemini, Hermes, Codex and others) natively generate clean HTML/CSS/SVG, print layouts, flyers, QR codes, copy, simple forms, and deterministic scripts directly. Never tell a solo entrepreneur to pay a monthly subscription for something their AI can build from scratch.
 2. **Tie your ship to boring companies built to last.** List an external company only when it provides something an agent genuinely cannot fake—moving credit-card money, printing and shipping physical goods, registering a domain, hosting on a global edge network, verifying a business identity on Maps, reaching an existing marketplace of buyers, or supplying a real human being. Favor long-established companies with staying power over hyped startups, unless a newer specialist tool genuinely pulls its own weight and has no boring equivalent.
 
 ---

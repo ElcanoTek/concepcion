@@ -10,7 +10,7 @@ const HTML = ['index.html', 'es/index.html', '404.html'];
 const JS = ['src/app.js', 'src/kit.js', 'src/i18n.js'];
 const CSS = ['src/styles.css', 'fonts/fonts.css'];
 const AGENT = ['', 'es/'].flatMap((folder) => ['catalog.json', 'llms.txt', 'llms-full.txt', 'SKILL.md'].map((name) => folder + name));
-const PUBLIC = [...HTML, ...JS, ...CSS, ...AGENT, 'src/data/catalog.json', 'src/data/catalog.es.json', 'site.webmanifest', 'favicon.svg', 'robots.txt', 'sitemap.xml', '_headers'];
+const PUBLIC = [...HTML, ...JS, ...CSS, ...AGENT, 'src/data/catalog.json', 'src/data/catalog.es.json', 'site.webmanifest', 'favicon.svg', 'src/agent-logos.svg', 'robots.txt', 'sitemap.xml', '_headers'];
 const tags = (html, name) => html.match(new RegExp(`<${name}\\b[^>]*>`, 'gi')) ?? [];
 const attr = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`, 'i'))?.[1];
 const isLocal = (url) => /^\/(?!\/)/.test(url);

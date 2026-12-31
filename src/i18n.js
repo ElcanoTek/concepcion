@@ -114,11 +114,17 @@ const en = {
   prompt: {
     hints: {
       any: `First tell me what you can do here: browse, run commands, or connect tools. If you cannot connect a tool, give me the website, the exact clicks, and any text to paste. If you support Agent Skills, you may offer to save ${EN_SKILL} for next time.`,
-      // The same words for both, so copying before picking the right app still works.
+      // The same words for every chat app, so copying before picking the right app still works.
       'claude-app': EN_CHAT_HINT,
       chatgpt: EN_CHAT_HINT,
+      grok: EN_CHAT_HINT,
+      gemini: EN_CHAT_HINT,
       'claude-code': `You are in Claude Code. Offer to save ${EN_SKILL} to ~/.claude/skills/concepcion/SKILL.md, and add approved servers with "claude mcp add".`,
       codex: `You are in Codex. Offer to save ${EN_SKILL} to ~/.agents/skills/concepcion/SKILL.md, and add approved servers with "codex mcp add".`,
+      'grok-cli': `You are in Grok CLI, also called Grok Build. Offer to save ${EN_SKILL} to ~/.agents/skills/concepcion/SKILL.md, and add approved servers with "grok mcp add".`,
+      cursor: `You are in Cursor. Offer to save ${EN_SKILL} to .cursor/skills/concepcion/SKILL.md in this project. Approved servers go under "mcpServers" in .cursor/mcp.json.`,
+      opencode: `You are in OpenCode. Offer to save ${EN_SKILL} to ~/.agents/skills/concepcion/SKILL.md, and add approved servers with "opencode mcp add".`,
+      copilot: `You are in GitHub Copilot. Offer to save ${EN_SKILL} to .github/skills/concepcion/SKILL.md in this repository. In Copilot CLI, add approved servers with "copilot mcp add".`,
       antigravity: `You are in Antigravity. Offer to save ${EN_SKILL} to .agents/skills/concepcion/SKILL.md in this workspace. Approved servers go in ~/.gemini/config/mcp_config.json, and remote ones use "serverUrl".`,
       crush: `You are in Crush. Offer to save ${EN_SKILL} to ~/.config/crush/skills/concepcion/SKILL.md. Approved servers go under "mcp" in crush.json.`,
       hermes: `You are in Hermes. Offer to save ${EN_SKILL} to ~/.hermes/skills/concepcion/SKILL.md. Add approved servers with "hermes mcp add".`,
@@ -313,8 +319,14 @@ const es = {
       any: `Primero dime qué puedes hacer aquí: navegar, ejecutar comandos o conectar herramientas. Si no puedes conectar una herramienta, dame el sitio web, los clics exactos y el texto que deba pegar. Si admites Agent Skills, puedes ofrecerte a guardar ${ES_SKILL} para la próxima vez.`,
       'claude-app': ES_CHAT_HINT,
       chatgpt: ES_CHAT_HINT,
+      grok: ES_CHAT_HINT,
+      gemini: ES_CHAT_HINT,
       'claude-code': `Estás en Claude Code. Ofrécete a guardar ${ES_SKILL} en ~/.claude/skills/concepcion/SKILL.md y añade los servidores que yo apruebe con "claude mcp add".`,
       codex: `Estás en Codex. Ofrécete a guardar ${ES_SKILL} en ~/.agents/skills/concepcion/SKILL.md y añade los servidores que yo apruebe con "codex mcp add".`,
+      'grok-cli': `Estás en Grok CLI, también llamado Grok Build. Ofrécete a guardar ${ES_SKILL} en ~/.agents/skills/concepcion/SKILL.md y añade los servidores que yo apruebe con "grok mcp add".`,
+      cursor: `Estás en Cursor. Ofrécete a guardar ${ES_SKILL} en .cursor/skills/concepcion/SKILL.md dentro de este proyecto. Los servidores que yo apruebe van bajo "mcpServers" en .cursor/mcp.json.`,
+      opencode: `Estás en OpenCode. Ofrécete a guardar ${ES_SKILL} en ~/.agents/skills/concepcion/SKILL.md y añade los servidores que yo apruebe con "opencode mcp add".`,
+      copilot: `Estás en GitHub Copilot. Ofrécete a guardar ${ES_SKILL} en .github/skills/concepcion/SKILL.md dentro de este repositorio. En Copilot CLI, añade los servidores que yo apruebe con "copilot mcp add".`,
       antigravity: `Estás en Antigravity. Ofrécete a guardar ${ES_SKILL} en .agents/skills/concepcion/SKILL.md dentro de este espacio de trabajo. Los servidores que yo apruebe van en ~/.gemini/config/mcp_config.json, y los remotos usan "serverUrl".`,
       crush: `Estás en Crush. Ofrécete a guardar ${ES_SKILL} en ~/.config/crush/skills/concepcion/SKILL.md. Los servidores que yo apruebe van bajo "mcp" en crush.json.`,
       hermes: `Estás en Hermes. Ofrécete a guardar ${ES_SKILL} en ~/.hermes/skills/concepcion/SKILL.md. Añade los servidores que yo apruebe con "hermes mcp add".`,
