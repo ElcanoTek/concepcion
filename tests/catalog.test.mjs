@@ -66,8 +66,8 @@ describe('catalog', () => {
 
   it('puts eight agents up front, with every big lab among them, and the rest under More agents', () => {
     const names = (primary) => catalog.harnesses.filter((h) => h.primary === primary).map((h) => h.id);
-    assert.deepEqual(names(true), ['claude-app', 'chatgpt', 'gemini', 'grok', 'claude-code', 'codex', 'antigravity', 'hermes']);
-    assert.deepEqual(names(false), ['grok-cli', 'opencode', 'openclaw', 'crush', 'copilot', 'fleet']);
+    assert.deepEqual(names(true), ['claude-app', 'chatgpt', 'gemini', 'grok', 'claude-code', 'codex', 'antigravity', 'fleet']);
+    assert.deepEqual(names(false), ['hermes', 'grok-cli', 'opencode', 'openclaw', 'crush', 'copilot']);
   });
 
   it('connects the coding agents that speak standard MCP and Agent Skills to the same tools', () => {
