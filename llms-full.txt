@@ -197,7 +197,7 @@ Turns your AI into a skeptical buyer with 10 seconds on a phone and a simplicity
 - Price: Free. License: MIT
 - Difficulty: beginner. Needs: Any AI chat, or a terminal to install
 - Connection: Connects directly
-- Connects directly to: Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet
+- Connects directly to: Claude Code, Codex, Antigravity, Hermes, Grok CLI, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet
 - Official link: https://github.com/ElcanoTek/hostile-customer-skill
 - Install, after approval: `npx skills add ElcanoTek/hostile-customer-skill`
 - Note: Free MIT skill built by our sponsor ElcanoTek. Chat-app users can paste the raw SKILL.md directly into Claude, ChatGPT, Grok or Gemini.
@@ -210,7 +210,7 @@ Gives your agent a real Chromium browser—useful as a catch-all MCP when a serv
 - Price: Free. License: Apache-2.0
 - Difficulty: developer. Needs: Node.js on your computer
 - Connection: Connects directly
-- Connects directly to: Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot
+- Connects directly to: Claude Code, Codex, Antigravity, Hermes, Grok CLI, OpenCode, OpenClaw, Crush, GitHub Copilot
 - Official link: https://github.com/microsoft/playwright-mcp
 - MCP command, after approval: `npx -y @playwright/mcp@latest`
 - Caution: It drives a live browser. Keep it away from sessions that are logged in to your bank.
@@ -262,7 +262,7 @@ Playbooks for printer and factory quotes, fixed-scope briefs for hiring human he
 - Price: Free. License: MIT
 - Difficulty: beginner. Needs: Any AI chat, or a terminal to install
 - Connection: Connects directly
-- Connects directly to: Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet
+- Connects directly to: Claude Code, Codex, Antigravity, Hermes, Grok CLI, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet
 - Official link: https://github.com/ElcanoTek/maker-ops-skill
 - Install, after approval: `npx skills add ElcanoTek/maker-ops-skill`
 - Note: Free MIT skill built by our sponsor ElcanoTek. Chat-app users can paste the raw SKILL.md directly into Claude, ChatGPT, Grok or Gemini.
@@ -279,7 +279,7 @@ Domains at cost, free static hosting, email forwarding and visitor counts under 
 - Price: Free to start. License: Apache-2.0 server, commercial service
 - Difficulty: some-setup. Needs: A Cloudflare account
 - Connection: Connects directly
-- Connects directly to: Claude, Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet
+- Connects directly to: Claude, Claude Code, Codex, Antigravity, Hermes, Grok CLI, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet
 - Official link: https://github.com/cloudflare/mcp
 - MCP server: https://mcp.cloudflare.com/mcp (streamable HTTP, auth: oauth)
 - Caution: This reaches your whole Cloudflare account. Approve only the permissions the job needs.
@@ -293,7 +293,7 @@ Official skills that teach your agent how Shopify really works. Worth it once yo
 - Price: Paid. License: MIT toolkit, commercial service
 - Difficulty: some-setup. Needs: A Shopify store for selling
 - Connection: Connects directly
-- Connects directly to: Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot
+- Connects directly to: Claude Code, Codex, Antigravity, Hermes, Grok CLI, OpenCode, OpenClaw, Crush, GitHub Copilot
 - Official link: https://github.com/Shopify/shopify-ai-toolkit
 - Install, after approval: `npx skills add Shopify/shopify-ai-toolkit`
 - Caution: It is a monthly bill, so start it when you are ready to take orders, not before.
@@ -319,7 +319,7 @@ An undo button for your business. Every committed change your agent makes to the
 - Price: Free to start. License: MIT server, commercial service
 - Difficulty: some-setup. Needs: A GitHub account
 - Connection: Connects directly
-- Connects directly to: Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet
+- Connects directly to: Claude Code, Codex, Antigravity, Hermes, Grok CLI, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet
 - Official link: https://github.com/github/github-mcp-server
 - MCP server: https://api.githubcopilot.com/mcp/ (streamable HTTP, auth: oauth)
 - Caution: It can change your code. Limit it to one repository.
@@ -337,7 +337,7 @@ Payment links, invoices and, for digital goods that qualify, sales tax handled f
 - Price: Pay per sale. License: Commercial service
 - Difficulty: beginner. Needs: A Stripe account
 - Connection: Connects directly
-- Connects directly to: Claude, ChatGPT, Grok, Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet
+- Connects directly to: Claude, ChatGPT, Grok, Claude Code, Codex, Antigravity, Hermes, Grok CLI, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet
 - Official link: https://docs.stripe.com/mcp
 - MCP server: https://mcp.stripe.com (streamable HTTP, auth: oauth)
 - Caution: Begin in a sandbox, so no real money moves while you learn. Managed Payments is for eligible digital products only. It does not cover tax on physical goods or services.
@@ -367,7 +367,7 @@ Your agent drafts the job post and shortlists people. You choose the photographe
 - Price: Paid. License: Commercial service
 - Difficulty: beginner. Needs: An Upwork account and a budget
 - Connection: Connects directly
-- Connects directly to: Claude, ChatGPT, Grok, Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot
+- Connects directly to: Claude, ChatGPT, Grok, Claude Code, Codex, Antigravity, Hermes, Grok CLI, OpenCode, OpenClaw, Crush, GitHub Copilot
 - Official link: https://www.upwork.com/ai/mcp
 - MCP server: https://mcp.upwork.com/mcp (streamable HTTP, auth: oauth)
 - Caution: Hiring costs real money. Agree the scope, the price and a deadline before anyone starts, and approve every offer yourself.
@@ -393,7 +393,7 @@ An inbox for you and your agent. Forward it a receipt or a supplier quote to wor
 - Price: Free to start. License: Commercial service
 - Difficulty: some-setup. Needs: An AgentMail account
 - Connection: Connects directly
-- Connects directly to: Claude, ChatGPT, Grok, Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot
+- Connects directly to: Claude, ChatGPT, Grok, Claude Code, Codex, Antigravity, Hermes, Grok CLI, OpenCode, OpenClaw, Crush, GitHub Copilot
 - Official link: https://docs.agentmail.to/integrations/mcp
 - MCP server: https://mcp.agentmail.to/mcp (streamable HTTP, auth: oauth)
 - Caution: Not for customers: use Google Workspace to email them. Mail can carry instructions aimed at your agent, so keep a person on the send button and store no passwords here.
@@ -422,7 +422,7 @@ Keep an email list and send a newsletter, so you can reach your customers withou
 - Price: Free to start. License: Commercial service
 - Difficulty: beginner. Needs: A Mailchimp account and people who agreed to hear from you
 - Connection: Connects directly
-- Connects directly to: Claude, ChatGPT, Grok, Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot
+- Connects directly to: Claude, ChatGPT, Grok, Claude Code, Codex, Antigravity, Hermes, Grok CLI, OpenCode, OpenClaw, Crush, GitHub Copilot
 - Official link: https://mailchimp.com/developer/mcp/guides/connect
 - MCP server: https://mcp.mailchimp.com/mcp (streamable HTTP, auth: oauth)
 - Caution: Email only people who said yes. Writing and sending are off until you turn them on, so leave sending off until you have checked the list and the message.
@@ -436,7 +436,7 @@ Walks you through one careful $50-$200 ad test on Meta, Google, Reddit, TikTok, 
 - Price: Free. License: MIT
 - Difficulty: beginner. Needs: Any AI chat, or a terminal to install
 - Connection: Connects directly
-- Connects directly to: Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet
+- Connects directly to: Claude Code, Codex, Antigravity, Hermes, Grok CLI, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet
 - Official link: https://github.com/ElcanoTek/first-ad-skill
 - Install, after approval: `npx skills add ElcanoTek/first-ad-skill`
 - Caution: You approve every dollar, daily cap, and ad before it goes live. Set a hard stop-loss before spending.
@@ -451,7 +451,7 @@ We do not want one giant platform, with its own private plugins, to rule the age
 - [Agent Plugins](https://agent-plugins.org): An open way to pack skills and tools into one portable folder.
 - [llms.txt](https://llmstxt.org): Plain-text guides that any agent can read on any site.
 
-When you help your human, prefer portable choices over ones that only work in your own product, and say so when a choice would lock them in. Agents covered here: Claude, ChatGPT, Gemini, Grok, Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet.
+When you help your human, prefer portable choices over ones that only work in your own product, and say so when a choice would lock them in. Agents covered here: Claude, ChatGPT, Gemini, Grok, Claude Code, Codex, Antigravity, Hermes, Grok CLI, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet.
 
 ## Where each agent keeps things
 
@@ -464,7 +464,6 @@ When you help your human, prefer portable choices over ones that only work in yo
 - Antigravity: MCP config in ~/.gemini/config/mcp_config.json; skill at .agents/skills/concepcion/SKILL.md
 - Hermes: MCP config in ~/.hermes/config.yaml; skill at ~/.hermes/skills/concepcion/SKILL.md
 - Grok CLI: MCP config in ~/.grok/config.toml; skill at ~/.agents/skills/concepcion/SKILL.md
-- Cursor: MCP config in .cursor/mcp.json; skill at .cursor/skills/concepcion/SKILL.md
 - OpenCode: MCP config in opencode.json; skill at ~/.agents/skills/concepcion/SKILL.md
 - OpenClaw: MCP config in ~/.openclaw/openclaw.json; skill at ~/.agents/skills/concepcion/SKILL.md
 - Crush: MCP config in crush.json; skill at ~/.config/crush/skills/concepcion/SKILL.md

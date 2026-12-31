@@ -218,10 +218,6 @@ export function buildMcpConfig(catalog, ids, harness = ANY) {
       return { ...base, text: tools.map(({ id, mcp }) => (mcp.transport === 'stdio'
         ? `[mcp_servers.${id}]\ncommand = ${JSON.stringify(mcp.command)}\nargs = ${JSON.stringify(mcp.args)}`
         : `[mcp_servers.${id}]\nurl = ${JSON.stringify(mcp.url)}`)).join('\n\n') };
-    case 'cursor':
-      return { ...base, text: json({
-        mcpServers: mapServers(tools, (m) => (m.transport === 'stdio' ? { type: 'stdio', ...stdio(m) } : { url: m.url })),
-      }) };
     case 'opencode':
       return { ...base, text: json({
         mcp: { servers: mapServers(tools, (m) => (m.transport === 'stdio'

@@ -171,10 +171,8 @@ describe('buildMcpConfig', () => {
     assert.deepEqual(parse('openclaw').mcp.servers.stripe, { url: 'https://mcp.stripe.com', transport: 'streamable-http', auth: 'oauth' });
   });
 
-  it('writes the documented shape for Cursor, OpenCode and Copilot', () => {
+  it('writes the documented shape for OpenCode and Copilot', () => {
     const args = ['-y', '@playwright/mcp@latest'];
-    assert.deepEqual(parse('cursor').mcpServers.stripe, { url: 'https://mcp.stripe.com' });
-    assert.deepEqual(parse('cursor').mcpServers.playwright, { type: 'stdio', command: 'npx', args });
     assert.deepEqual(parse('opencode').mcp.servers.stripe, { type: 'remote', url: 'https://mcp.stripe.com' });
     assert.deepEqual(parse('opencode').mcp.servers.playwright, { type: 'local', command: ['npx', ...args] });
     assert.deepEqual(parse('copilot').mcpServers.stripe, { type: 'http', url: 'https://mcp.stripe.com', tools: ['*'] });
