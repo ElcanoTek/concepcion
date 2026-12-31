@@ -142,7 +142,7 @@
         <div class="section-head">
           <h2 id="manifest-title" tabindex="-1">Las herramientas que nos gustan</h2>
           <p>18 herramientas que merece la pena llevar a bordo. Tu IA puede hacer casi todo el trabajo: páginas, ilustraciones, códigos QR, textos. Lleva solo la infraestructura del mundo real que no puede fingir, y mejor si es de empresas aburridas y hechas para durar.</p>
-          <p>No pagues una suscripción mensual por lo que tu IA puede construir directamente. Añade a tu kit de lanzamiento las pocas herramientas que necesites y nosotros escribimos el prompt de configuración.</p>
+          <p>No pagues una suscripción mensual por lo que tu IA puede construir directamente. Añade a tu kit las pocas herramientas que necesites y nosotros escribimos el prompt de configuración.</p>
         </div>
         <noscript><p class="notice">El directorio necesita JavaScript. Tienes la misma lista en texto plano en <a href="/es/llms-full.txt">llms-full.txt</a>.</p></noscript>
         <form class="filters" id="filters" role="search" aria-label="Filtrar el directorio" hidden>
@@ -152,7 +152,7 @@
           <div class="pills" id="format-pills" role="group" aria-label="Tipo de herramienta"></div>
           <div class="manifest-bar">
             <p class="results"><span id="result-count" role="status"></span> <button type="button" class="link" id="clear-filters" hidden>Quitar filtros</button></p>
-            <button type="button" class="button" id="open-kit">Kit de lanzamiento <span class="count" data-kit-count>0</span></button>
+            <button type="button" class="button" id="open-kit">Tu kit <span class="count" data-kit-count>0</span></button>
           </div>
         </form>
         <ul class="tools" id="tools"></ul>
@@ -220,7 +220,7 @@
           <dl>
             <div><dt>Quizá solo por diversión</dt><dd>Haces una cosa, un desconocido la compra y te queda una buena historia. No es mala forma de pasar un fin de semana.</dd></div>
             <div><dt>Quizá un ingreso extra</dt><dd>Se paga solo, y luego paga alguna otra cosa. Lo pequeño tiene permiso para seguir siendo pequeño.</dd></div>
-            <div><dt>Quizá algo enorme</dt><dd>No contamos con ello, y tú tampoco deberías. Aun así, a veces una idea pequeña y rara da en el clavo: un juego de cartas casero, un muñeco raro como Labubu o un libro escrito en fines de semana. No te puede sonreír la suerte si nunca lanzas nada.</dd></div>
+            <div><dt>Quizá algo enorme</dt><dd>No contamos con ello, y tú tampoco deberías. Aun así, a veces una idea pequeña y rara da en el clavo: un juego de cartas casero, un objeto coleccionable peculiar o un libro escrito en fines de semana. No te puede sonreír la suerte si nunca lanzas nada.</dd></div>
             <div><dt>En el peor caso, una lección de pago</dt><dd>Pierdes algo de dinero y unos cuantos fines de semana. Fija un límite de gasto antes de empezar y para cuando llegues a él. Aun así, sabrás dar instrucciones a un agente, revisar su trabajo y decirle que no.</dd></div>
           </dl>
         </section>
@@ -232,7 +232,7 @@
         <div>
           <h2 id="openness-title">Cambia de idea el martes y tu tienda seguirá abierta</h2>
           <p class="creed">No queremos que una sola plataforma gigante, con sus propios plugins privados, mande en la economía de los agentes. Por eso preferimos estándares abiertos que viajan contigo. Si el mes que viene cambias de agente, tus herramientas y lo que has aprendido deberían ir contigo.</p>
-          <p>El kit de lanzamiento ya funciona así. Elige tus herramientas una vez y escribirá la configuración para Claude, ChatGPT, Gemini, Grok, Claude Code, Codex, Antigravity, Fleet, Hermes, Grok Build, OpenCode, OpenClaw y Crush.</p>
+          <p>Tu kit ya funciona así. Elige tus herramientas una vez y escribirá la configuración para Claude, ChatGPT, Gemini, Grok, Claude Code, Codex, Antigravity, Fleet, Hermes, Grok Build, OpenCode, OpenClaw y Crush.</p>
           <p class="caveat">Muchas de las herramientas de esta lista son comerciales, y no todos los agentes admiten todavía todos los estándares. Cada ficha indica con qué agentes se conecta directamente la herramienta.</p>
         </div>
         <ul class="standards">
@@ -253,12 +253,12 @@
 
   <div class="kitbar" id="kitbar" hidden>
     <p><strong data-kit-summary></strong> <span class="kitbar-names" data-kit-names></span></p>
-    <button type="button" class="button primary" id="kitbar-open">Abrir kit de lanzamiento</button>
+    <button type="button" class="button primary" id="kitbar-open">Abrir tu kit</button>
   </div>
 
   <dialog class="drawer" id="kit-dialog" aria-labelledby="kit-title">
     <div class="drawer-head">
-      <h2 id="kit-title">Tu kit de lanzamiento</h2>
+      <h2 id="kit-title">Tu kit</h2>
       <button type="button" class="button quiet" id="close-kit">Cerrar</button>
     </div>
     <p class="notice" id="kit-loaded" hidden><span></span> <button type="button" class="link" id="undo-load">Deshacer</button></p>
@@ -273,7 +273,7 @@
     </div>
     <label class="field"><span>Partir de un kit de inicio</span><select id="kit-preset"></select></label>
     <ul class="picked" id="picked" aria-label="Herramientas de tu kit"></ul>
-    <div class="tabs" role="tablist" aria-label="Contenido del kit de lanzamiento">
+    <div class="tabs" role="tablist" aria-label="Contenido de tu kit">
       <button type="button" role="tab" id="tab-prompt" aria-controls="kit-output" aria-selected="true">Prompt</button>
       <button type="button" role="tab" id="tab-config" aria-controls="kit-output" aria-selected="false" tabindex="-1">MCP</button>
       <button type="button" role="tab" id="tab-checklist" aria-controls="kit-output" aria-selected="false" tabindex="-1">Lista de tareas</button>
