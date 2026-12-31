@@ -1,8 +1,8 @@
 # Contributing
 
-## The Town Square
+## The Harbor
 
-Our town square lives on [GitHub Issues](https://github.com/ElcanoTek/concepcion/issues), where everything is tracked in public. You only need a free GitHub account and no code.
+Our harbor lives on [GitHub Issues](https://github.com/ElcanoTek/concepcion/issues), where everything is tracked in public. You only need a free GitHub account and no code.
 
 - [I made a thing](https://github.com/ElcanoTek/concepcion/issues/new?template=show-and-tell.yml): show it, finished or not
 - [I am stuck](https://github.com/ElcanoTek/concepcion/issues/new?template=help-question.yml): ask a question
@@ -67,4 +67,4 @@ Keep it to five tools, each with a job in `toolRoles`. The AI makes the pages, a
 - No third-party scripts, fonts, images, embeds or trackers.
 - Catalog text reaches the page through `textContent` only.
 - No secrets in examples. Prefer OAuth endpoints.
-- No social links, chat servers or signup forms. The Town Square is enough.
+- No social links, chat servers or signup forms. The Harbor is enough.

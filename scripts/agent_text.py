@@ -60,7 +60,7 @@ EN = {
     "source_title": "Source",
     "source_links": [
         "[GitHub repository]({repository}): source code and contributing guide",
-        "[Town Square]({repository}/issues): questions, finished projects and suggestions, all public. "
+        "[The Harbor]({repository}/issues): questions, finished projects and suggestions, all public. "
         "Post there only if your human asks you to, and never include private details.",
     ],
     "difficulty": {"beginner": "beginner", "some-setup": "some-setup", "developer": "developer"},
@@ -176,7 +176,7 @@ ES = {
     "source_title": "Origen",
     "source_links": [
         "[Repositorio de GitHub]({repository}): código fuente y guía para contribuir",
-        "[La plaza]({repository}/issues): preguntas, proyectos terminados y sugerencias, todo público. "
+        "[El puerto]({repository}/issues): preguntas, proyectos terminados y sugerencias, todo público. "
         "Publica ahí solo si tu humano te lo pide y nunca incluyas datos privados.",
     ],
     "difficulty": {"beginner": "para principiantes", "some-setup": "requiere algo de configuración", "developer": "para desarrolladores"},

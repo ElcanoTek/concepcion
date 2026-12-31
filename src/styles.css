@@ -334,7 +334,7 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
 .safety dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap) clamp(1.5rem, 4vw, 3.5rem); padding-top: 1.5rem; border-top: 1px solid var(--edge); }
 .safety dt { margin-bottom: .4rem; color: var(--marian-ink); font: italic 500 1.45rem/1.25 var(--display); }
 
-/* Town Square */
+/* Harbor */
 .square { padding-block: var(--section) 0; }
 .square-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 5.5rem); align-items: start; }
 .doors li { padding-block: 1.1rem; border-top: 1px solid var(--line); }
@@ -449,7 +449,7 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
   .filters { grid-template-columns: 1fr 1fr; }
   .search { grid-column: 1 / -1; }
   .featured .steps, .featured .more .facts, .featured .kit-body > .facts { grid-template-columns: 1fr; gap: .7rem; }
-  /* Story comes straight after Town Square, so the phone nav can spare it. */
+  /* Story comes straight after Harbor, so the phone nav can spare it. */
   .kitbar-names, .nav-extra { display: none !important; }
   .topbar { column-gap: .5rem; padding-bottom: .25rem; }
   /* The half-moon says it on its own here. Screen readers still get the word. */
