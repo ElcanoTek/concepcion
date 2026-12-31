@@ -67,12 +67,12 @@ describe('catalog', () => {
   it('puts eight agents up front, with every big lab among them, and the rest under More agents', () => {
     const names = (primary) => catalog.harnesses.filter((h) => h.primary === primary).map((h) => h.id);
     assert.deepEqual(names(true), ['claude-app', 'chatgpt', 'gemini', 'grok', 'claude-code', 'codex', 'antigravity', 'fleet']);
-    assert.deepEqual(names(false), ['hermes', 'grok-cli', 'opencode', 'openclaw', 'crush', 'copilot']);
+    assert.deepEqual(names(false), ['hermes', 'grok-cli', 'opencode', 'openclaw', 'crush']);
   });
 
   it('connects the coding agents that speak standard MCP and Agent Skills to the same tools', () => {
     for (const tool of catalog.tools) {
-      for (const id of ['grok-cli', 'opencode', 'copilot']) assert.equal(tool.harnesses.includes(id), tool.harnesses.includes('claude-code'), `${tool.id}: ${id}`);
+      for (const id of ['grok-cli', 'opencode']) assert.equal(tool.harnesses.includes(id), tool.harnesses.includes('claude-code'), `${tool.id}: ${id}`);
       assert.ok(!tool.harnesses.includes('gemini'), `${tool.id}: custom servers in Gemini are not open to everyone yet`);
     }
   });

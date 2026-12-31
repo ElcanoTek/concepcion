@@ -224,12 +224,6 @@ export function buildMcpConfig(catalog, ids, harness = ANY) {
           ? { type: 'local', command: [m.command, ...m.args] }
           : { type: 'remote', url: m.url })) },
       }) };
-    case 'copilot':
-      return { ...base, text: json({
-        mcpServers: mapServers(tools, (m) => ({
-          ...(m.transport === 'stdio' ? { type: 'local', ...stdio(m) } : { type: 'http', url: m.url }), tools: ['*'],
-        })),
-      }) };
     case 'antigravity':
       return { ...base, text: json({
         mcpServers: mapServers(tools, (m) => (m.transport === 'stdio' ? stdio(m) : { serverUrl: m.url })),

@@ -171,15 +171,13 @@ describe('buildMcpConfig', () => {
     assert.deepEqual(parse('openclaw').mcp.servers.stripe, { url: 'https://mcp.stripe.com', transport: 'streamable-http', auth: 'oauth' });
   });
 
-  it('writes the documented shape for OpenCode and Copilot', () => {
+  it('writes the documented shape for OpenCode', () => {
     const args = ['-y', '@playwright/mcp@latest'];
     assert.deepEqual(parse('opencode').mcp.servers.stripe, { type: 'remote', url: 'https://mcp.stripe.com' });
     assert.deepEqual(parse('opencode').mcp.servers.playwright, { type: 'local', command: ['npx', ...args] });
-    assert.deepEqual(parse('copilot').mcpServers.stripe, { type: 'http', url: 'https://mcp.stripe.com', tools: ['*'] });
-    assert.deepEqual(parse('copilot').mcpServers.playwright, { type: 'local', command: 'npx', args, tools: ['*'] });
   });
 
-  it('gives Grok CLI the same TOML as Codex, in its own file', () => {
+  it('gives Grok Build the same TOML as Codex, in its own file', () => {
     const [grok, codex] = ['grok-cli', 'codex'].map((id) => buildMcpConfig(catalog, picks, id));
     assert.equal(grok.text, codex.text);
     assert.match(grok.text, /\[mcp_servers\.stripe\]\nurl = "https:\/\/mcp\.stripe\.com"/);
@@ -220,7 +218,7 @@ describe('describeMcp', () => {
     assert.match(say(['stripe'], 'claude-app'), /one custom connector/);
     assert.match(say(['stripe'], 'codex'), /config\.toml/);
     assert.equal(buildMcpConfig(catalog, ['stripe', 'playwright'], 'grok').text, 'Stripe: https://mcp.stripe.com');
-    assert.match(say(['stripe'], 'grok'), /grok\.com\/connectors[\s\S]*Grok CLI/);
+    assert.match(say(['stripe'], 'grok'), /grok\.com\/connectors[\s\S]*Grok Build/);
     assert.match(say(['stripe'], 'gemini'), /no direct route to Gemini for Stripe\.[\s\S]*Google Workspace/);
   });
 });
