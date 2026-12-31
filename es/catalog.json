@@ -204,10 +204,19 @@
       "connectionNote": "Antigravity existe como aplicación de escritorio y como herramienta de línea de comandos. Las dos leen el mismo archivo de configuración MCP."
     },
     {
+      "id": "fleet",
+      "name": "Fleet",
+      "kind": "developer",
+      "primary": true,
+      "icon": "fleet",
+      "configFile": "el directorio de conectores alojados de Fleet",
+      "skillPath": "skills/concepcion/SKILL.md en tu paquete de configuración"
+    },
+    {
       "id": "hermes",
       "name": "Hermes",
       "kind": "developer",
-      "primary": true,
+      "primary": false,
       "icon": "hermes",
       "configFile": "~/.hermes/config.yaml",
       "skillPath": "~/.hermes/skills/concepcion/SKILL.md"
@@ -256,15 +265,6 @@
       "icon": "copilot",
       "configFile": "~/.copilot/mcp-config.json",
       "skillPath": ".github/skills/concepcion/SKILL.md"
-    },
-    {
-      "id": "fleet",
-      "name": "Fleet",
-      "kind": "developer",
-      "primary": false,
-      "icon": "fleet",
-      "configFile": "el directorio de conectores alojados de Fleet",
-      "skillPath": "skills/concepcion/SKILL.md en tu paquete de configuración"
     }
   ],
   "tools": [
