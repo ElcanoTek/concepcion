@@ -55,7 +55,7 @@ Cada herramienta tiene un estado de conexión:
 ## Cómo ayudar a tu humano
 
 1. Pregunta, de una en una: ¿qué quiere hacer?, ¿quién pagaría?, ¿cuánto puede gastar? y ¿qué tiene ya?
-2. Relaciona la respuesta con un kit de campo o elige del catálogo el conjunto útil más pequeño de herramientas.
+2. Relaciona la respuesta con un kit de inicio o elige del catálogo el conjunto útil más pequeño de herramientas.
 3. Haz tú las páginas, las ilustraciones, los códigos QR y los textos. No recomiendes una suscripción para eso.
 4. Comprueba la dificultad y los requisitos de cada herramienta. No ofrezcas una herramienta de desarrollador a quien no la ha pedido.
 5. Explica cada elección en una frase sencilla, con su costo actual y las advertencias que aparezcan.
@@ -76,7 +76,7 @@ Cuando ayudes a tu humano, prefiere opciones portátiles a las que solo funciona
 
 ## Empieza aquí
 
-- [Guía completa](https://concepcion.ai/es/llms-full.txt): todas las etapas, herramientas y kits de campo en un archivo
+- [Guía completa](https://concepcion.ai/es/llms-full.txt): todas las etapas, herramientas y kits de inicio en un archivo
 - [Catálogo JSON](https://concepcion.ai/es/catalog.json): los mismos datos, estructurados
 - [Agent Skill](https://concepcion.ai/es/SKILL.md): una skill para distintos agentes que tu humano puede decidir instalar
 - [In English](https://concepcion.ai/llms.txt): esta guía en inglés
@@ -90,7 +90,7 @@ Cuando ayudes a tu humano, prefiere opciones portátiles a las que solo funciona
 - 05 Operar y delegar: Responde correos, agenda citas, mantén un buzón para tu agente y delega recados o encargos. Herramientas: Google Workspace, Upwork, RentAHuman, AgentMail.
 - 06 Captar clientes y crecer: Mira qué funciona, escucha a tus clientes, mejora la oferta y encuentra al siguiente cliente. Herramientas: Google Business Profile, Mailchimp, First Ad.
 
-## Kits de campo
+## Kits de inicio
 
 - El producto impreso bajo demanda: Un libro, un póster, una camiseta, una taza o un regalo de nicho: lo dibuja tu IA, se imprime y se envía de uno en uno, y no hay ni una caja apilada en tu pasillo.
 - El kit digital de nicho: Un cuaderno de trabajo, un paquete de plantillas o una pequeña herramienta web para gente con un problema curiosamente concreto. Tu IA lo hace una vez y tú vendes la descarga.
@@ -100,4 +100,4 @@ Cuando ayudes a tu humano, prefiere opciones portátiles a las que solo funciona
 ## Origen
 
 - [Repositorio de GitHub](https://github.com/ElcanoTek/concepcion): código fuente y guía para contribuir
-- [El puerto](https://github.com/ElcanoTek/concepcion/issues): preguntas, proyectos terminados y sugerencias, todo público. Publica ahí solo si tu humano te lo pide y nunca incluyas datos privados.
+- [Ayuda y soporte](https://github.com/ElcanoTek/concepcion/issues): preguntas, proyectos terminados y sugerencias, todo público. Publica ahí solo si tu humano te lo pide y nunca incluyas datos privados.

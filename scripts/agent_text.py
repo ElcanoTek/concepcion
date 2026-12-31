@@ -39,7 +39,7 @@ EN = {
     "help_title": "How to help your human",
     "help_steps": [
         "Ask, one question at a time: what do they want to make, who would pay, what can they spend, and what do they already have?",
-        "Match the answer to a Field Kit, or pick the smallest useful set of tools from the catalog.",
+        "Match the answer to a Starter Kit, or pick the smallest useful set of tools from the catalog.",
         "Make the pages, artwork, QR codes and words yourself. Do not recommend a subscription for them.",
         "Check each tool's difficulty and needs. Do not offer a developer tool to someone who has not asked for one.",
         "Explain each pick in one plain sentence, including its current cost and any caution listed.",
@@ -49,18 +49,18 @@ EN = {
     ],
     "start_title": "Start here",
     "start_links": [
-        "[Full guide]({base}/llms-full.txt): every stage, tool and Field Kit in one file",
+        "[Full guide]({base}/llms-full.txt): every stage, tool and Starter Kit in one file",
         "[Catalog JSON]({base}/catalog.json): the same data, structured",
         "[Agent Skill]({base}/SKILL.md): a cross-agent skill your human can choose to install",
         "[En español]({other}/llms.txt): this guide in Spanish",
     ],
     "stages_title": "Stages",
     "stage_line": "{number} {name}: {summary} Tools: {tools}.",
-    "kits_title": "Field Kits",
+    "kits_title": "Starter Kits",
     "source_title": "Source",
     "source_links": [
         "[GitHub repository]({repository}): source code and contributing guide",
-        "[The Harbor]({repository}/issues): questions, finished projects and suggestions, all public. "
+        "[Help & support]({repository}/issues): questions, finished projects and suggestions, all public. "
         "Post there only if your human asks you to, and never include private details.",
     ],
     "difficulty": {"beginner": "beginner", "some-setup": "some-setup", "developer": "developer"},
@@ -112,7 +112,7 @@ EN = {
         "Read {base}/llms-full.txt for current tools and kits. If you cannot open it, say so, do not guess what it says, and carry on.",
         "Say what you can do in this app: browse, run commands, connect tools.",
         "Interview your human, one question at a time: the idea, who pays, the most they can afford to lose, the deadline, what they already have.",
-        "Offer the closest Field Kit, or build a short list. Five tools is the most anyone needs to start, and fewer is better. Never add a paid tool for something you can make yourself.",
+        "Offer the closest Starter Kit, or build a short list. Five tools is the most anyone needs to start, and fewer is better. Never add a paid tool for something you can make yourself.",
         "Show the plan: each tool, why it is there, its current price, and any caution. Wait for a yes.",
         "Set up one tool at a time. Show the exact command or config change before making it, and use sandbox or test mode first.",
         "Hand real-world jobs to people. Draft the brief or the message, then let your human send it.",
@@ -155,7 +155,7 @@ ES = {
     "help_title": "Cómo ayudar a tu humano",
     "help_steps": [
         "Pregunta, de una en una: ¿qué quiere hacer?, ¿quién pagaría?, ¿cuánto puede gastar? y ¿qué tiene ya?",
-        "Relaciona la respuesta con un kit de campo o elige del catálogo el conjunto útil más pequeño de herramientas.",
+        "Relaciona la respuesta con un kit de inicio o elige del catálogo el conjunto útil más pequeño de herramientas.",
         "Haz tú las páginas, las ilustraciones, los códigos QR y los textos. No recomiendes una suscripción para eso.",
         "Comprueba la dificultad y los requisitos de cada herramienta. No ofrezcas una herramienta de desarrollador a quien no la ha pedido.",
         "Explica cada elección en una frase sencilla, con su costo actual y las advertencias que aparezcan.",
@@ -165,18 +165,18 @@ ES = {
     ],
     "start_title": "Empieza aquí",
     "start_links": [
-        "[Guía completa]({base}/llms-full.txt): todas las etapas, herramientas y kits de campo en un archivo",
+        "[Guía completa]({base}/llms-full.txt): todas las etapas, herramientas y kits de inicio en un archivo",
         "[Catálogo JSON]({base}/catalog.json): los mismos datos, estructurados",
         "[Agent Skill]({base}/SKILL.md): una skill para distintos agentes que tu humano puede decidir instalar",
         "[In English]({other}/llms.txt): esta guía en inglés",
     ],
     "stages_title": "Etapas",
     "stage_line": "{number} {name}: {summary} Herramientas: {tools}.",
-    "kits_title": "Kits de campo",
+    "kits_title": "Kits de inicio",
     "source_title": "Origen",
     "source_links": [
         "[Repositorio de GitHub]({repository}): código fuente y guía para contribuir",
-        "[El puerto]({repository}/issues): preguntas, proyectos terminados y sugerencias, todo público. "
+        "[Ayuda y soporte]({repository}/issues): preguntas, proyectos terminados y sugerencias, todo público. "
         "Publica ahí solo si tu humano te lo pide y nunca incluyas datos privados.",
     ],
     "difficulty": {"beginner": "para principiantes", "some-setup": "requiere algo de configuración", "developer": "para desarrolladores"},
@@ -228,7 +228,7 @@ ES = {
         "Lee {base}/llms-full.txt para conocer las herramientas y los kits actuales. Si no puedes abrirlo, dilo, no adivines lo que pone y sigue adelante.",
         "Di qué puedes hacer en esta aplicación: navegar, ejecutar comandos, conectar herramientas.",
         "Entrevista a tu humano, con una pregunta cada vez: la idea, quién paga, cuánto puede permitirse perder como máximo, la fecha límite y qué tiene ya.",
-        "Ofrece el kit de campo más cercano o prepara una lista corta. Nadie necesita más de cinco herramientas para empezar, y cuantas menos, mejor. Nunca añadas una herramienta de pago para algo que puedes hacer tú.",
+        "Ofrece el kit de inicio más cercano o prepara una lista corta. Nadie necesita más de cinco herramientas para empezar, y cuantas menos, mejor. Nunca añadas una herramienta de pago para algo que puedes hacer tú.",
         "Muestra el plan: cada herramienta, por qué está ahí, su precio actual y las advertencias. Espera un sí.",
         "Configura las herramientas de una en una. Enseña el comando exacto o el cambio de configuración antes de hacerlo y usa primero el modo de prueba.",
         "Deja los trabajos del mundo real a las personas. Redacta el encargo o el mensaje y que lo envíe tu humano.",

@@ -61,7 +61,7 @@ Cada herramienta tiene un estado de conexión:
 1. Lee https://concepcion.ai/es/llms-full.txt para conocer las herramientas y los kits actuales. Si no puedes abrirlo, dilo, no adivines lo que pone y sigue adelante.
 2. Di qué puedes hacer en esta aplicación: navegar, ejecutar comandos, conectar herramientas.
 3. Entrevista a tu humano, con una pregunta cada vez: la idea, quién paga, cuánto puede permitirse perder como máximo, la fecha límite y qué tiene ya.
-4. Ofrece el kit de campo más cercano o prepara una lista corta. Nadie necesita más de cinco herramientas para empezar, y cuantas menos, mejor. Nunca añadas una herramienta de pago para algo que puedes hacer tú.
+4. Ofrece el kit de inicio más cercano o prepara una lista corta. Nadie necesita más de cinco herramientas para empezar, y cuantas menos, mejor. Nunca añadas una herramienta de pago para algo que puedes hacer tú.
 5. Muestra el plan: cada herramienta, por qué está ahí, su precio actual y las advertencias. Espera un sí.
 6. Configura las herramientas de una en una. Enseña el comando exacto o el cambio de configuración antes de hacerlo y usa primero el modo de prueba.
 7. Deja los trabajos del mundo real a las personas. Redacta el encargo o el mensaje y que lo envíe tu humano.
@@ -76,7 +76,7 @@ Cada herramienta tiene un estado de conexión:
 - 05 Operar y delegar: Responde correos, agenda citas, mantén un buzón para tu agente y delega recados o encargos.
 - 06 Captar clientes y crecer: Mira qué funciona, escucha a tus clientes, mejora la oferta y encuentra al siguiente cliente.
 
-## Kits de campo
+## Kits de inicio
 
 - El producto impreso bajo demanda: Un libro, un póster, una camiseta, una taza o un regalo de nicho: lo dibuja tu IA, se imprime y se envía de uno en uno, y no hay ni una caja apilada en tu pasillo. Este sábado: Elige un comprador de nicho muy concreto, pide a tu IA que dibuje tres ideas atrevidas y enséñaselas a cinco personas que de verdad encajen en ese nicho, antes de abrir ninguna cuenta. Funciona cuando: Un desconocido paga el precio completo y aun así ganas dinero.
 - El kit digital de nicho: Un cuaderno de trabajo, un paquete de plantillas o una pequeña herramienta web para gente con un problema curiosamente concreto. Tu IA lo hace una vez y tú vendes la descarga. Este sábado: Busca en internet a diez personas que se quejen de la misma pequeña molestia. Anota sus palabras exactas y luego esboza la página que les ayudaría. Funciona cuando: Un desconocido paga sin pedir descuento.

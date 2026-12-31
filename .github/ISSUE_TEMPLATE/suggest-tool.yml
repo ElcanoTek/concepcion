@@ -1,4 +1,4 @@
-name: Suggest a tool or Field Kit
+name: Suggest a tool or Starter Kit
 description: Something that helps a small business get from idea to paying customer
 title: "Suggest: "
 labels: [enhancement]
@@ -10,7 +10,7 @@ body:
     id: kind
     attributes:
       label: What are you suggesting?
-      options: [A tool, A Field Kit]
+      options: [A tool, A Starter Kit]
     validations:
       required: true
   - type: input
@@ -23,7 +23,7 @@ body:
     id: url
     attributes:
       label: Official link
-      description: The vendor's own page or repository, starting with https://. Leave blank for a Field Kit.
+      description: The vendor's own page or repository, starting with https://. Leave blank for a Starter Kit.
   - type: dropdown
     id: stage
     attributes:
@@ -34,7 +34,7 @@ body:
     id: why
     attributes:
       label: What does it let a small business do?
-      description: For a Field Kit, list the steps, the tools, and the part only a person can do.
+      description: For a Starter Kit, list the steps, the tools, and the part only a person can do.
     validations:
       required: true
   - type: input

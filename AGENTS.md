@@ -15,7 +15,7 @@ python3 scripts/stage_site.py                # builds _site/
 ## Rules
 
 - Edit `src/data/catalog.json` and `src/data/catalog.es.json` together, never the generated `catalog.json`, `llms.txt`, `llms-full.txt` or `SKILL.md` at the root or in `es/`.
-- **Every PR that touches copy, tools, stages or Field Kits must update both English and Spanish.** No exceptions, and no "Spanish later". Change each pair that applies, then run `python3 scripts/sync_agent_files.py`:
+- **Every PR that touches copy, tools, stages or Starter Kits must update both English and Spanish.** No exceptions, and no "Spanish later". Change each pair that applies, then run `python3 scripts/sync_agent_files.py`:
   - `index.html` and `es/index.html`
   - `src/data/catalog.json` and `src/data/catalog.es.json`
   - both halves of `src/i18n.js`, and both halves of `scripts/agent_text.py`

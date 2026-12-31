@@ -92,7 +92,7 @@ const en = {
     addToKit: 'Add to kit',
     selected: (n) => `${plural(n, 'tool', 'tools')} selected`,
     remove: (name) => `Remove ${name}`,
-    kitEmpty: 'Empty so far. Add tools from the directory, or start from a Field Kit above.',
+    kitEmpty: 'Empty so far. Add tools from the directory, or start from a Starter Kit above.',
     picksBack: 'Your earlier picks are back.',
     kitEmptied: 'Kit emptied.',
 
@@ -107,9 +107,9 @@ const en = {
     setupNote: 'Paste this into a new chat with your AI. It tells the AI to ask before it installs or spends anything.',
 
     loadFailedTools: 'The directory did not load. Refresh to try again, or read ',
-    loadFailedKits: 'The Field Kits did not load. Refresh to try again, or read ',
+    loadFailedKits: 'The Starter Kits did not load. Refresh to try again, or read ',
     plainText: 'the plain-text version',
-    loadFailed: 'The directory and Field Kits did not load. Refresh the page to try again.',
+    loadFailed: 'The directory and Starter Kits did not load. Refresh the page to try again.',
   },
 
   prompt: {
