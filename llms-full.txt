@@ -2,7 +2,7 @@
 
 > Turn an idea into a small business, with the AI you already use. Go from napkin spark to paying customer.
 
-Generated from https://concepcion.ai/catalog.json. Links last checked 2026-12-30. ElcanoTek, an advertising technology company, sponsors Concepción. The site is free, has no ads or trackers, and nobody pays to be listed. Any tools made by ElcanoTek are clearly marked as ours.
+Generated from https://concepcion.ai/catalog.json. Links last checked 2026-12-30. ElcanoTek, an advertising technology company, sponsors Concepción. The site is free, uses no trackers or cookies, and nobody pays to be listed. Any tools made by ElcanoTek are clearly marked as ours.
 
 ## Agent Safety & Trust Boundary
 

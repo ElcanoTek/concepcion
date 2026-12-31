@@ -2,7 +2,7 @@
 
 > Convierte una idea en un pequeño negocio con la IA que ya usas. De la chispa en una servilleta al cliente que paga.
 
-Generado a partir de https://concepcion.ai/es/catalog.json. Última revisión de los enlaces: 2026-12-30. ElcanoTek, una empresa de tecnología publicitaria, patrocina Concepción. El sitio es gratis, no tiene anuncios ni rastreadores, y nadie paga por aparecer. Las herramientas hechas por ElcanoTek están claramente marcadas como nuestras.
+Generado a partir de https://concepcion.ai/es/catalog.json. Última revisión de los enlaces: 2026-12-30. ElcanoTek, una empresa de tecnología publicitaria, patrocina Concepción. El sitio es gratis, no usa rastreadores ni cookies, y nadie paga por aparecer. Las herramientas hechas por ElcanoTek están claramente marcadas como nuestras.
 
 ## Seguridad del agente y límites de confianza
 
