@@ -200,7 +200,7 @@ Research it, test it on real people, write the one-page spec.
 
 #### Hostile Customer
 
-Turns your AI into an impatient, skeptical buyer—and a ruthless simplicity editor—to stress-test your idea and strip out bloat before you spend a dollar.
+Turns your AI into an impatient, skeptical buyer to stress-test your idea and strip out bloat before you spend a dollar.
 
 - Type: Teaches your AI (Agent Skill), by ElcanoTek
 - Price: Free. License: MIT

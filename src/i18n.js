@@ -287,7 +287,7 @@ const es = {
     addToKit: 'Añadir al kit',
     selected: (n) => plural(n, 'herramienta elegida', 'herramientas elegidas'),
     remove: (name) => `Quitar ${name}`,
-    kitEmpty: 'Vacío por ahora. Añade herramientas desde el directorio o parte de uno de los kits de arriba.',
+    kitEmpty: 'Vacío por ahora. Añade herramientas desde el directorio o parte de un kit de inicio de arriba.',
     picksBack: 'Tus herramientas de antes están de vuelta.',
     kitEmptied: 'Kit vaciado.',
 
@@ -302,9 +302,9 @@ const es = {
     setupNote: 'Pega esto en un chat nuevo con tu IA. Le indica que te pregunte antes de instalar o gastar nada.',
 
     loadFailedTools: 'El directorio no se cargó. Actualiza la página para reintentarlo o lee ',
-    loadFailedKits: 'Los kits no se cargaron. Actualiza la página para reintentarlo o lee ',
+    loadFailedKits: 'Los kits de inicio no se cargaron. Actualiza la página para reintentarlo o lee ',
     plainText: 'la versión en texto plano',
-    loadFailed: 'El directorio y los kits no se cargaron. Actualiza la página para reintentarlo.',
+    loadFailed: 'El directorio y los kits de inicio no se cargaron. Actualiza la página para reintentarlo.',
   },
 
   prompt: {
