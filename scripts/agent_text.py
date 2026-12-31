@@ -96,8 +96,8 @@ EN = {
     "full_intro": "Generated from {base}/catalog.json. Links last checked {checked}. {disclosure}",
     "name_title": "About the name",
     "name_story": "Concepción is Spanish for \"conception\". It was also the ship Juan Sebastián Elcano sailed from Spain on in "
-    "1519. Halfway around the world, short on sailors, the crew had to abandon her and move to the Victoria. Elcano "
-    "took her the rest of the way and completed the first circumnavigation of the globe in 1522.",
+    "1519. Halfway around the world, short on sailors, the crew had to abandon the Concepción and move to the Victoria. "
+    "Elcano sailed the rest of the way and completed the first circumnavigation of the globe in 1522.",
     "stages_full_title": "The six stages and their tools",
     "places_title": "Where each agent keeps things",
     "place_config": "{name}: MCP config in {file}",
@@ -212,8 +212,8 @@ ES = {
     "full_intro": "Generado a partir de {base}/catalog.json. Última revisión de los enlaces: {checked}. {disclosure}",
     "name_title": "Sobre el nombre",
     "name_story": "Una concepción es el momento en que algo empieza, y la Concepción fue la nao en la que Juan Sebastián Elcano "
-    "zarpó de España en 1519. A mitad de camino, sin marineros suficientes, la tripulación tuvo que abandonarla y pasar "
-    "a la Victoria. Elcano la llevó el resto del viaje y completó la primera vuelta al mundo en 1522.",
+    "zarpó de España en 1519. A mitad de camino, sin marineros suficientes, la tripulación tuvo que abandonar la Concepción "
+    "y pasar a la Victoria. Elcano navegó el resto del camino y completó la primera vuelta al mundo en 1522.",
     "stages_full_title": "Las seis etapas y sus herramientas",
     "places_title": "Dónde guarda las cosas cada agente",
     "place_config": "{name}: configuración MCP en {file}",
