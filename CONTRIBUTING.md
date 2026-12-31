@@ -1,12 +1,12 @@
 # Contributing
 
-## The Harbor
+## Help & Support
 
-Our harbor lives on [GitHub Issues](https://github.com/ElcanoTek/concepcion/issues), where everything is tracked in public. You only need a free GitHub account and no code.
+Help and support live on [GitHub Issues](https://github.com/ElcanoTek/concepcion/issues), where everything is tracked in public. You only need a free GitHub account and no code.
 
 - [I made a thing](https://github.com/ElcanoTek/concepcion/issues/new?template=show-and-tell.yml): show it, finished or not
 - [I am stuck](https://github.com/ElcanoTek/concepcion/issues/new?template=help-question.yml): ask a question
-- [Suggest a tool or Field Kit](https://github.com/ElcanoTek/concepcion/issues/new?template=suggest-tool.yml)
+- [Suggest a tool or Starter Kit](https://github.com/ElcanoTek/concepcion/issues/new?template=suggest-tool.yml)
 - [Report a problem](https://github.com/ElcanoTek/concepcion/issues/new?template=bug-report.yml)
 
 Everything there is public. Never post customer details, API keys or private addresses. Be kind to beginners, because most of us are one at something. If you are promoting your own work, say so.
@@ -29,7 +29,7 @@ Makers may suggest their own tools. Say so in the pull request. Listings cannot 
 
 ## Both languages, every time
 
-Every pull request that touches copy, tools, stages or Field Kits must update both English and Spanish:
+Every pull request that touches copy, tools, stages or Starter Kits must update both English and Spanish:
 
 - `index.html` and `es/index.html`
 - `src/data/catalog.json` and `src/data/catalog.es.json`
@@ -58,7 +58,7 @@ node --test tests/*.test.mjs
 
 Update `lastVerified` only when you have rechecked every link.
 
-## Changing a Field Kit
+## Changing a Starter Kit
 
 Keep it to five tools, each with a job in `toolRoles`. The AI makes the pages, artwork and words, so no tool is there for that. Include one step on marketing or ads, and mark the ones a beginner can skip in `optional`. `saturday` must be one two-hour task that needs no new accounts. Times and costs are rough estimates, so say where yours come from in the pull request. Make the same change in `src/data/catalog.es.json`.
 
@@ -67,4 +67,4 @@ Keep it to five tools, each with a job in `toolRoles`. The AI makes the pages, a
 - No third-party scripts, fonts, images, embeds or trackers.
 - Catalog text reaches the page through `textContent` only.
 - No secrets in examples. Prefer OAuth endpoints.
-- No social links, chat servers or signup forms. The Harbor is enough.
+- No social links, chat servers or signup forms. GitHub Issues is enough.

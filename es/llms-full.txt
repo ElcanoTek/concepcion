@@ -65,7 +65,7 @@ Cada herramienta tiene un estado de conexión:
 
 Una concepción es el momento en que algo empieza, y la Concepción fue la nao en la que Juan Sebastián Elcano zarpó de España en 1519. A mitad de camino, sin marineros suficientes, la tripulación tuvo que abandonar la Concepción y pasar a la Victoria. Elcano navegó el resto del camino y completó la primera vuelta al mundo en 1522.
 
-## Kits de campo
+## Kits de inicio
 
 Los plazos y los costos son estimaciones nuestras y aproximadas, no presupuestos ni promesas. Consulta los precios actuales antes de gastar.
 

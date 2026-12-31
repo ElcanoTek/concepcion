@@ -65,7 +65,7 @@ Every tool has a connection state:
 
 Concepción is Spanish for "conception". It was also the ship Juan Sebastián Elcano sailed from Spain on in 1519. Halfway around the world, short on sailors, the crew had to abandon the Concepción and move to the Victoria. Elcano sailed the rest of the way and completed the first circumnavigation of the globe in 1522.
 
-## Field Kits
+## Starter Kits
 
 Times and costs are our own rough estimates, not quotes or promises. Check current prices before you spend.
 

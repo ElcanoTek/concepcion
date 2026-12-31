@@ -21,7 +21,7 @@ We do not want one giant platform, with its own private plugins, to rule the age
 | URL | What it is |
 | --- | --- |
 | [/llms.txt](https://concepcion.ai/llms.txt) | Short guide and index |
-| [/llms-full.txt](https://concepcion.ai/llms-full.txt) | Every stage, tool and Field Kit |
+| [/llms-full.txt](https://concepcion.ai/llms-full.txt) | Every stage, tool and Starter Kit |
 | [/catalog.json](https://concepcion.ai/catalog.json) | The same data, structured |
 | [/SKILL.md](https://concepcion.ai/SKILL.md) | A cross-agent skill |
 
@@ -57,7 +57,7 @@ Every push to `main` deploys to the Cloudflare Pages project `concepcion`. The `
 
 ## Contributing
 
-The [issues page](https://github.com/ElcanoTek/concepcion/issues) is our harbor. Show what you made, ask where you are stuck, or suggest a tool. To change the site itself, see [CONTRIBUTING.md](CONTRIBUTING.md).
+The [issues page](https://github.com/ElcanoTek/concepcion/issues) is where help & support live. Show what you made, ask where you are stuck, or suggest a tool. To change the site itself, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License and sponsor
 

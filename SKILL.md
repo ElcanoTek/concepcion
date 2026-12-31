@@ -61,7 +61,7 @@ Every tool has a connection state:
 1. Read https://concepcion.ai/llms-full.txt for current tools and kits. If you cannot open it, say so, do not guess what it says, and carry on.
 2. Say what you can do in this app: browse, run commands, connect tools.
 3. Interview your human, one question at a time: the idea, who pays, the most they can afford to lose, the deadline, what they already have.
-4. Offer the closest Field Kit, or build a short list. Five tools is the most anyone needs to start, and fewer is better. Never add a paid tool for something you can make yourself.
+4. Offer the closest Starter Kit, or build a short list. Five tools is the most anyone needs to start, and fewer is better. Never add a paid tool for something you can make yourself.
 5. Show the plan: each tool, why it is there, its current price, and any caution. Wait for a yes.
 6. Set up one tool at a time. Show the exact command or config change before making it, and use sandbox or test mode first.
 7. Hand real-world jobs to people. Draft the brief or the message, then let your human send it.
@@ -76,7 +76,7 @@ Every tool has a connection state:
 - 05 Run & Delegate: Answer customer email, book calls, keep an agent inbox, and hand off errands or specialist jobs.
 - 06 Reach & Grow: See what works, listen to customer feedback, improve the offer, and find the next customer.
 
-## Field Kits
+## Starter Kits
 
 - The Print-on-Demand Product: A custom book, poster, shirt, mug or niche gift—drawn by your AI, printed and shipped one at a time, with zero boxes stacked in your hallway. This Saturday: Pick one specific niche buyer, have your AI draw three bold ideas, and show them to five people who actually fit that niche before opening any account. It works when: A stranger pays full price, and you still make money on it.
 - The Niche Digital Kit: A workbook, template pack or tiny web tool for people with one oddly specific problem. Your AI builds it once, and you sell the download. This Saturday: Find ten people online complaining about the same small thing. Write down their exact words, then sketch the one page that would help. It works when: A stranger pays without asking for a discount.

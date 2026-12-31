@@ -8,7 +8,7 @@
 - [ ] `python3 scripts/check_prompt_injection.py` passes
 - [ ] If I changed the page, I looked at it in both themes and at phone width
 
-If this touches copy, tools, stages or Field Kits, both languages are required:
+If this touches copy, tools, stages or Starter Kits, both languages are required:
 
 - [ ] `index.html` and `es/index.html`
 - [ ] `src/data/catalog.json` and `src/data/catalog.es.json`
