@@ -114,7 +114,6 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
 .home { display: grid; margin-right: auto; }
 .mark { width: 2.75rem; height: 2.75rem; }
 .mark rect { fill: var(--panel); }
-.mark circle { fill: none; stroke: var(--panel-gilt); stroke-width: 7; }
 .mark path { fill: var(--panel-gilt); }
 .topbar nav { display: flex; gap: 1.5rem; margin-right: .75rem; }
 .topbar nav a { padding-block: .5rem; color: var(--ink); font-weight: 500; text-decoration: none; }
