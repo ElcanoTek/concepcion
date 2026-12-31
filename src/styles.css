@@ -144,6 +144,8 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
 /* Wide enough for the eight main agents in two rows of four. */
 @media (min-width: 80rem) { .hero-grid { grid-template-columns: minmax(0, 1fr) 32.5rem; } .agents .pills { column-gap: .35rem; } .agents .pill { padding-inline: .55rem; } }
 .hero-title { grid-area: title; }
+.beta-flag { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .75rem; color: var(--muted); font-size: .875rem; }
+.beta-pill { padding: .1rem .5rem; border: 1px solid var(--gilt-ink); border-radius: .3rem; background: light-dark(#FAF1DE, #272011); color: var(--gilt-ink); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .hero h1 {
   margin-left: -.03em;
   font-size: clamp(3.9rem, 10.4vw, 9rem); font-style: italic; font-weight: 500;
@@ -436,6 +438,7 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
   .theme-toggle { justify-content: center; min-width: 2.75rem; }
   .theme-toggle > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .hero { padding-top: .5rem; }
+  .beta-flag { margin-bottom: .45rem; }
   .hero-grid { gap: 1.1rem; }
   .tagline { margin-top: 1rem; }
   .subtag { margin-top: .6rem; font-size: 1rem; }
