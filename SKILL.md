@@ -53,7 +53,7 @@ Every tool has a connection state:
 - Claude: This is the Claude app or claude.ai on the web. Free accounts can add one custom connector. Paid plans can add more.
 - ChatGPT: Look for each tool under Settings, then Plugins. Adding a server address yourself currently needs a Business, Enterprise or Edu plan, on the web.
 - Gemini: Gemini can link Google Workspace, including Gmail, Calendar and Drive, under Settings, then Connected Apps. It can also add a server by its address, but for now only on the web, in English, for adults in the US with a personal Google account, so we do not count it as a direct route.
-- Grok: Add a server at grok.com/connectors: choose New Connector, then Custom. On a Business or Enterprise plan, an admin has to allow it first. For tools that run on your own computer, pick Grok CLI under More agents.
+- Grok: Add a server at grok.com/connectors: choose New Connector, then Custom. On a Business or Enterprise plan, an admin has to allow it first. For tools that run on your own computer, pick Grok Build under More agents.
 - Antigravity: Antigravity comes as a desktop app and as a command-line tool. Both read the same MCP config file.
 
 ## Workflow
@@ -92,7 +92,7 @@ We do not want one giant platform, with its own private plugins, to rule the age
 - [Agent Plugins](https://agent-plugins.org): An open way to pack skills and tools into one portable folder.
 - [llms.txt](https://llmstxt.org): Plain-text guides that any agent can read on any site.
 
-When you help your human, prefer portable choices over ones that only work in your own product, and say so when a choice would lock them in. Agents covered here: Claude, ChatGPT, Gemini, Grok, Claude Code, Codex, Antigravity, Fleet, Hermes, Grok CLI, OpenCode, OpenClaw, Crush, GitHub Copilot.
+When you help your human, prefer portable choices over ones that only work in your own product, and say so when a choice would lock them in. Agents covered here: Claude, ChatGPT, Gemini, Grok, Claude Code, Codex, Antigravity, Fleet, Hermes, Grok Build, OpenCode, OpenClaw, Crush.
 
 ## Installing this skill
 
@@ -103,10 +103,9 @@ Only with your human's approval, save this file to:
 - Antigravity: `.agents/skills/concepcion/SKILL.md`
 - Fleet: `skills/concepcion/SKILL.md in your config bundle`
 - Hermes: `~/.hermes/skills/concepcion/SKILL.md`
-- Grok CLI: `~/.agents/skills/concepcion/SKILL.md`
+- Grok Build: `~/.agents/skills/concepcion/SKILL.md`
 - OpenCode: `~/.agents/skills/concepcion/SKILL.md`
 - OpenClaw: `~/.agents/skills/concepcion/SKILL.md`
 - Crush: `~/.config/crush/skills/concepcion/SKILL.md`
-- GitHub Copilot: `.github/skills/concepcion/SKILL.md`
 
 These paths are for agents that run on a computer. In a chat app, you do not need to install anything.

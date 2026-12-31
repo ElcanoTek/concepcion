@@ -2,7 +2,7 @@
 
 `src/agent-logos.svg` holds a small one-color mark for each agent. Product names and logos belong to their owners. We use them only to say which agent is which, and that is not an endorsement in either direction.
 
-- Claude, OpenAI Codex, Grok, Antigravity, OpenCode, GitHub Copilot, OpenClaw and Crush: adapted from the icons that ship with Omarchy, reduced to one color.
+- Claude, OpenAI Codex, Grok, Antigravity, OpenCode, OpenClaw and Crush: adapted from the icons that ship with Omarchy, reduced to one color.
 - ChatGPT: the knot as drawn in [LobeHub Icons](https://github.com/lobehub/lobe-icons), under the MIT license below.
 - Gemini: a plain four-point sparkle, drawn for this site.
 - Fleet and Any Agent: drawn for this site.

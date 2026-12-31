@@ -14,7 +14,7 @@ So the catalog is 18 tools, not hundreds. It carries the real-world rails an age
 
 ## Open by principle
 
-We do not want one giant platform, with its own private plugins, to rule the agent economy. Concepción favors open, portable standards: [MCP](https://modelcontextprotocol.io), [Agent Skills](https://agentskills.io), [Agent Plugins](https://agent-plugins.org) and [llms.txt](https://llmstxt.org). The same kit works with Claude, ChatGPT, Grok, Gemini, Hermes, Codex, Grok CLI, Antigravity, OpenCode, OpenClaw, Crush, GitHub Copilot and Fleet, so you can switch agents without starting over.
+We do not want one giant platform, with its own private plugins, to rule the agent economy. Concepción favors open, portable standards: [MCP](https://modelcontextprotocol.io), [Agent Skills](https://agentskills.io), [Agent Plugins](https://agent-plugins.org) and [llms.txt](https://llmstxt.org). The same kit works with Claude, ChatGPT, Grok, Gemini, Fleet, Codex, Antigravity, Hermes, Grok Build, OpenCode, OpenClaw and Crush, so you can switch agents without starting over.
 
 ## For agents
 

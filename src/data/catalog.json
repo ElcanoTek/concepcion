@@ -173,7 +173,7 @@
       "primary": true,
       "icon": "grok",
       "configFile": "Grok's connector settings",
-      "connectionNote": "Add a server at grok.com/connectors: choose New Connector, then Custom. On a Business or Enterprise plan, an admin has to allow it first. For tools that run on your own computer, pick Grok CLI under More agents."
+      "connectionNote": "Add a server at grok.com/connectors: choose New Connector, then Custom. On a Business or Enterprise plan, an admin has to allow it first. For tools that run on your own computer, pick Grok Build under More agents."
     },
     {
       "id": "claude-code",
@@ -223,7 +223,7 @@
     },
     {
       "id": "grok-cli",
-      "name": "Grok CLI",
+      "name": "Grok Build",
       "kind": "developer",
       "primary": false,
       "icon": "grok",
@@ -256,15 +256,6 @@
       "icon": "crush",
       "configFile": "crush.json",
       "skillPath": "~/.config/crush/skills/concepcion/SKILL.md"
-    },
-    {
-      "id": "copilot",
-      "name": "GitHub Copilot",
-      "kind": "developer",
-      "primary": false,
-      "icon": "copilot",
-      "configFile": "~/.copilot/mcp-config.json",
-      "skillPath": ".github/skills/concepcion/SKILL.md"
     }
   ],
   "tools": [
@@ -302,7 +293,6 @@
         "opencode",
         "openclaw",
         "crush",
-        "copilot",
         "fleet"
       ],
       "install": "npx skills add ElcanoTek/hostile-customer-skill",
@@ -340,8 +330,7 @@
         "grok-cli",
         "opencode",
         "openclaw",
-        "crush",
-        "copilot"
+        "crush"
       ],
       "mcp": {
         "transport": "stdio",
@@ -477,7 +466,6 @@
         "opencode",
         "openclaw",
         "crush",
-        "copilot",
         "fleet"
       ],
       "install": "npx skills add ElcanoTek/maker-ops-skill",
@@ -520,7 +508,6 @@
         "opencode",
         "openclaw",
         "crush",
-        "copilot",
         "fleet"
       ],
       "mcp": {
@@ -563,8 +550,7 @@
         "grok-cli",
         "opencode",
         "openclaw",
-        "crush",
-        "copilot"
+        "crush"
       ],
       "install": "npx skills add Shopify/shopify-ai-toolkit",
       "caution": "It is a monthly bill, so start it when you are ready to take orders, not before.",
@@ -632,7 +618,6 @@
         "opencode",
         "openclaw",
         "crush",
-        "copilot",
         "fleet"
       ],
       "mcp": {
@@ -686,7 +671,6 @@
         "opencode",
         "openclaw",
         "crush",
-        "copilot",
         "fleet"
       ],
       "mcp": {
@@ -770,8 +754,7 @@
         "grok-cli",
         "opencode",
         "openclaw",
-        "crush",
-        "copilot"
+        "crush"
       ],
       "mcp": {
         "transport": "http",
@@ -836,8 +819,7 @@
         "grok-cli",
         "opencode",
         "openclaw",
-        "crush",
-        "copilot"
+        "crush"
       ],
       "mcp": {
         "transport": "http",
@@ -906,8 +888,7 @@
         "grok-cli",
         "opencode",
         "openclaw",
-        "crush",
-        "copilot"
+        "crush"
       ],
       "mcp": {
         "transport": "http",
@@ -955,7 +936,6 @@
         "opencode",
         "openclaw",
         "crush",
-        "copilot",
         "fleet"
       ],
       "install": "npx skills add ElcanoTek/first-ad-skill",
