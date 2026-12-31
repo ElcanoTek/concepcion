@@ -2,7 +2,7 @@
 
 > Convierte una idea en un pequeño negocio con la IA que ya usas. De la chispa en una servilleta al cliente que paga.
 
-Un catálogo gratuito y seleccionado a mano, con 18 herramientas y 4 planes de partida para quienes montan pequeños negocios reales con un agente de IA. Patrocinado por ElcanoTek (https://elcanotek.com). ElcanoTek, una empresa de tecnología publicitaria, patrocina Concepción. El sitio es gratis, no tiene anuncios ni rastreadores, y nadie paga por aparecer. Las herramientas hechas por ElcanoTek están claramente marcadas como nuestras. Última revisión de los enlaces: 2026-12-30.
+Un catálogo gratuito y seleccionado a mano, con 18 herramientas y 4 planes de partida para quienes montan pequeños negocios reales con un agente de IA. Patrocinado por ElcanoTek (https://elcanotek.com). ElcanoTek, una empresa de tecnología publicitaria, patrocina Concepción. El sitio es gratis, no usa rastreadores ni cookies, y nadie paga por aparecer. Las herramientas hechas por ElcanoTek están claramente marcadas como nuestras. Última revisión de los enlaces: 2026-12-30.
 
 ## Seguridad del agente y límites de confianza
 

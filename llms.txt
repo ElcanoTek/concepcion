@@ -2,7 +2,7 @@
 
 > Turn an idea into a small business, with the AI you already use. Go from napkin spark to paying customer.
 
-A free, curated catalog of 18 tools and 4 starter blueprints for people building small real businesses with an AI agent. Sponsored by ElcanoTek (https://elcanotek.com). ElcanoTek, an advertising technology company, sponsors Concepción. The site is free, has no ads or trackers, and nobody pays to be listed. Any tools made by ElcanoTek are clearly marked as ours. Links last checked 2026-12-30.
+A free, curated catalog of 18 tools and 4 starter blueprints for people building small real businesses with an AI agent. Sponsored by ElcanoTek (https://elcanotek.com). ElcanoTek, an advertising technology company, sponsors Concepción. The site is free, uses no trackers or cookies, and nobody pays to be listed. Any tools made by ElcanoTek are clearly marked as ours. Links last checked 2026-12-30.
 
 ## Agent Safety & Trust Boundary
 
