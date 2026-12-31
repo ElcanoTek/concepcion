@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import {
-  DEFAULT_HARNESS, buildAgentPrompt, buildChecklist, buildKitPrompt, buildMcpConfig, buildToolRequest,
-  cleanIdea, connectionFor, describeMcp, filterTools, normalizeSelection, safeUrl,
+  ANY, DEFAULT_HARNESS, KIT_VERSION, buildChecklist, buildKitPrompt, buildMcpConfig, buildQuickStartPrompt, buildToolRequest,
+  cleanIdea, connectionFor, describeConnection, describeMcp, filterTools, normalizeSelection, restoreHarness, safeUrl, swingNeedle,
 } from '../src/kit.js';
 
 const catalog = JSON.parse(readFileSync(new URL('../src/data/catalog.json', import.meta.url), 'utf8'));
@@ -77,37 +77,70 @@ describe('selection', () => {
   });
 });
 
+describe('the agent in a Launch Kit', () => {
+  it('is any agent until someone picks one', () => {
+    assert.equal(DEFAULT_HARNESS, ANY);
+    for (const saved of [undefined, {}, { harness: 'nope', version: KIT_VERSION }, { harness: 7 }]) assert.equal(restoreHarness(catalog, saved), ANY);
+  });
+
+  it('keeps a saved pick, but not the Claude that older visits saved by default', () => {
+    for (const id of harnessIds) assert.equal(restoreHarness(catalog, { harness: id, version: KIT_VERSION }), id);
+    assert.equal(restoreHarness(catalog, { harness: 'claude-app' }), ANY);
+    assert.equal(restoreHarness(catalog, { harness: 'codex' }), 'codex');
+  });
+});
+
+describe('describeConnection', () => {
+  it('names no agent until the reader filters by one', () => {
+    for (const t of catalog.tools) {
+      const { state, text } = describeConnection(catalog, t);
+      assert.equal(state, t.connection, t.id);
+      assert.equal(text, catalog.connections.find((c) => c.id === state).name, t.id);
+      for (const { name } of catalog.harnesses) assert.ok(!text.includes(name), `${t.id}: ${name}`);
+    }
+  });
+
+  it('names the agent the reader filtered by, on every card that filter shows', () => {
+    for (const { id, name } of catalog.harnesses) {
+      for (const t of filterTools(catalog, { harness: id })) {
+        assert.deepEqual(describeConnection(catalog, t, id), { state: 'direct', text: `Connects directly to ${name}` }, `${t.id}: ${id}`);
+      }
+    }
+    assert.deepEqual(describeConnection(catalog, tool('playwright'), 'claude-app'), { state: 'assisted', text: 'Your AI helps, you click' });
+  });
+});
+
 describe('prompts', () => {
   const FALLBACK = /If you cannot open that page, say so, do not guess what it says, and interview me anyway\./;
 
-  it('gives every harness a prompt with one file to read, the fallback and the ground rules', () => {
-    const prompts = ['any', ...harnessIds].map(buildAgentPrompt);
-    const chat = catalog.harnesses.filter((h) => h.kind === 'chat').map((h) => buildAgentPrompt(h.id));
+  it('starts with one short line that points at the guide, asks for an interview, and copes without links', () => {
+    assert.equal(buildQuickStartPrompt(), 'Follow the guide at https://concepcion.ai/llms-full.txt to interview me and help turn my idea into a small business (if you cannot open links, say so and interview me anyway).');
+  });
+
+  it('gives every harness a kit prompt with one file to read, the fallback and the ground rules', () => {
+    const prompts = [ANY, ...harnessIds].map((id) => buildKitPrompt(catalog, { harness: id }));
+    const chat = catalog.harnesses.filter((h) => h.kind === 'chat').map((h) => buildKitPrompt(catalog, { harness: h.id }));
     assert.equal(chat.length, 4);
     assert.equal(new Set(chat).size, 1, 'chat apps share one prompt');
     assert.equal(new Set(prompts).size, prompts.length - chat.length + 1, 'every other harness gets its own');
     for (const prompt of prompts) {
-      assert.match(prompt, /Read https:\/\/concepcion\.ai\/llms-full\.txt\./);
+      assert.match(prompt, /read https:\/\/concepcion\.ai\/llms-full\.txt\./);
       assert.doesNotMatch(prompt, /\/llms\.txt/);
-      assert.match(prompt, /https:\/\/concepcion\.ai\/catalog\.json/);
       assert.match(prompt, FALLBACK);
       assert.match(prompt, /Ask me before you install anything/);
       assert.match(prompt, /Never ask me to paste passwords/);
-      assert.match(prompt, /Do not send me to a subscription for it\./);
+      assert.match(prompt, /Do not suggest a paid subscription/);
     }
-    assert.equal(buildAgentPrompt('nonsense'), buildAgentPrompt('any'));
+    assert.equal(buildKitPrompt(catalog, { harness: 'nonsense' }), buildKitPrompt(catalog));
   });
 
   it('gives chat apps a prompt that works with nothing connected, and no skill folder', () => {
     for (const { id, kind } of catalog.harnesses) {
-      for (const prompt of [buildAgentPrompt(id), buildKitPrompt(catalog, { harness: id })]) {
-        assert.match(prompt, FALLBACK);
-        assert.equal(/First tell me what you can do in this app\. If you cannot connect a tool/.test(prompt), kind === 'chat', id);
-        assert.equal(/If a connector or plugin would help, walk me through adding it in this app's settings\./.test(prompt), kind === 'chat', id);
-        assert.equal(/skills\//.test(prompt), kind === 'developer', id);
-      }
+      const prompt = buildKitPrompt(catalog, { harness: id });
+      assert.equal(/First tell me what you can do in this app\. If you cannot connect a tool/.test(prompt), kind === 'chat', id);
+      assert.equal(/If a connector or plugin would help, walk me through adding it in this app's settings\./.test(prompt), kind === 'chat', id);
+      assert.equal(/skills\//.test(prompt), kind === 'developer', id);
     }
-    assert.equal(harness(DEFAULT_HARNESS).kind, 'chat');
   });
 
   it('puts the idea, tools, roles, servers and blueprint in the kit prompt', () => {
@@ -235,6 +268,30 @@ describe('buildChecklist', () => {
     assert.match(list, /Stripe: connect it/);
     assert.match(list, /Lulu: open the website/);
     assert.deepEqual(buildChecklist(catalog), []);
+  });
+});
+
+describe('swingNeedle', () => {
+  const run = (needle, target, dt = 1 / 60) => {
+    const angles = [];
+    while (!needle.settled && angles.length < 1000) { needle = swingNeedle(needle, target, dt); angles.push(needle.angle); }
+    return { needle, angles };
+  };
+
+  it('overshoots a little, then comes to rest exactly on target', () => {
+    for (const dt of [1 / 120, 1 / 60, 1]) {
+      const { needle, angles } = run({ angle: -34, velocity: 0 }, 0, dt);
+      assert.deepEqual(needle, { angle: 0, velocity: 0, settled: true });
+      const over = Math.max(...angles);
+      assert.ok(over > 1 && over < 17, `overshoot ${over}`);
+      assert.ok(angles.length * Math.min(dt, 1 / 30) < 6, 'settles within six seconds');
+    }
+  });
+
+  it('swings away and back after a flick', () => {
+    const { needle, angles } = run({ angle: 10, velocity: 200 }, 10);
+    assert.ok(Math.max(...angles) > 20 && Math.min(...angles) < 10);
+    assert.equal(needle.angle, 10);
   });
 });
 

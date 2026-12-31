@@ -1,9 +1,9 @@
 // Wires the page to its catalog. Catalog text only ever reaches the page
 // through textContent, and links only through safeUrl(). The words are in i18n.js.
 import {
-  ANY, DEFAULT_HARNESS, MAX_IDEA_LENGTH, buildAgentPrompt, buildChecklist, buildKitPrompt,
-  buildMcpConfig, buildToolRequest, connectionFor, describeMcp, filterTools,
-  languageUrl, normalizeSelection, safeUrl, selectedTools,
+  ANY, KIT_VERSION, MAX_IDEA_LENGTH, buildChecklist, buildKitPrompt,
+  buildMcpConfig, buildToolRequest, describeConnection, describeMcp, filterTools,
+  languageUrl, normalizeSelection, restoreHarness, safeUrl, selectedTools, swingNeedle, uniqueLogos,
 } from './kit.js';
 import { stringsFor } from './i18n.js';
 
@@ -77,7 +77,6 @@ async function copyText(source, button, message) {
   try {
     await navigator.clipboard.writeText(source.textContent);
   } catch {
-    if (source.id === 'agent-prompt') expandPrompt(true);
     const how = matchMedia('(pointer: coarse)').matches
       ? t.copyByTouch : t.copyByKeyboard;
     announce(selectText(source) ? t.copyBlockedSelected(how) : t.copyBlocked, 12000);
@@ -115,6 +114,42 @@ function setUpTheme() {
   system.addEventListener('change', paint);
   button.hidden = false;
   paint();
+}
+
+/* Compass. It settles on load, turns as you scroll, and swings when you flick. */
+
+function setUpCompass() {
+  const points = document.querySelector('.rose .points');
+  if (!points || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  points.closest('.rose').classList.add('js-compass');
+  let needle = { angle: -34, velocity: 0 };
+  let lastY = window.scrollY;
+  let target = lastY * 0.08;
+  let lastTime = null;
+  let raf = 0;
+  // The transform attribute, not a style, so the CSP has nothing to object to.
+  const draw = () => points.setAttribute('transform', `rotate(${needle.angle.toFixed(2)})`);
+  const tick = (time) => {
+    needle = swingNeedle(needle, target, lastTime === null ? 1 / 60 : (time - lastTime) / 1000);
+    lastTime = time;
+    draw();
+    raf = needle.settled ? 0 : requestAnimationFrame(tick);
+  };
+  const wake = () => {
+    if (raf) return;
+    lastTime = null;
+    raf = requestAnimationFrame(tick);
+  };
+  const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
+  addEventListener('scroll', () => {
+    const push = clamp((window.scrollY - lastY) * 0.4, 40);
+    lastY = window.scrollY;
+    target = lastY * 0.08;
+    needle.velocity = clamp(needle.velocity + push, 220);
+    wake();
+  }, { passive: true });
+  draw();
+  wake();
 }
 
 /* Language. The switcher is two plain links. This remembers the choice, and keeps your place. */
@@ -159,41 +194,35 @@ const fillSelect = (select, options) => select.replaceChildren(
 
 /* Workbench. The page ships with a working prompt, so copying needs no catalog. */
 
-function expandPrompt(open) {
-  $('agent-prompt').classList.toggle('expanded', open);
-  $('expand-prompt').setAttribute('aria-expanded', String(open));
-  $('expand-prompt').textContent = open ? t.showLess : t.readPrompt;
-}
-
 function setUpWorkbench() {
   $('copy-prompt').addEventListener('click', (event) => {
     copyText($('agent-prompt'), event.currentTarget, t.copiedPrompt);
   });
-  $('expand-prompt').addEventListener('click', () => expandPrompt(!$('agent-prompt').classList.contains('expanded')));
   $('copy-prompt').hidden = false;
-  $('expand-prompt').hidden = false;
 }
 
-/** The same agents twice, on the workbench and in the Launch Kit. Picking one picks both. */
-function setUpAgents(harnesses, selected, onHarness) {
-  const primary = harnesses.filter((h) => h.primary);
-  const others = harnesses.filter((h) => !h.primary);
-  const groups = [[$('harness-pills'), primary], [$('harness-more'), others], [$('kit-harness-pills'), primary], [$('kit-harness-more'), others]];
-  const show = (id) => {
-    for (const [container] of groups) pressPill(container, id);
-    if (others.some((h) => h.id === id)) for (const more of [$('more-agents'), $('kit-more-agents')]) more.open = true;
-    $('agent-prompt').textContent = buildAgentPrompt(id, lang);
-  };
-  for (const [container, options] of groups) renderPills(container, options, selected, (id) => { show(id); onHarness(id); });
-  show(selected);
-  $('agents').hidden = false;
+/** The agents we support, one per logo, to look at rather than press. */
+function showAgents(harnesses) {
+  $('agent-list').replaceChildren(...uniqueLogos(harnesses).map(({ name, icon }) => el('li', {}, logo(icon), name)));
+  $('works-with').hidden = false;
+}
+
+/** The agent picker in the Launch Kit. It changes the kit and nothing else. */
+function setUpAgentPicker(harnesses, selected, onHarness) {
+  const groups = [[$('kit-harness-pills'), harnesses.filter((h) => h.primary)], [$('kit-harness-more'), harnesses.filter((h) => !h.primary)]];
+  for (const [container, options] of groups) {
+    renderPills(container, options, selected, (id) => {
+      for (const [other] of groups) pressPill(other, id);
+      onHarness(id);
+    });
+  }
+  $('kit-more-agents').open = harnesses.some((h) => h.id === selected && !h.primary);
 }
 
 function start(catalog) {
-  const anyAgent = { id: ANY, name: t.anyAgent, icon: 'any' };
+  const anyAgent = { id: ANY, name: t.anyAgent, icon: 'any', primary: true };
   const stageOf = new Map(catalog.stages.map((s) => [s.id, s]));
   const formatOf = new Map(catalog.formats.map((f) => [f.id, f]));
-  const connectionOf = new Map(catalog.connections.map((c) => [c.id, c]));
   const harnessOf = new Map(catalog.harnesses.map((h) => [h.id, h]));
   const toolOf = new Map(catalog.tools.map((tool) => [tool.id, tool]));
 
@@ -207,8 +236,9 @@ function start(catalog) {
     let saved = {};
     try { saved = JSON.parse(store.get(KIT_KEY)) ?? {}; } catch { /* start fresh */ }
     return {
+      version: KIT_VERSION,
       ids: normalizeSelection(catalog, saved.ids),
-      harness: saved.harness === ANY || harnessOf.has(saved.harness) ? saved.harness : DEFAULT_HARNESS,
+      harness: restoreHarness(catalog, saved),
       idea: typeof saved.idea === 'string' ? saved.idea.slice(0, MAX_IDEA_LENGTH) : '',
       fieldKitId: catalog.fieldKits.some((k) => k.id === saved.fieldKitId) ? saved.fieldKitId : null,
     };
@@ -269,7 +299,15 @@ function start(catalog) {
     // Best match first in a search, catalog order otherwise.
     const order = [...found, ...catalog.tools.filter((tool) => !visible.has(tool.id))].map((tool) => cards.get(tool.id));
     if (order.some((card, i) => $('tools').children[i] !== card)) $('tools').replaceChildren(...order, empty);
-    for (const [id, card] of cards) card.hidden = !visible.has(id);
+    // Cards follow this filter, never the agent picked in the Launch Kit.
+    const agent = filters.harness === 'all' ? ANY : filters.harness;
+    for (const [id, card] of cards) {
+      card.hidden = !visible.has(id);
+      const { state, text } = describeConnection(catalog, toolOf.get(id), agent);
+      const line = card.querySelector('.connection');
+      line.dataset.state = state;
+      line.textContent = text;
+    }
     empty.hidden = visible.size > 0;
     if (filtering) $('result-count').textContent = t.showing(visible.size, total);
     else $('result-count').textContent = showAll ? t.showingAll(total) : t.showingStarters(visible.size, total);
@@ -323,8 +361,6 @@ function start(catalog) {
 
   /* Field Kits */
 
-  const wide = matchMedia('(min-width: 62.01rem)').matches;
-
   function kitCard(fieldKit, index) {
     const parts = fieldKit.tools.map((id) => {
       const tool = toolOf.get(id);
@@ -353,7 +389,7 @@ function start(catalog) {
           type: 'button', class: 'button primary', 'aria-label': t.startKitNamed(fieldKit.name),
           onclick: () => { openKit(); loadFieldKit(fieldKit.id); },
         }, t.startKit),
-        el('details', { class: 'more', open: wide && index === 0 },
+        el('details', { class: 'more' },
           el('summary', {}, t.seeInside, el('span', { class: 'sr' }, ` ${fieldKit.name}`)),
           el('h4', {}, t.inTheBox),
           el('ul', { class: 'parts' }, ...parts),
@@ -405,11 +441,6 @@ function start(catalog) {
       const label = on ? t.inKit : t.addToKit;
       button.textContent = label;
       button.setAttribute('aria-label', `${label}: ${toolOf.get(id).name}`);
-      const state = connectionFor(toolOf.get(id), kit.harness);
-      const line = card.querySelector('.connection');
-      line.dataset.state = state;
-      line.textContent = state === 'direct' && kit.harness !== ANY
-        ? t.connectedTo(connectionOf.get(state).name, harnessOf.get(kit.harness).name) : connectionOf.get(state).name;
     }
 
     document.querySelector('[data-kit-count]').textContent = n;
@@ -528,11 +559,10 @@ function start(catalog) {
         $(`tab-${tab}`).focus();
       });
     }
-    $('open-kit').hidden = false;
   }
 
-  const harnesses = [...catalog.harnesses, anyAgent];
-  setUpAgents(harnesses, kit.harness, (id) => { kit.harness = id; renderKit(); });
+  showAgents(catalog.harnesses);
+  setUpAgentPicker([anyAgent, ...catalog.harnesses], kit.harness, (id) => { kit.harness = id; renderKit(); });
   setUpDirectory();
   $('kit-grid').replaceChildren(...catalog.fieldKits.map(kitCard));
   setUpKit();
@@ -540,6 +570,7 @@ function start(catalog) {
 }
 
 setUpTheme();
+setUpCompass();
 setUpLanguage();
 setUpWorkbench();
 try {

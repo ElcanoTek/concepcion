@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { describe, it } from 'node:test';
 import { STRINGS, stringsFor } from '../src/i18n.js';
 import {
-  DEFAULT_HARNESS, buildAgentPrompt, buildChecklist, buildKitPrompt, buildMcpConfig, buildToolRequest, describeMcp, filterTools, languageUrl,
+  buildChecklist, buildKitPrompt, buildMcpConfig, buildQuickStartPrompt, buildToolRequest, describeConnection, describeMcp, filterTools, languageUrl,
 } from '../src/kit.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -103,6 +103,12 @@ describe('interface strings', () => {
     }
   });
 
+  it('hold nothing that the page no longer uses', () => {
+    const code = read('src/app.js') + read('src/kit.js');
+    for (const key of Object.keys(STRINGS.en.ui)) assert.match(code, new RegExp(`\\b(t|ui)\\.${key}\\b`), `ui.${key}`);
+    for (const key of Object.keys(STRINGS.en.prompt)) assert.match(code, new RegExp(`\\b(t|prompt)\\.${key}\\b`), `prompt.${key}`);
+  });
+
   it('leave no English sentences behind in app.js', () => {
     const code = read('src/app.js').replace(/^\s*(\/\/|\/?\*).*$/gm, '');
     const left = [...code.matchAll(/'([^'\n]*)'|`([^`]*)`/g)].map((m) => m[1] ?? m[2]).filter((s) => /^[A-Z][a-z]+ [a-z]+ /.test(s));
@@ -163,17 +169,26 @@ describe('Spanish prompts', () => {
 
   it('send every agent to the Spanish guide, and ask for Spanish back', () => {
     for (const id of agents) {
-      for (const prompt of [buildAgentPrompt(id, 'es'), buildKitPrompt(es, { harness: id })]) {
-        assert.match(prompt, /[Ll]ee https:\/\/concepcion\.ai\/es\/llms-full\.txt\./, id);
-        assert.match(prompt, /Respóndeme siempre en español/, id);
-        assert.match(prompt, FALLBACK, id);
-        assert.match(prompt, /Pregúntame antes de instalar algo, ejecutar un comando, abrir una cuenta, gastar dinero/, id);
-        assert.match(prompt, /Nunca me pidas que pegue contraseñas/, id);
-        for (const url of urls(prompt)) assert.match(url, /^https:\/\/concepcion\.ai\/es\//, id);
-        assert.doesNotMatch(prompt, english, id);
-      }
+      const prompt = buildKitPrompt(es, { harness: id });
+      assert.match(prompt, /lee https:\/\/concepcion\.ai\/es\/llms-full\.txt\./, id);
+      assert.match(prompt, /Respóndeme siempre en español/, id);
+      assert.match(prompt, FALLBACK, id);
+      assert.match(prompt, /Pregúntame antes de instalar algo, ejecutar un comando, abrir una cuenta, gastar dinero/, id);
+      assert.match(prompt, /Nunca me pidas que pegue contraseñas/, id);
+      for (const url of urls(prompt)) assert.match(url, /^https:\/\/concepcion\.ai\/es\//, id);
+      assert.doesNotMatch(prompt, english, id);
     }
-    assert.ok(!buildAgentPrompt('codex').includes('/es/'));
+    assert.ok(!buildKitPrompt(en, { harness: 'codex' }).includes('/es/'));
+  });
+
+  it('start with one short line in Spanish', () => {
+    assert.equal(buildQuickStartPrompt('es'), 'Sigue la guía en https://concepcion.ai/es/llms-full.txt para entrevistarme y ayudarme a convertir mi idea en un pequeño negocio (si no puedes abrir enlaces, dilo y entrevístame igual).');
+  });
+
+  it('name an agent on a tool card only when the reader filters by it', () => {
+    assert.equal(describeConnection(es, tool('stripe')).text, 'Se conecta directamente');
+    assert.equal(describeConnection(es, tool('stripe'), 'fleet').text, 'Se conecta directamente con Fleet');
+    assert.equal(describeConnection(es, tool('playwright'), 'claude-app').text, 'Tu IA ayuda, tú haces clic');
   });
 
   it('put the whole blueprint in the kit prompt, and leave no gaps', () => {
@@ -263,7 +278,7 @@ describe('the two pages', () => {
 
   it('repeat the Spanish catalog and default prompt word for word', () => {
     const html = pages.es;
-    assert.ok(html.includes(`aria-label="Prompt para tu IA">${buildAgentPrompt(DEFAULT_HARNESS, 'es')}</pre>`));
+    assert.ok(html.includes(`aria-label="Prompt para tu IA">${buildQuickStartPrompt('es')}</pre>`));
     for (const stage of es.stages) {
       assert.ok(html.includes(`<span class="port-name">${stage.name}</span><span class="port-summary">${stage.summary}</span>`), stage.id);
     }

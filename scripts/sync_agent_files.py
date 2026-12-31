@@ -70,8 +70,17 @@ def openness(c: dict, t: dict) -> list[str]:
     )
 
 
+def start_help(t: dict) -> list[str]:
+    """What to do first, for an agent that was handed only the link to llms-full.txt."""
+    return section(t["start_help_title"], t["start_help_intro"], "", *numbered(t["start_help_steps"]))
+
+
+def working_rules(c: dict, t: dict) -> list[str]:
+    return [*principle(c, t), *boundaries(c, t), *capabilities(c, t)]
+
+
 def shared_rules(c: dict, t: dict) -> list[str]:
-    return [*trust_boundary(c, t), *principle(c, t), *boundaries(c, t), *capabilities(c, t)]
+    return [*trust_boundary(c, t), *working_rules(c, t)]
 
 
 def names(c: dict, key: str) -> dict[str, str]:
@@ -153,7 +162,9 @@ def render_llms_full(c: dict, t: dict, base: str) -> str:
         "",
         t["full_intro"].format(base=base, checked=c["lastVerified"], disclosure=c["sponsor"]["disclosure"]),
         "",
-        *shared_rules(c, t),
+        *trust_boundary(c, t),
+        *start_help(t),
+        *working_rules(c, t),
         *section(t["name_title"], t["name_story"]),
         *section(t["kits_title"], c["estimateNote"]),
         *[line for kit in c["fieldKits"] for line in render_kit(c, t, kit)],

@@ -88,6 +88,33 @@ export function connectionFor(tool, harness = ANY) {
   return harness === ANY || tool.harnesses.includes(harness) ? 'direct' : 'assisted';
 }
 
+/**
+ * The connection line on a tool card. It names an agent only when the reader
+ * chose one in the directory's own filter.
+ */
+export function describeConnection(catalog, tool, harness = ANY) {
+  const state = connectionFor(tool, harness);
+  const { name } = catalog.connections.find((c) => c.id === state);
+  const agent = catalog.harnesses.find((h) => h.id === harness);
+  const text = state === 'direct' && agent ? stringsFor(catalog.language).ui.connectedTo(name, agent.name) : name;
+  return { state, text };
+}
+
+/**
+ * One step of the compass needle: a spring that pulls toward "target" and is
+ * damped enough to overshoot once or twice, then settle. Degrees and seconds.
+ */
+export function swingNeedle({ angle, velocity }, target, seconds) {
+  const dt = Math.min(seconds, 1 / 30); // a background tab must not fling the needle
+  const next = velocity + ((target - angle) * 40 - velocity * 4.5) * dt;
+  const swung = { angle: angle + next * dt, velocity: next };
+  const settled = Math.abs(target - swung.angle) < 0.02 && Math.abs(swung.velocity) < 0.02;
+  return settled ? { angle: target, velocity: 0, settled } : { ...swung, settled };
+}
+
+/** One agent per logo, so the hero does not show the Claude or Grok mark twice. */
+export const uniqueLogos = (harnesses) => harnesses.filter((h, i) => harnesses.findIndex((x) => x.icon === h.icon) === i);
+
 /** Keep only ids that exist in the catalog, de-duplicated, in catalog order. */
 export function normalizeSelection(catalog, ids) {
   const wanted = new Set(Array.isArray(ids) ? ids : []);
@@ -99,14 +126,22 @@ export function selectedTools(catalog, ids) {
   return catalog.tools.filter((tool) => wanted.has(tool.id));
 }
 
-export const DEFAULT_HARNESS = 'claude-app';
+export const DEFAULT_HARNESS = ANY;
+export const KIT_VERSION = 2;
+
+/**
+ * The agent saved with a Launch Kit. Before version 2, every visit saved Claude
+ * as the default, so an old "claude-app" does not mean that anyone picked it.
+ */
+export function restoreHarness(catalog, { harness, version } = {}) {
+  if (harness === 'claude-app' && version !== KIT_VERSION) return DEFAULT_HARNESS;
+  return catalog.harnesses.some((h) => h.id === harness) ? harness : DEFAULT_HARNESS;
+}
+
 const hintFor = (hints, harness) => (Object.hasOwn(hints, harness) ? hints[harness] : hints.any);
 
-/** The short "give this to your AI" prompt from the top of the page. */
-export function buildAgentPrompt(harness = ANY, lang = 'en') {
-  const t = stringsFor(lang).prompt;
-  return [...t.agent, '', hintFor(t.hints, harness), '', ...t.rules].join('\n');
-}
+/** The one line at the top of the page. Both pages ship it as plain HTML. */
+export const buildQuickStartPrompt = (lang = 'en') => stringsFor(lang).prompt.quickStart;
 
 /** What a tool card copies: a request to the agent, never a bare address. */
 export function buildToolRequest(tool, lang = 'en') {

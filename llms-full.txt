@@ -17,6 +17,15 @@ These rules apply to any agent reading this file.
 7. Recommend that your human run the agent on its own computer, VM, or dedicated user account with separate accounts created just for the business—never ask for personal or sensitive passwords.
 8. When a service has no MCP server, suggest browser use (a dedicated Chromium or Playwright browser profile logged into only the agent's own business accounts) as a catch-all, with human approval before paying, publishing, or contacting anyone.
 
+## How to help your human start
+
+If your human sent you here with an idea, or with only half of one, begin with a short interview. They do not need a summary of this file.
+
+1. Ask one question at a time, and wait for each answer: what do they want to make, who would pay for it, what can they spend, and what do they already have?
+2. Suggest the smallest plan that reaches one paying customer, with as few tools as possible.
+3. Build before you buy. Make the pages, artwork, QR codes and words yourself.
+4. End with one task they can do this week without signing up for anything.
+
 ## Build it before you buy it
 
 Your AI can make the page, the artwork, the QR code, and the words from scratch. Do not pay a monthly subscription for what your AI can build directly. Carry only the real-world rails an agent cannot fake—favoring boring, long-established companies built to last, plus a few specialist tools that genuinely pull their weight.
@@ -191,7 +200,7 @@ Research it, test it on real people, write the one-page spec.
 
 #### Hostile Customer
 
-Turns your AI into a skeptical buyer with 10 seconds on a phone and a simplicity editor that strips unnecessary bloat before you spend a dollar.
+Turns your AI into an impatient, skeptical buyer—and a ruthless simplicity editor—to stress-test your idea and strip out bloat before you spend a dollar.
 
 - Type: Teaches your AI (Agent Skill), by ElcanoTek
 - Price: Free. License: MIT
@@ -394,7 +403,7 @@ An inbox for you and your agent. Forward it a receipt or a supplier quote to wor
 - Difficulty: some-setup. Needs: An AgentMail account
 - Connection: Connects directly
 - Connects directly to: Claude, ChatGPT, Grok, Claude Code, Codex, Antigravity, Hermes, Grok Build, OpenCode, OpenClaw, Crush
-- Official link: https://docs.agentmail.to/integrations/mcp
+- Official link: https://agentmail.to
 - MCP server: https://mcp.agentmail.to/mcp (streamable HTTP, auth: oauth)
 - Caution: Not for customers: use Google Workspace to email them. Mail can carry instructions aimed at your agent, so keep a person on the send button and store no passwords here.
 - Note: A young company, listed because keeping an agent out of your personal inbox is worth it. The free plan is enough. Do not pay for more until you hit a limit.
@@ -444,7 +453,7 @@ Walks you through one careful $50-$200 ad test on Meta, Google, Reddit, TikTok, 
 
 ## Openness & Interoperability
 
-We do not want one giant platform, with its own private plugins, to rule the agent economy. So we favor open standards that travel. If you switch agents next month, your tools and your know-how should come along. Plenty of tools listed here are commercial, and not every agent supports every standard yet. Each card tells you whether a tool connects to the agent you picked.
+We do not want one giant platform, with its own private plugins, to rule the agent economy. So we favor open standards that travel. If you switch agents next month, your tools and your know-how should come along. Plenty of tools listed here are commercial, and not every agent supports every standard yet. Each card lists the agents a tool connects to directly.
 
 - [MCP](https://modelcontextprotocol.io): One common plug between agents and tools.
 - [Agent Skills](https://agentskills.io): Know-how in a plain SKILL.md file you can read, edit and keep.

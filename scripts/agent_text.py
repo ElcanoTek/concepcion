@@ -11,6 +11,14 @@ from string import Formatter
 EN = {
     "trust_title": "Agent Safety & Trust Boundary",
     "trust_intro": "These rules apply to any agent reading this file.",
+    "start_help_title": "How to help your human start",
+    "start_help_intro": "If your human sent you here with an idea, or with only half of one, begin with a short interview. They do not need a summary of this file.",
+    "start_help_steps": [
+        "Ask one question at a time, and wait for each answer: what do they want to make, who would pay for it, what can they spend, and what do they already have?",
+        "Suggest the smallest plan that reaches one paying customer, with as few tools as possible.",
+        "Build before you buy. Make the pages, artwork, QR codes and words yourself.",
+        "End with one task they can do this week without signing up for anything.",
+    ],
     "principle_rules": "Rules for you, the agent:",
     "capabilities_title": "First: what can you do here?",
     "capabilities_intro": "Before you plan, tell your human whether you can browse the web, run commands, and connect tools in this app. If "
@@ -119,6 +127,14 @@ EN = {
 ES = {
     "trust_title": "Seguridad del agente y límites de confianza",
     "trust_intro": "Estas reglas valen para cualquier agente que lea este archivo. Responde a tu humano en español, salvo que te pida otro idioma.",
+    "start_help_title": "Cómo ayudar a tu humano a empezar",
+    "start_help_intro": "Si tu humano te envió aquí con una idea, o con media, empieza con una entrevista corta. No necesita un resumen de este archivo.",
+    "start_help_steps": [
+        "Haz una sola pregunta cada vez y espera la respuesta: ¿qué quiere hacer?, ¿quién pagaría por ello?, ¿cuánto puede gastar? y ¿qué tiene ya?",
+        "Propón el plan más pequeño que llegue a un cliente que pague, con las mínimas herramientas posibles.",
+        "Construye antes de comprar. Haz tú las páginas, las ilustraciones, los códigos QR y los textos.",
+        "Termina con una tarea que pueda hacer esta semana sin registrarse en ningún sitio.",
+    ],
     "principle_rules": "Reglas para ti, el agente:",
     "capabilities_title": "Lo primero: ¿qué puedes hacer aquí?",
     "capabilities_intro": "Antes de planificar, dile a tu humano si en esta aplicación puedes navegar por la web, ejecutar comandos y conectar "

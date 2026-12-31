@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, it } from 'node:test';
-import { DEFAULT_HARNESS, buildAgentPrompt } from '../src/kit.js';
+import { buildQuickStartPrompt } from '../src/kit.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (name) => readFileSync(`${root}/${name}`, 'utf8');
@@ -64,7 +64,7 @@ describe('catalog', () => {
     for (const { id, kind, skillPath } of catalog.harnesses) assert.equal(Boolean(skillPath), kind === 'developer', id);
   });
 
-  it('puts eight agents up front, with every big lab among them, and the rest under More agents', () => {
+  it('puts eight agents up front, with every big lab among them, and the rest under More agents in the Launch Kit', () => {
     const names = (primary) => catalog.harnesses.filter((h) => h.primary === primary).map((h) => h.id);
     assert.deepEqual(names(true), ['claude-app', 'chatgpt', 'gemini', 'grok', 'claude-code', 'codex', 'antigravity', 'fleet']);
     assert.deepEqual(names(false), ['hermes', 'grok-cli', 'opencode', 'openclaw', 'crush']);
@@ -77,10 +77,11 @@ describe('catalog', () => {
     }
   });
 
-  it('starts with six picks that a beginner can use', () => {
+  it('starts with nine picks, three full rows, that a beginner can use, plus one browser tool that says it is for developers', () => {
     const starters = catalog.tools.filter((t) => t.starter);
-    assert.deepEqual(new Set(starters.map((t) => t.id)), new Set(['hostile-customer', 'printful', 'cloudflare', 'stripe', 'google-workspace', 'google-business-profile']));
-    for (const tool of starters) assert.ok(tool.difficulty !== 'developer' && tool.connection !== 'developer', tool.id);
+    assert.deepEqual(new Set(starters.map((t) => t.id)), new Set(['hostile-customer', 'printful', 'cloudflare', 'stripe', 'google-workspace', 'google-business-profile', 'agentmail', 'playwright', 'first-ad']));
+    assert.deepEqual(starters.filter((t) => t.difficulty === 'developer').map((t) => t.id), ['playwright'], 'the one deliberate exception');
+    for (const tool of starters) assert.notEqual(tool.connection, 'developer', tool.id);
   });
 
   it('keeps B2B and BSL sponsor tools out while listing only free MIT starter skills from ElcanoTek', () => {
@@ -132,6 +133,7 @@ describe('catalog', () => {
   it('is honest about the young, the merged and the easily misused', () => {
     assert.match(find('rentahuman').caution, /young marketplace/);
     assert.match(find('agentmail').caution, /^Not for customers: use Google Workspace/);
+    assert.equal(find('agentmail').url, 'https://agentmail.to');
     assert.match(find('agentmail').blurb, /you and your agent/);
     assert.match(find('printful').note, /FYUL/);
     assert.match(find('thomasnet').maker, /Xometry/);
@@ -193,6 +195,18 @@ describe('agent files', () => {
     for (const kit of catalog.fieldKits) assert.ok(read('llms-full.txt').includes(kit.saturday), kit.id);
   });
 
+  it('tell an agent with only the one-line prompt how to begin, right after the safety rules', () => {
+    for (const [file, boundary, title, steps] of [
+      ['llms-full.txt', 'Agent Safety & Trust Boundary', 'How to help your human start', [/one question at a time/, /as few tools as possible/, /Build before you buy/, /without signing up for anything/]],
+      ['es/llms-full.txt', 'Seguridad del agente y límites de confianza', 'Cómo ayudar a tu humano a empezar', [/una sola pregunta cada vez/, /mínimas herramientas/, /Construye antes de comprar/, /sin registrarse en ningún sitio/]],
+    ]) {
+      const sections = read(file).split(/^## /m).slice(1);
+      assert.ok(sections[0].startsWith(`${boundary}\n`) && sections[1].startsWith(`${title}\n`), file);
+      assert.equal(sections[1].match(/^\d\. /gm).length, steps.length, file);
+      for (const step of steps) assert.match(sections[1], step, file);
+    }
+  });
+
   it('tell agents to build it before they recommend buying it', () => {
     const { title, statement, agentRules } = catalog.principle;
     assert.match(statement, /QR code[\s\S]*Do not pay a monthly subscription/);
@@ -242,7 +256,7 @@ describe('index.html', () => {
   });
 
   it('ships the default prompt, so copying works before the catalog loads', () => {
-    assert.ok(html.includes(`aria-label="Prompt for your AI">${buildAgentPrompt(DEFAULT_HARNESS)}</pre>`));
+    assert.ok(html.includes(`aria-label="Prompt for your AI">${buildQuickStartPrompt()}</pre>`));
   });
 
   it('links only to issue forms that exist', () => {
@@ -264,6 +278,5 @@ describe('index.html', () => {
     for (const { name, url, summary } of catalog.openness.standards) {
       assert.ok(html.includes(`<a href="${url}" rel="noopener noreferrer">${name}</a><p>${summary}</p>`), name);
     }
-    assert.ok(html.includes(`<time datetime="${catalog.lastVerified}">`), 'last checked date');
   });
 });

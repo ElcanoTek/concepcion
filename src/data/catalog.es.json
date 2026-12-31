@@ -37,7 +37,7 @@
   "openness": {
     "title": "Cambia de idea el martes y tu tienda seguirá abierta",
     "statement": "No queremos que una sola plataforma gigante, con sus propios plugins privados, mande en la economía de los agentes. Por eso preferimos estándares abiertos que viajan contigo. Si el mes que viene cambias de agente, tus herramientas y lo que has aprendido deberían ir contigo.",
-    "caveat": "Muchas de las herramientas de esta lista son comerciales, y no todos los agentes admiten todavía todos los estándares. Cada ficha te dice si la herramienta se conecta con el agente que elegiste.",
+    "caveat": "Muchas de las herramientas de esta lista son comerciales, y no todos los agentes admiten todavía todos los estándares. Cada ficha indica con qué agentes se conecta directamente la herramienta.",
     "standards": [
       {
         "name": "MCP",
@@ -270,7 +270,7 @@
       "connection": "direct",
       "difficulty": "beginner",
       "needs": "Cualquier chat de IA, o una terminal para instalarla",
-      "blurb": "Convierte a tu IA en un comprador escéptico, con 10 segundos y un teléfono, y en un editor que quita lo que sobra antes de que gastes un centavo.",
+      "blurb": "Convierte a tu IA en un comprador impaciente y escéptico, y en un editor implacable, para poner a prueba tu idea y quitar lo que sobra antes de que gastes un centavo.",
       "keywords": [
         "crítica",
         "críticas",
@@ -346,7 +346,8 @@
         ],
         "auth": "none"
       },
-      "caution": "Maneja un navegador real. Mantenlo lejos de las sesiones abiertas en tu banco."
+      "caution": "Maneja un navegador real. Mantenlo lejos de las sesiones abiertas en tu banco.",
+      "starter": true
     },
     {
       "id": "printful",
@@ -865,7 +866,7 @@
         "reenviar",
         "privado"
       ],
-      "url": "https://docs.agentmail.to/integrations/mcp",
+      "url": "https://agentmail.to",
       "harnesses": [
         "claude-app",
         "chatgpt",
@@ -885,7 +886,8 @@
         "auth": "oauth"
       },
       "caution": "No es para clientes: a ellos escríbeles con Google Workspace. Un correo puede traer instrucciones dirigidas a tu agente, así que deja el botón de enviar en manos de una persona y no guardes contraseñas aquí.",
-      "note": "Es una empresa joven, y está aquí porque vale la pena mantener a un agente fuera de tu buzón personal. El plan gratuito basta. No pagues más hasta que llegues a un límite."
+      "note": "Es una empresa joven, y está aquí porque vale la pena mantener a un agente fuera de tu buzón personal. El plan gratuito basta. No pagues más hasta que llegues a un límite.",
+      "starter": true
     },
     {
       "id": "google-business-profile",
@@ -1006,7 +1008,8 @@
       ],
       "install": "npx skills add ElcanoTek/first-ad-skill",
       "caution": "Tú apruebas cada dólar, cada límite diario y cada anuncio antes de que se publique. Fija un tope de pérdidas firme antes de gastar.",
-      "note": "Skill gratuita con licencia MIT, hecha por ElcanoTek, nuestro patrocinador. Si usas una aplicación de chat, puedes pegar el SKILL.md directamente en Claude, ChatGPT, Grok o Gemini."
+      "note": "Skill gratuita con licencia MIT, hecha por ElcanoTek, nuestro patrocinador. Si usas una aplicación de chat, puedes pegar el SKILL.md directamente en Claude, ChatGPT, Grok o Gemini.",
+      "starter": true
     }
   ],
   "fieldKits": [

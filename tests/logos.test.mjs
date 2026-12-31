@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
+import { uniqueLogos } from '../src/kit.js';
 
 const read = (name) => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
 const sprite = read('src/agent-logos.svg');
@@ -47,9 +48,22 @@ describe('agent logos', () => {
     assert.ok(read('README.md').includes('docs/LICENSES.md'));
   });
 
-  it('sits in the workbench and Launch Kit pills of both pages', () => {
+  it('sits in the hero list and the Launch Kit picker of both pages', () => {
     for (const page of ['index.html', 'es/index.html']) {
-      for (const id of ['harness-pills', 'harness-more', 'kit-harness-pills', 'kit-harness-more']) assert.ok(read(page).includes(`class="pills" id="${id}"`), `${page}: ${id}`);
+      const html = read(page);
+      assert.match(html, /<ul class="agent-list" id="agent-list" aria-labelledby="works-with-label"><\/ul>/, page);
+      for (const id of ['kit-harness-pills', 'kit-harness-more']) assert.ok(html.includes(`class="pills" id="${id}"`), `${page}: ${id}`);
+    }
+  });
+
+  it('shows each logo once in the hero, as a label and not a button', () => {
+    const body = read('src/app.js').match(/function showAgents\(harnesses\) \{[\s\S]*?\n\}/)[0];
+    assert.match(body, /uniqueLogos\(harnesses\)\.map\([\s\S]*el\('li', \{\}, logo\(icon\), name\)/);
+    assert.doesNotMatch(body, /button|onclick|filter\(/);
+    assert.match(read('src/app.js'), /showAgents\(catalog\.harnesses\)/);
+    for (const file of ['src/data/catalog.json', 'src/data/catalog.es.json']) {
+      assert.deepEqual(uniqueLogos(JSON.parse(read(file)).harnesses).map((h) => h.name),
+        ['Claude', 'ChatGPT', 'Gemini', 'Grok', 'Codex', 'Antigravity', 'Fleet', 'Hermes', 'OpenCode', 'OpenClaw', 'Crush'], file);
     }
   });
 });
