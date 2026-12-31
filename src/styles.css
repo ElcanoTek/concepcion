@@ -292,9 +292,14 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
 
 /* Field Kits */
 .kits { padding-block: var(--section); }
-.kit-grid { display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; gap: var(--gap); }
+.kit-grid { display: grid; grid-template-columns: repeat(3, 1fr); align-items: stretch; gap: var(--gap); }
 .kit { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--edge); border-radius: .9rem; background: var(--card); }
 .kit-lid { padding: 1.5rem; border-bottom: 1px dashed var(--edge); }
+@media (min-width: 62.01rem) {
+  .kit:not(.featured) { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+  .kit:not(.featured) .kit-body > .facts { margin-top: auto; }
+  .kit-grid:has(.kit:not(.featured) .more[open]) .kit:not(.featured) .kit-body > .facts { margin-top: .4rem; }
+}
 .kit-number { width: fit-content; margin-bottom: 1rem; padding: .1rem .7rem; border: 2px solid var(--marian-ink); border-radius: .3rem; color: var(--marian-ink); font: 700 1rem/1.5 var(--display); rotate: -2deg; }
 .kit h3 { font-size: 1.75rem; }
 .kit-pitch { margin-top: .8rem; text-wrap: pretty; }
