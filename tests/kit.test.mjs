@@ -114,7 +114,7 @@ describe('prompts', () => {
   const FALLBACK = /If you cannot open that page, say so, do not guess what it says, and interview me anyway\./;
 
   it('starts with one short line that points at the guide, asks for an interview, and copes without links', () => {
-    assert.equal(buildQuickStartPrompt(), 'Follow the guide at https://concepcion.ai/llms-full.txt to interview me and help turn my idea into a small business (if you cannot open links, say so and interview me anyway).');
+    assert.equal(buildQuickStartPrompt(), 'Follow the guide at https://concepcion.ai/llms-full.txt to interview me and help turn my idea into a small business. (If you cannot open links, ask me to paste the full guide.)');
   });
 
   it('gives every harness a kit prompt with one file to read, the fallback and the ground rules', () => {

@@ -60,9 +60,9 @@ describe('page layout', () => {
       assert.match(part(/<section class="manifest"[\s\S]*?<\/section>/), /<div class="manifest-bar">[\s\S]*id="result-count"[\s\S]*id="open-kit"[\s\S]*data-kit-count[\s\S]*<ul class="tools"/);
     });
 
-    it(`${page} has nothing to press in the hero but Copy`, () => {
+    it(`${page} has nothing to press in the hero but Copy and Copy full guide`, () => {
       const bench = part(/<section class="bench"[\s\S]*?<\/section>/);
-      assert.deepEqual([...bench.matchAll(/<(?:button|details|select)\b[^>]*id="([^"]+)"/g)].map((m) => m[1]), ['copy-prompt']);
+      assert.deepEqual([...bench.matchAll(/<(?:button|details|select)\b[^>]*id="([^"]+)"/g)].map((m) => m[1]), ['copy-prompt', 'copy-guide']);
       assert.ok(!bench.match(/<pre[^>]*>([\s\S]*?)<\/pre>/)[1].includes('\n'), 'one line');
     });
 

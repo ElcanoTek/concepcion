@@ -45,10 +45,14 @@ describe('no third-party runtime assets', () => {
     }
   });
 
-  it('JS fetches only the local catalog and imports only local modules', () => {
+  it('JS fetches only local catalog or guide files and imports only local modules', () => {
+    const allowed = new Set([
+      "lang === 'es' ? '/es/catalog.json' : '/catalog.json'",
+      "lang === 'es' ? '/es/llms-full.txt' : '/llms-full.txt'",
+    ]);
     for (const file of JS) {
       const js = read(file);
-      for (const [, arg] of js.matchAll(/\bfetch\(([^)]*)\)/g)) assert.equal(arg, "lang === 'es' ? '/es/catalog.json' : '/catalog.json'", file);
+      for (const [, arg] of js.matchAll(/\bfetch\(([^)]*)\)/g)) assert.ok(allowed.has(arg), `${file}: ${arg}`);
       for (const [, from] of js.matchAll(/\b(?:from|import)\s*\(?\s*'([^']+)'/g)) assert.match(from, /^\.\//, file);
       assert.doesNotMatch(js, /XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts/, file);
     }

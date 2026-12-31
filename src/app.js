@@ -72,6 +72,16 @@ function selectText(source) {
   return selection.toString().trim().length > 0;
 }
 
+function flashCopied(button, message) {
+  const label = button.dataset.label ?? button.textContent;
+  button.dataset.label = label;
+  button.textContent = t.copied;
+  setTimeout(() => {
+    if (button.dataset.label === label) { button.textContent = label; delete button.dataset.label; }
+  }, 1800);
+  announce(message);
+}
+
 /** Copy the text shown in "source", then say where it goes next. */
 async function copyText(source, button, message) {
   try {
@@ -82,13 +92,7 @@ async function copyText(source, button, message) {
     announce(selectText(source) ? t.copyBlockedSelected(how) : t.copyBlocked, 12000);
     return;
   }
-  const label = button.dataset.label ?? button.textContent;
-  button.dataset.label = label;
-  button.textContent = t.copied;
-  setTimeout(() => {
-    if (button.dataset.label === label) { button.textContent = label; delete button.dataset.label; }
-  }, 1800);
-  announce(message);
+  flashCopied(button, message);
 }
 
 /* Theme */
@@ -199,6 +203,29 @@ function setUpWorkbench() {
     copyText($('agent-prompt'), event.currentTarget, t.copiedPrompt);
   });
   $('copy-prompt').hidden = false;
+
+  let cachedGuide = null;
+  const loadGuide = async () => {
+    if (cachedGuide !== null) return cachedGuide;
+    const res = await fetch(lang === 'es' ? '/es/llms-full.txt' : '/llms-full.txt');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    cachedGuide = `${t.guidePrefix}${await res.text()}`;
+    return cachedGuide;
+  };
+  loadGuide().catch(() => {});
+
+  $('copy-guide').addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    try {
+      const text = cachedGuide ?? await loadGuide();
+      await navigator.clipboard.writeText(text);
+      flashCopied(button, t.copiedGuide);
+    } catch {
+      announce(t.guideLoadFailed, 12000);
+    }
+  });
+  $('copy-guide').hidden = false;
+  $('guide-sep').hidden = false;
 }
 
 /** The agents we support, one per logo, to look at rather than press. */
