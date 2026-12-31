@@ -10,7 +10,8 @@ referenced file's actual contents:
 
 1. Relative JS imports in ``src/*.js`` are stamped in a fixed-point pass so
    changing a leaf module also updates the content hash of every importer up to
-   the entrypoint. Font URLs inside ``*.css`` are stamped the same way.
+   the entrypoint. Quoted ``/….svg`` paths in the same files, such as the logo
+   sprite, are stamped too. Font URLs inside ``*.css`` are stamped the same way.
 2. Web app manifests (``*.webmanifest``) have their ``icons`` and
    ``screenshots`` ``src`` entries stamped before HTML is processed so
    ``<link rel="manifest">`` automatically reflects icon changes.
@@ -66,6 +67,8 @@ ATTR_RE = re.compile(
 JS_REF_RE = re.compile(
     r"""(['"])(\.\.?/[^'"\s]+?\.js)(?:\?v=[a-zA-Z0-9_-]+)?\1"""
 )
+# A quoted, root-relative SVG such as the logo sprite. Code adds the #symbol later.
+JS_SVG_RE = re.compile(r"""(['"])(/[^'"\s?#]+\.svg)(?:\?v=[a-zA-Z0-9_-]+)?\1""")
 CSS_URL_RE = re.compile(r"""url\(\s*(['"]?)([^'")\s]+)\1\s*\)""")
 
 
@@ -117,7 +120,7 @@ def with_version_query(raw_url: str, version: str) -> str:
 
 
 def stamp_js_graph(site_root: Path) -> int:
-    """Stamp relative JS imports in ``src/*.js`` until fixed point."""
+    """Stamp relative JS imports and local SVGs in ``src/*.js`` until fixed point."""
     js_files = sorted((site_root / "src").rglob("*.js"))
     total_updates = 0
     for _ in range(MAX_JS_PASSES):
@@ -132,7 +135,7 @@ def stamp_js_graph(site_root: Path) -> int:
                     return match.group(0)
                 return f"{quote}{rel_path}?v={file_hash(target)}{quote}"
 
-            updated = JS_REF_RE.sub(_replace, original)
+            updated = JS_SVG_RE.sub(_replace, JS_REF_RE.sub(_replace, original))
             if updated != original:
                 js_path.write_text(updated, encoding="utf-8")
                 changed = True

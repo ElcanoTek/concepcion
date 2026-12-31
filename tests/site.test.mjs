@@ -191,6 +191,8 @@ describe('staged site', () => {
     for (const [file, module] of [['app.js', 'kit.js'], ['app.js', 'i18n.js'], ['kit.js', 'i18n.js']]) {
       assert.ok(staged(`src/${file}`).includes(`'./${module}?v=${hash(join(site, 'src', module))}'`), `${file} imports ${module}`);
     }
+    assert.ok(staged('src/app.js').includes(`'/src/agent-logos.svg?v=${hash(join(site, 'src/agent-logos.svg'))}'`), 'logo sprite');
+    assert.equal(staged('src/agent-logos.svg'), read('src/agent-logos.svg'));
     assert.ok(staged('site.webmanifest').includes(`/icon-512.png?v=${hash(join(site, 'icon-512.png'))}`));
     const fonts = [...staged('fonts/fonts.css').matchAll(/url\(\.\/([^?)]+)\?v=(\w{8})\)/g)];
     assert.equal(fonts.length, read('fonts/fonts.css').match(/url\(/g).length);

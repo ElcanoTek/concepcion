@@ -46,8 +46,11 @@ Every tool has a connection state:
 
 "Connects directly to" lists the agents with a known route. For any other agent, treat the tool as "Your AI helps, you click".
 
-- Claude app / web: Free Claude accounts can add one custom connector. Paid plans can add more.
+- Claude: This is the Claude app or claude.ai on the web. Free accounts can add one custom connector. Paid plans can add more.
 - ChatGPT: Look for each tool under Settings, then Plugins. Adding a server address yourself currently needs a Business, Enterprise or Edu plan, on the web.
+- Gemini: Gemini can link Google Workspace, including Gmail, Calendar and Drive, under Settings, then Connected Apps. It can also add a server by its address, but for now only on the web, in English, for adults in the US with a personal Google account, so we do not count it as a direct route.
+- Grok: Add a server at grok.com/connectors: choose New Connector, then Custom. On a Business or Enterprise plan, an admin has to allow it first. For tools that run on your own computer, pick Grok CLI under More agents.
+- Antigravity: Antigravity comes as a desktop app and as a command-line tool. Both read the same MCP config file.
 
 ## How to help your human
 
@@ -69,7 +72,7 @@ We do not want one giant platform, with its own private plugins, to rule the age
 - [Agent Plugins](https://agent-plugins.org): An open way to pack skills and tools into one portable folder.
 - [llms.txt](https://llmstxt.org): Plain-text guides that any agent can read on any site.
 
-When you help your human, prefer portable choices over ones that only work in your own product, and say so when a choice would lock them in. Agents covered here: Claude app / web, ChatGPT, Claude Code, Codex, Antigravity, Crush, Hermes, OpenClaw, Fleet.
+When you help your human, prefer portable choices over ones that only work in your own product, and say so when a choice would lock them in. Agents covered here: Claude, ChatGPT, Gemini, Grok, Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet.
 
 ## Start here
 

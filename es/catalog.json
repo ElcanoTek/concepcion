@@ -141,25 +141,46 @@
   "harnesses": [
     {
       "id": "claude-app",
-      "name": "Claude app / web",
+      "name": "Claude",
       "kind": "chat",
       "primary": true,
+      "icon": "claude",
       "configFile": "los ajustes de conectores de Claude",
-      "connectionNote": "Las cuentas gratuitas de Claude pueden añadir un conector personalizado. Los planes de pago permiten más."
+      "connectionNote": "Es la aplicación de Claude o claude.ai en la web. Las cuentas gratuitas pueden añadir un conector personalizado. Los planes de pago permiten más."
     },
     {
       "id": "chatgpt",
       "name": "ChatGPT",
       "kind": "chat",
       "primary": true,
+      "icon": "chatgpt",
       "configFile": "los ajustes de ChatGPT",
       "connectionNote": "Busca cada herramienta en Settings (Ajustes) y luego en Plugins. Por ahora, para añadir tú la dirección de un servidor necesitas un plan Business, Enterprise o Edu, en la web."
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "kind": "chat",
+      "primary": true,
+      "icon": "gemini",
+      "configFile": "los ajustes de Connected Apps de Gemini",
+      "connectionNote": "Gemini puede vincular Google Workspace, incluidos Gmail, Calendar y Drive, en Settings (Ajustes) y luego Connected Apps. También puede añadir un servidor por su dirección, pero por ahora solo en la web, en inglés y para adultos en EE. UU. con una cuenta personal de Google, así que no lo contamos como vía directa."
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "kind": "chat",
+      "primary": true,
+      "icon": "grok",
+      "configFile": "los ajustes de conectores de Grok",
+      "connectionNote": "Añade un servidor en grok.com/connectors: elige New Connector y luego Custom. En un plan Business o Enterprise, antes tiene que permitirlo un administrador. Para las herramientas que se ejecutan en tu computadora, elige Grok CLI en Más agentes."
     },
     {
       "id": "claude-code",
       "name": "Claude Code",
       "kind": "developer",
       "primary": true,
+      "icon": "claude",
       "configFile": ".mcp.json",
       "skillPath": "~/.claude/skills/concepcion/SKILL.md"
     },
@@ -168,6 +189,7 @@
       "name": "Codex",
       "kind": "developer",
       "primary": true,
+      "icon": "codex",
       "configFile": "~/.codex/config.toml",
       "skillPath": "~/.agents/skills/concepcion/SKILL.md"
     },
@@ -175,39 +197,81 @@
       "id": "antigravity",
       "name": "Antigravity",
       "kind": "developer",
-      "primary": false,
+      "primary": true,
+      "icon": "antigravity",
       "configFile": "~/.gemini/config/mcp_config.json",
-      "skillPath": ".agents/skills/concepcion/SKILL.md"
-    },
-    {
-      "id": "crush",
-      "name": "Crush",
-      "kind": "developer",
-      "primary": false,
-      "configFile": "crush.json",
-      "skillPath": "~/.config/crush/skills/concepcion/SKILL.md"
+      "skillPath": ".agents/skills/concepcion/SKILL.md",
+      "connectionNote": "Antigravity existe como aplicación de escritorio y como herramienta de línea de comandos. Las dos leen el mismo archivo de configuración MCP."
     },
     {
       "id": "hermes",
       "name": "Hermes",
       "kind": "developer",
-      "primary": false,
+      "primary": true,
+      "icon": "hermes",
       "configFile": "~/.hermes/config.yaml",
       "skillPath": "~/.hermes/skills/concepcion/SKILL.md"
+    },
+    {
+      "id": "grok-cli",
+      "name": "Grok CLI",
+      "kind": "developer",
+      "primary": false,
+      "icon": "grok",
+      "configFile": "~/.grok/config.toml",
+      "skillPath": "~/.agents/skills/concepcion/SKILL.md"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "kind": "developer",
+      "primary": false,
+      "icon": "cursor",
+      "configFile": ".cursor/mcp.json",
+      "skillPath": ".cursor/skills/concepcion/SKILL.md"
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "kind": "developer",
+      "primary": false,
+      "icon": "opencode",
+      "configFile": "opencode.json",
+      "skillPath": "~/.agents/skills/concepcion/SKILL.md"
     },
     {
       "id": "openclaw",
       "name": "OpenClaw",
       "kind": "developer",
       "primary": false,
+      "icon": "openclaw",
       "configFile": "~/.openclaw/openclaw.json",
       "skillPath": "~/.agents/skills/concepcion/SKILL.md"
+    },
+    {
+      "id": "crush",
+      "name": "Crush",
+      "kind": "developer",
+      "primary": false,
+      "icon": "crush",
+      "configFile": "crush.json",
+      "skillPath": "~/.config/crush/skills/concepcion/SKILL.md"
+    },
+    {
+      "id": "copilot",
+      "name": "GitHub Copilot",
+      "kind": "developer",
+      "primary": false,
+      "icon": "copilot",
+      "configFile": "~/.copilot/mcp-config.json",
+      "skillPath": ".github/skills/concepcion/SKILL.md"
     },
     {
       "id": "fleet",
       "name": "Fleet",
       "kind": "developer",
       "primary": false,
+      "icon": "fleet",
       "configFile": "el directorio de conectores alojados de Fleet",
       "skillPath": "skills/concepcion/SKILL.md en tu paquete de configuración"
     }
@@ -245,13 +309,17 @@
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
+        "grok-cli",
+        "cursor",
+        "opencode",
         "openclaw",
+        "crush",
+        "copilot",
         "fleet"
       ],
       "install": "npx skills add ElcanoTek/hostile-customer-skill",
-      "note": "Skill gratuita con licencia MIT, hecha por ElcanoTek, nuestro patrocinador. Si usas una aplicación de chat, puedes pegar el SKILL.md directamente en Claude o ChatGPT.",
+      "note": "Skill gratuita con licencia MIT, hecha por ElcanoTek, nuestro patrocinador. Si usas una aplicación de chat, puedes pegar el SKILL.md directamente en Claude, ChatGPT, Grok o Gemini.",
       "starter": true
     },
     {
@@ -283,9 +351,13 @@
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
-        "openclaw"
+        "grok-cli",
+        "cursor",
+        "opencode",
+        "openclaw",
+        "crush",
+        "copilot"
       ],
       "mcp": {
         "transport": "stdio",
@@ -440,13 +512,17 @@
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
+        "grok-cli",
+        "cursor",
+        "opencode",
         "openclaw",
+        "crush",
+        "copilot",
         "fleet"
       ],
       "install": "npx skills add ElcanoTek/maker-ops-skill",
-      "note": "Skill gratuita con licencia MIT, hecha por ElcanoTek, nuestro patrocinador. Si usas una aplicación de chat, puedes pegar el SKILL.md directamente en Claude o ChatGPT."
+      "note": "Skill gratuita con licencia MIT, hecha por ElcanoTek, nuestro patrocinador. Si usas una aplicación de chat, puedes pegar el SKILL.md directamente en Claude, ChatGPT, Grok o Gemini."
     },
     {
       "id": "cloudflare",
@@ -483,9 +559,13 @@
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
+        "grok-cli",
+        "cursor",
+        "opencode",
         "openclaw",
+        "crush",
+        "copilot",
         "fleet"
       ],
       "mcp": {
@@ -528,9 +608,13 @@
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
-        "openclaw"
+        "grok-cli",
+        "cursor",
+        "opencode",
+        "openclaw",
+        "crush",
+        "copilot"
       ],
       "install": "npx skills add Shopify/shopify-ai-toolkit",
       "caution": "Es una cuota mensual, así que empieza cuando estés listo para recibir pedidos, no antes.",
@@ -598,9 +682,13 @@
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
+        "grok-cli",
+        "cursor",
+        "opencode",
         "openclaw",
+        "crush",
+        "copilot",
         "fleet"
       ],
       "mcp": {
@@ -649,12 +737,17 @@
       "harnesses": [
         "claude-app",
         "chatgpt",
+        "grok",
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
+        "grok-cli",
+        "cursor",
+        "opencode",
         "openclaw",
+        "crush",
+        "copilot",
         "fleet"
       ],
       "mcp": {
@@ -739,12 +832,17 @@
       "harnesses": [
         "claude-app",
         "chatgpt",
+        "grok",
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
-        "openclaw"
+        "grok-cli",
+        "cursor",
+        "opencode",
+        "openclaw",
+        "crush",
+        "copilot"
       ],
       "mcp": {
         "transport": "http",
@@ -805,12 +903,17 @@
       "harnesses": [
         "claude-app",
         "chatgpt",
+        "grok",
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
-        "openclaw"
+        "grok-cli",
+        "cursor",
+        "opencode",
+        "openclaw",
+        "crush",
+        "copilot"
       ],
       "mcp": {
         "transport": "http",
@@ -877,12 +980,17 @@
       "harnesses": [
         "claude-app",
         "chatgpt",
+        "grok",
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
-        "openclaw"
+        "grok-cli",
+        "cursor",
+        "opencode",
+        "openclaw",
+        "crush",
+        "copilot"
       ],
       "mcp": {
         "transport": "http",
@@ -927,14 +1035,18 @@
         "claude-code",
         "codex",
         "antigravity",
-        "crush",
         "hermes",
+        "grok-cli",
+        "cursor",
+        "opencode",
         "openclaw",
+        "crush",
+        "copilot",
         "fleet"
       ],
       "install": "npx skills add ElcanoTek/first-ad-skill",
       "caution": "Tú apruebas cada dólar, cada límite diario y cada anuncio antes de que se publique. Fija un tope de pérdidas firme antes de gastar.",
-      "note": "Skill gratuita con licencia MIT, hecha por ElcanoTek, nuestro patrocinador. Si usas una aplicación de chat, puedes pegar el SKILL.md directamente en Claude o ChatGPT."
+      "note": "Skill gratuita con licencia MIT, hecha por ElcanoTek, nuestro patrocinador. Si usas una aplicación de chat, puedes pegar el SKILL.md directamente en Claude, ChatGPT, Grok o Gemini."
     }
   ],
   "fieldKits": [

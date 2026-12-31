@@ -12,6 +12,9 @@ const KIT_KEY = 'concepcion-kit';
 const THEME_KEY = 'concepcion-theme';
 const LANG_KEY = 'concepcion-lang';
 const SUGGEST_URL = 'https://github.com/ElcanoTek/concepcion/issues/new?template=suggest-tool.yml';
+// One same-origin sprite. scripts/fingerprint_assets.py adds its ?v= hash.
+const LOGOS = '/src/agent-logos.svg';
+const SVG = 'http://www.w3.org/2000/svg';
 const lang = document.documentElement.lang === 'es' ? 'es' : 'en';
 const t = stringsFor(lang).ui;
 
@@ -32,6 +35,18 @@ function el(tag, attrs = {}, ...children) {
   }
   node.append(...children.filter((c) => c !== null && c !== undefined && c !== false));
   return node;
+}
+
+/** An agent's logo from the sprite. Decorative, because its name is always beside it. */
+function logo(icon) {
+  const svg = document.createElementNS(SVG, 'svg');
+  const use = document.createElementNS(SVG, 'use');
+  svg.setAttribute('class', 'logo');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  use.setAttribute('href', `${LOGOS}#${icon}`);
+  svg.append(use);
+  return svg;
 }
 
 function externalLink(url, text, attrs = {}) {
@@ -128,10 +143,10 @@ function setUpLanguage() {
 /* Pills: a row of toggle buttons where exactly one is pressed */
 
 function renderPills(container, options, selected, onSelect) {
-  container.replaceChildren(...options.map(({ id, name }) => el('button', {
+  container.replaceChildren(...options.map(({ id, name, icon }) => el('button', {
     type: 'button', class: 'pill', 'data-id': id, 'aria-pressed': String(id === selected),
     onclick: () => { pressPill(container, id); onSelect(id); },
-  }, name)));
+  }, icon && logo(icon), name)));
 }
 
 function pressPill(container, id) {
@@ -159,21 +174,23 @@ function setUpWorkbench() {
   $('expand-prompt').hidden = false;
 }
 
+/** The same agents twice, on the workbench and in the Launch Kit. Picking one picks both. */
 function setUpAgents(harnesses, selected, onHarness) {
-  const groups = [[$('harness-pills'), harnesses.filter((h) => h.primary)], [$('harness-more'), harnesses.filter((h) => !h.primary)]];
+  const primary = harnesses.filter((h) => h.primary);
+  const others = harnesses.filter((h) => !h.primary);
+  const groups = [[$('harness-pills'), primary], [$('harness-more'), others], [$('kit-harness-pills'), primary], [$('kit-harness-more'), others]];
   const show = (id) => {
     for (const [container] of groups) pressPill(container, id);
+    if (others.some((h) => h.id === id)) for (const more of [$('more-agents'), $('kit-more-agents')]) more.open = true;
     $('agent-prompt').textContent = buildAgentPrompt(id, lang);
   };
   for (const [container, options] of groups) renderPills(container, options, selected, (id) => { show(id); onHarness(id); });
   show(selected);
-  $('more-agents').open = harnesses.some((h) => h.id === selected && !h.primary);
   $('agents').hidden = false;
-  return show;
 }
 
 function start(catalog) {
-  const anyAgent = { id: ANY, name: t.anyAgent };
+  const anyAgent = { id: ANY, name: t.anyAgent, icon: 'any' };
   const stageOf = new Map(catalog.stages.map((s) => [s.id, s]));
   const formatOf = new Map(catalog.formats.map((f) => [f.id, f]));
   const connectionOf = new Map(catalog.connections.map((c) => [c.id, c]));
@@ -401,7 +418,6 @@ function start(catalog) {
     $('kitbar').hidden = n === 0;
     document.body.classList.toggle('has-kit', n > 0);
 
-    $('kit-harness').value = kit.harness;
     $('kit-preset').value = kit.fieldKitId ?? '';
     if ($('idea').value !== kit.idea) $('idea').value = kit.idea;
     $('empty-kit').hidden = n === 0;
@@ -472,14 +488,12 @@ function start(catalog) {
     if (!$('kit-dialog').open) $('kit-dialog').showModal();
   }
 
-  function setUpKit(harnesses) {
-    fillSelect($('kit-harness'), harnesses);
+  function setUpKit() {
     fillSelect($('kit-preset'), [{ id: '', name: t.none }, ...catalog.fieldKits]);
     $('open-kit').addEventListener('click', openKit);
     $('kitbar-open').addEventListener('click', openKit);
     $('close-kit').addEventListener('click', () => $('kit-dialog').close());
     $('kit-dialog').addEventListener('click', (event) => { if (event.target === $('kit-dialog')) $('kit-dialog').close(); });
-    $('kit-harness').addEventListener('change', () => { kit.harness = $('kit-harness').value; showAgent(kit.harness); renderKit(); });
     $('kit-preset').addEventListener('change', () => loadFieldKit($('kit-preset').value));
     $('idea').addEventListener('input', () => {
       kit.idea = $('idea').value;
@@ -518,10 +532,10 @@ function start(catalog) {
   }
 
   const harnesses = [...catalog.harnesses, anyAgent];
-  const showAgent = setUpAgents(harnesses, kit.harness, (id) => { kit.harness = id; renderKit(); });
+  setUpAgents(harnesses, kit.harness, (id) => { kit.harness = id; renderKit(); });
   setUpDirectory();
   $('kit-grid').replaceChildren(...catalog.fieldKits.map(kitCard));
-  setUpKit(harnesses);
+  setUpKit();
   renderKit();
 }
 

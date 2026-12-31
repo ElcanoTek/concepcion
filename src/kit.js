@@ -210,11 +210,30 @@ export function buildMcpConfig(catalog, ids, harness = ANY) {
   switch (harness) {
     case 'claude-app':
     case 'chatgpt':
+    case 'grok':
+    case 'gemini':
       return { ...base, text: tools.map((t) => `${t.name}: ${t.mcp.url}`).join('\n') };
     case 'codex':
+    case 'grok-cli':
       return { ...base, text: tools.map(({ id, mcp }) => (mcp.transport === 'stdio'
         ? `[mcp_servers.${id}]\ncommand = ${JSON.stringify(mcp.command)}\nargs = ${JSON.stringify(mcp.args)}`
         : `[mcp_servers.${id}]\nurl = ${JSON.stringify(mcp.url)}`)).join('\n\n') };
+    case 'cursor':
+      return { ...base, text: json({
+        mcpServers: mapServers(tools, (m) => (m.transport === 'stdio' ? { type: 'stdio', ...stdio(m) } : { url: m.url })),
+      }) };
+    case 'opencode':
+      return { ...base, text: json({
+        mcp: { servers: mapServers(tools, (m) => (m.transport === 'stdio'
+          ? { type: 'local', command: [m.command, ...m.args] }
+          : { type: 'remote', url: m.url })) },
+      }) };
+    case 'copilot':
+      return { ...base, text: json({
+        mcpServers: mapServers(tools, (m) => ({
+          ...(m.transport === 'stdio' ? { type: 'local', ...stdio(m) } : { type: 'http', url: m.url }), tools: ['*'],
+        })),
+      }) };
     case 'antigravity':
       return { ...base, text: json({
         mcpServers: mapServers(tools, (m) => (m.transport === 'stdio' ? stdio(m) : { serverUrl: m.url })),
@@ -250,7 +269,7 @@ export function describeMcp({ file, count, selected, skipped }, harness = null, 
   if (!selected) return t.noServers;
   const agent = harness?.name ?? t.yourAgent;
   const names = skipped.join(', ');
-  if (!count) return t.noRoute(selected, agent, names);
+  if (!count) return `${t.noRoute(selected, agent, names)}${harness?.kind === 'chat' ? ` ${harness.connectionNote}` : ''}`;
   const left = skipped.length ? t.leftOut(agent, names) : '';
   if (harness?.kind === 'chat') return `${t.chat(file, harness.connectionNote)}${left}`;
   return `${harness?.id === 'fleet' ? t.fleet(file) : t.file(file)}${left}`;

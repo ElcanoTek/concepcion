@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Concepción: convierte una idea en un pequeño negocio con tu IA</title>
-  <meta name="description" content="Kits gratuitos y herramientas elegidas a mano para convertir una idea en un pequeño negocio, con Claude, ChatGPT o el agente de IA que ya uses.">
+  <meta name="description" content="Kits gratuitos y herramientas elegidas a mano para convertir una idea en un pequeño negocio, con Claude, ChatGPT, Grok, Gemini, Hermes o tu agente de IA.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://concepcion.ai/es/">
   <link rel="alternate" hreflang="en" href="https://concepcion.ai/">
@@ -76,7 +76,7 @@
         <div class="hero-title">
           <h1 id="title">Concepci<span class="spark">ó</span>n</h1>
           <p class="tagline">Convierte una idea en un pequeño negocio con la IA que ya usas.</p>
-          <p class="subtag">Kits gratuitos y una lista de herramientas elegidas a mano para hacer algo, venderlo y conseguir tu primer cliente que pague. Funciona con Claude, ChatGPT y otros agentes de IA.</p>
+          <p class="subtag">Kits gratuitos y una lista de herramientas elegidas a mano para hacer algo, venderlo y conseguir tu primer cliente que pague. Funciona con Claude, ChatGPT, Grok, Gemini, Hermes y más.</p>
         </div>
 
         <div class="entry">
@@ -90,7 +90,7 @@
 
         <section class="bench" aria-labelledby="bench-title">
           <h2 id="bench-title">Dale esto a tu IA</h2>
-          <p>Copia el prompt y pégalo en un chat nuevo. Te hará una entrevista y luego te propondrá un plan.</p>
+          <p>Pégalo en un chat nuevo. Te entrevistará y luego te propondrá un plan.</p>
           <div class="agents" id="agents" role="group" aria-label="Tu IA" hidden>
             <div class="pills" id="harness-pills"></div>
             <details class="more" id="more-agents">
@@ -241,7 +241,7 @@ Reglas básicas:
         <div>
           <h2 id="openness-title">Cambia de idea el martes y tu tienda seguirá abierta</h2>
           <p class="creed">No queremos que una sola plataforma gigante, con sus propios plugins privados, mande en la economía de los agentes. Por eso preferimos estándares abiertos que viajan contigo. Si el mes que viene cambias de agente, tus herramientas y lo que has aprendido deberían ir contigo.</p>
-          <p>El kit de lanzamiento ya funciona así. Elige tus herramientas una vez y escribirá la configuración para Claude, ChatGPT, Codex, Antigravity, Crush, Hermes, OpenClaw o Fleet.</p>
+          <p>El kit de lanzamiento ya funciona así. Elige tus herramientas una vez y escribirá la configuración para Claude, ChatGPT, Grok, Gemini, Hermes, Codex, Cursor, GitHub Copilot y los demás agentes de nuestra lista.</p>
           <p class="caveat">Muchas de las herramientas de esta lista son comerciales, y no todos los agentes admiten todavía todos los estándares. Cada ficha te dice si la herramienta se conecta con el agente que elegiste.</p>
         </div>
         <ul class="standards">
@@ -272,10 +272,15 @@ Reglas básicas:
     </div>
     <p class="notice" id="kit-loaded" hidden><span></span> <button type="button" class="link" id="undo-load">Deshacer</button></p>
     <label class="field"><span>¿Qué vas a crear? <small>Opcional. No sale de este navegador.</small></span><textarea id="idea" rows="2" maxlength="400" placeholder="Una guía de campo de las panaderías de Bilbao"></textarea></label>
-    <div class="drawer-row">
-      <label class="field"><span>Tu IA</span><select id="kit-harness"></select></label>
-      <label class="field"><span>Partir de un kit</span><select id="kit-preset"></select></label>
+    <div class="agents" role="group" aria-labelledby="kit-agents-label">
+      <p class="agents-label" id="kit-agents-label">Tu IA</p>
+      <div class="pills" id="kit-harness-pills"></div>
+      <details class="more" id="kit-more-agents">
+        <summary>Más agentes</summary>
+        <div class="pills" id="kit-harness-more"></div>
+      </details>
     </div>
+    <label class="field"><span>Partir de un kit</span><select id="kit-preset"></select></label>
     <ul class="picked" id="picked" aria-label="Herramientas de tu kit"></ul>
     <div class="tabs" role="tablist" aria-label="Contenido del kit de lanzamiento">
       <button type="button" role="tab" id="tab-prompt" aria-controls="kit-output" aria-selected="true">Prompt</button>

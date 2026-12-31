@@ -46,8 +46,11 @@ Cada herramienta tiene un estado de conexión:
 
 «Se conecta directamente con» enumera los agentes con una vía conocida. Para cualquier otro agente, trata la herramienta como «Tu IA ayuda, tú haces clic».
 
-- Claude app / web: Las cuentas gratuitas de Claude pueden añadir un conector personalizado. Los planes de pago permiten más.
+- Claude: Es la aplicación de Claude o claude.ai en la web. Las cuentas gratuitas pueden añadir un conector personalizado. Los planes de pago permiten más.
 - ChatGPT: Busca cada herramienta en Settings (Ajustes) y luego en Plugins. Por ahora, para añadir tú la dirección de un servidor necesitas un plan Business, Enterprise o Edu, en la web.
+- Gemini: Gemini puede vincular Google Workspace, incluidos Gmail, Calendar y Drive, en Settings (Ajustes) y luego Connected Apps. También puede añadir un servidor por su dirección, pero por ahora solo en la web, en inglés y para adultos en EE. UU. con una cuenta personal de Google, así que no lo contamos como vía directa.
+- Grok: Añade un servidor en grok.com/connectors: elige New Connector y luego Custom. En un plan Business o Enterprise, antes tiene que permitirlo un administrador. Para las herramientas que se ejecutan en tu computadora, elige Grok CLI en Más agentes.
+- Antigravity: Antigravity existe como aplicación de escritorio y como herramienta de línea de comandos. Las dos leen el mismo archivo de configuración MCP.
 
 ## Sobre el nombre
 
@@ -194,10 +197,10 @@ Convierte a tu IA en un comprador escéptico, con 10 segundos y un teléfono, y 
 - Precio: Gratis. Licencia: MIT
 - Dificultad: para principiantes. Necesitas: Cualquier chat de IA, o una terminal para instalarla
 - Conexión: Se conecta directamente
-- Se conecta directamente con: Claude Code, Codex, Antigravity, Crush, Hermes, OpenClaw, Fleet
+- Se conecta directamente con: Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet
 - Enlace oficial: https://github.com/ElcanoTek/hostile-customer-skill
 - Instalación, tras la aprobación: `npx skills add ElcanoTek/hostile-customer-skill`
-- Nota: Skill gratuita con licencia MIT, hecha por ElcanoTek, nuestro patrocinador. Si usas una aplicación de chat, puedes pegar el SKILL.md directamente en Claude o ChatGPT.
+- Nota: Skill gratuita con licencia MIT, hecha por ElcanoTek, nuestro patrocinador. Si usas una aplicación de chat, puedes pegar el SKILL.md directamente en Claude, ChatGPT, Grok o Gemini.
 
 #### Playwright
 
@@ -207,7 +210,7 @@ Da a tu agente un navegador Chromium de verdad. Sirve de comodín cuando un serv
 - Precio: Gratis. Licencia: Apache-2.0
 - Dificultad: para desarrolladores. Necesitas: Node.js en tu equipo
 - Conexión: Se conecta directamente
-- Se conecta directamente con: Claude Code, Codex, Antigravity, Crush, Hermes, OpenClaw
+- Se conecta directamente con: Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot
 - Enlace oficial: https://github.com/microsoft/playwright-mcp
 - Comando MCP, tras la aprobación: `npx -y @playwright/mcp@latest`
 - Cuidado: Maneja un navegador real. Mantenlo lejos de las sesiones abiertas en tu banco.
@@ -259,10 +262,10 @@ Guías para pedir presupuestos a imprentas y fábricas, encargar trabajos de alc
 - Precio: Gratis. Licencia: MIT
 - Dificultad: para principiantes. Necesitas: Cualquier chat de IA, o una terminal para instalarla
 - Conexión: Se conecta directamente
-- Se conecta directamente con: Claude Code, Codex, Antigravity, Crush, Hermes, OpenClaw, Fleet
+- Se conecta directamente con: Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet
 - Enlace oficial: https://github.com/ElcanoTek/maker-ops-skill
 - Instalación, tras la aprobación: `npx skills add ElcanoTek/maker-ops-skill`
-- Nota: Skill gratuita con licencia MIT, hecha por ElcanoTek, nuestro patrocinador. Si usas una aplicación de chat, puedes pegar el SKILL.md directamente en Claude o ChatGPT.
+- Nota: Skill gratuita con licencia MIT, hecha por ElcanoTek, nuestro patrocinador. Si usas una aplicación de chat, puedes pegar el SKILL.md directamente en Claude, ChatGPT, Grok o Gemini.
 
 ### 03 Publicar la web
 
@@ -276,7 +279,7 @@ Dominios a precio de costo, alojamiento estático gratis, reenvío de correo y c
 - Precio: Gratis para empezar. Licencia: Servidor Apache-2.0, servicio comercial
 - Dificultad: requiere algo de configuración. Necesitas: Una cuenta de Cloudflare
 - Conexión: Se conecta directamente
-- Se conecta directamente con: Claude app / web, Claude Code, Codex, Antigravity, Crush, Hermes, OpenClaw, Fleet
+- Se conecta directamente con: Claude, Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet
 - Enlace oficial: https://github.com/cloudflare/mcp
 - Servidor MCP: https://mcp.cloudflare.com/mcp (streamable HTTP, autenticación: oauth)
 - Cuidado: Da acceso a toda tu cuenta de Cloudflare. Aprueba solo los permisos que necesite el trabajo.
@@ -290,7 +293,7 @@ Skills oficiales que enseñan a tu agente cómo funciona Shopify de verdad. Mere
 - Precio: De pago. Licencia: Kit de herramientas MIT, servicio comercial
 - Dificultad: requiere algo de configuración. Necesitas: Una tienda de Shopify para vender
 - Conexión: Se conecta directamente
-- Se conecta directamente con: Claude Code, Codex, Antigravity, Crush, Hermes, OpenClaw
+- Se conecta directamente con: Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot
 - Enlace oficial: https://github.com/Shopify/shopify-ai-toolkit
 - Instalación, tras la aprobación: `npx skills add Shopify/shopify-ai-toolkit`
 - Cuidado: Es una cuota mensual, así que empieza cuando estés listo para recibir pedidos, no antes.
@@ -316,7 +319,7 @@ Un botón de deshacer para tu negocio. Cada cambio que tu agente confirma en el 
 - Precio: Gratis para empezar. Licencia: Servidor MIT, servicio comercial
 - Dificultad: requiere algo de configuración. Necesitas: Una cuenta de GitHub
 - Conexión: Se conecta directamente
-- Se conecta directamente con: Claude Code, Codex, Antigravity, Crush, Hermes, OpenClaw, Fleet
+- Se conecta directamente con: Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet
 - Enlace oficial: https://github.com/github/github-mcp-server
 - Servidor MCP: https://api.githubcopilot.com/mcp/ (streamable HTTP, autenticación: oauth)
 - Cuidado: Puede cambiar tu código. Limítalo a un solo repositorio.
@@ -334,7 +337,7 @@ Enlaces de pago, facturas y, en los productos digitales que cumplen los requisit
 - Precio: Pago por venta. Licencia: Servicio comercial
 - Dificultad: para principiantes. Necesitas: Una cuenta de Stripe
 - Conexión: Se conecta directamente
-- Se conecta directamente con: Claude app / web, ChatGPT, Claude Code, Codex, Antigravity, Crush, Hermes, OpenClaw, Fleet
+- Se conecta directamente con: Claude, ChatGPT, Grok, Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet
 - Enlace oficial: https://docs.stripe.com/mcp
 - Servidor MCP: https://mcp.stripe.com (streamable HTTP, autenticación: oauth)
 - Cuidado: Empieza en modo de prueba, para que no se mueva dinero real mientras aprendes. Managed Payments es solo para productos digitales que cumplan los requisitos. No cubre los impuestos de productos físicos ni de servicios.
@@ -364,7 +367,7 @@ Tu agente redacta la oferta y preselecciona candidatos. Tú eliges al fotógrafo
 - Precio: De pago. Licencia: Servicio comercial
 - Dificultad: para principiantes. Necesitas: Una cuenta de Upwork y un presupuesto
 - Conexión: Se conecta directamente
-- Se conecta directamente con: Claude app / web, ChatGPT, Claude Code, Codex, Antigravity, Crush, Hermes, OpenClaw
+- Se conecta directamente con: Claude, ChatGPT, Grok, Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot
 - Enlace oficial: https://www.upwork.com/ai/mcp
 - Servidor MCP: https://mcp.upwork.com/mcp (streamable HTTP, autenticación: oauth)
 - Cuidado: Contratar cuesta dinero real. Acuerda el alcance, el precio y la fecha de entrega antes de que nadie empiece, y aprueba tú cada oferta.
@@ -390,7 +393,7 @@ Un buzón para ti y tu agente. Reenvíale un recibo o el presupuesto de un prove
 - Precio: Gratis para empezar. Licencia: Servicio comercial
 - Dificultad: requiere algo de configuración. Necesitas: Una cuenta de AgentMail
 - Conexión: Se conecta directamente
-- Se conecta directamente con: Claude app / web, ChatGPT, Claude Code, Codex, Antigravity, Crush, Hermes, OpenClaw
+- Se conecta directamente con: Claude, ChatGPT, Grok, Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot
 - Enlace oficial: https://docs.agentmail.to/integrations/mcp
 - Servidor MCP: https://mcp.agentmail.to/mcp (streamable HTTP, autenticación: oauth)
 - Cuidado: No es para clientes: a ellos escríbeles con Google Workspace. Un correo puede traer instrucciones dirigidas a tu agente, así que deja el botón de enviar en manos de una persona y no guardes contraseñas aquí.
@@ -419,7 +422,7 @@ Lleva una lista de correo y envía un boletín, para llegar a tus clientes sin p
 - Precio: Gratis para empezar. Licencia: Servicio comercial
 - Dificultad: para principiantes. Necesitas: Una cuenta de Mailchimp y personas que aceptaron recibir tus correos
 - Conexión: Se conecta directamente
-- Se conecta directamente con: Claude app / web, ChatGPT, Claude Code, Codex, Antigravity, Crush, Hermes, OpenClaw
+- Se conecta directamente con: Claude, ChatGPT, Grok, Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot
 - Enlace oficial: https://mailchimp.com/developer/mcp/guides/connect
 - Servidor MCP: https://mcp.mailchimp.com/mcp (streamable HTTP, autenticación: oauth)
 - Cuidado: Escribe solo a quienes dijeron que sí. La escritura y el envío vienen desactivados hasta que los actives, así que no actives el envío hasta haber revisado la lista y el mensaje.
@@ -433,11 +436,11 @@ Te guía en una prueba prudente de anuncios de US$50 a US$200 en Meta, Google, R
 - Precio: Gratis. Licencia: MIT
 - Dificultad: para principiantes. Necesitas: Cualquier chat de IA, o una terminal para instalarla
 - Conexión: Se conecta directamente
-- Se conecta directamente con: Claude Code, Codex, Antigravity, Crush, Hermes, OpenClaw, Fleet
+- Se conecta directamente con: Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet
 - Enlace oficial: https://github.com/ElcanoTek/first-ad-skill
 - Instalación, tras la aprobación: `npx skills add ElcanoTek/first-ad-skill`
 - Cuidado: Tú apruebas cada dólar, cada límite diario y cada anuncio antes de que se publique. Fija un tope de pérdidas firme antes de gastar.
-- Nota: Skill gratuita con licencia MIT, hecha por ElcanoTek, nuestro patrocinador. Si usas una aplicación de chat, puedes pegar el SKILL.md directamente en Claude o ChatGPT.
+- Nota: Skill gratuita con licencia MIT, hecha por ElcanoTek, nuestro patrocinador. Si usas una aplicación de chat, puedes pegar el SKILL.md directamente en Claude, ChatGPT, Grok o Gemini.
 
 ## Apertura e interoperabilidad
 
@@ -448,16 +451,22 @@ No queremos que una sola plataforma gigante, con sus propios plugins privados, m
 - [Agent Plugins](https://agent-plugins.org): Una forma abierta de reunir skills y herramientas en una carpeta portátil.
 - [llms.txt](https://llmstxt.org): Guías en texto plano que cualquier agente puede leer en cualquier sitio.
 
-Cuando ayudes a tu humano, prefiere opciones portátiles a las que solo funcionan en tu propio producto, y avísale cuando una elección lo dejaría atado. Agentes incluidos aquí: Claude app / web, ChatGPT, Claude Code, Codex, Antigravity, Crush, Hermes, OpenClaw, Fleet.
+Cuando ayudes a tu humano, prefiere opciones portátiles a las que solo funcionan en tu propio producto, y avísale cuando una elección lo dejaría atado. Agentes incluidos aquí: Claude, ChatGPT, Gemini, Grok, Claude Code, Codex, Antigravity, Hermes, Grok CLI, Cursor, OpenCode, OpenClaw, Crush, GitHub Copilot, Fleet.
 
 ## Dónde guarda las cosas cada agente
 
-- Claude app / web: configuración MCP en los ajustes de conectores de Claude; con este archivo basta, no hace falta ninguna skill
+- Claude: configuración MCP en los ajustes de conectores de Claude; con este archivo basta, no hace falta ninguna skill
 - ChatGPT: configuración MCP en los ajustes de ChatGPT; con este archivo basta, no hace falta ninguna skill
+- Gemini: configuración MCP en los ajustes de Connected Apps de Gemini; con este archivo basta, no hace falta ninguna skill
+- Grok: configuración MCP en los ajustes de conectores de Grok; con este archivo basta, no hace falta ninguna skill
 - Claude Code: configuración MCP en .mcp.json; skill en ~/.claude/skills/concepcion/SKILL.md
 - Codex: configuración MCP en ~/.codex/config.toml; skill en ~/.agents/skills/concepcion/SKILL.md
 - Antigravity: configuración MCP en ~/.gemini/config/mcp_config.json; skill en .agents/skills/concepcion/SKILL.md
-- Crush: configuración MCP en crush.json; skill en ~/.config/crush/skills/concepcion/SKILL.md
 - Hermes: configuración MCP en ~/.hermes/config.yaml; skill en ~/.hermes/skills/concepcion/SKILL.md
+- Grok CLI: configuración MCP en ~/.grok/config.toml; skill en ~/.agents/skills/concepcion/SKILL.md
+- Cursor: configuración MCP en .cursor/mcp.json; skill en .cursor/skills/concepcion/SKILL.md
+- OpenCode: configuración MCP en opencode.json; skill en ~/.agents/skills/concepcion/SKILL.md
 - OpenClaw: configuración MCP en ~/.openclaw/openclaw.json; skill en ~/.agents/skills/concepcion/SKILL.md
+- Crush: configuración MCP en crush.json; skill en ~/.config/crush/skills/concepcion/SKILL.md
+- GitHub Copilot: configuración MCP en ~/.copilot/mcp-config.json; skill en .github/skills/concepcion/SKILL.md
 - Fleet: configuración MCP en el directorio de conectores alojados de Fleet; skill en skills/concepcion/SKILL.md en tu paquete de configuración
