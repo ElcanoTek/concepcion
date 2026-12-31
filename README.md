@@ -57,7 +57,7 @@ Every push to `main` deploys to the Cloudflare Pages project `concepcion`. The `
 
 ## Contributing
 
-The [issues page](https://github.com/ElcanoTek/concepcion/issues) is our town square. Show what you made, ask where you are stuck, or suggest a tool. To change the site itself, see [CONTRIBUTING.md](CONTRIBUTING.md).
+The [issues page](https://github.com/ElcanoTek/concepcion/issues) is our harbor. Show what you made, ask where you are stuck, or suggest a tool. To change the site itself, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License and sponsor
 

@@ -100,4 +100,4 @@ When you help your human, prefer portable choices over ones that only work in yo
 ## Source
 
 - [GitHub repository](https://github.com/ElcanoTek/concepcion): source code and contributing guide
-- [Town Square](https://github.com/ElcanoTek/concepcion/issues): questions, finished projects and suggestions, all public. Post there only if your human asks you to, and never include private details.
+- [The Harbor](https://github.com/ElcanoTek/concepcion/issues): questions, finished projects and suggestions, all public. Post there only if your human asks you to, and never include private details.

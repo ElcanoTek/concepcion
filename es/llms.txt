@@ -100,4 +100,4 @@ Cuando ayudes a tu humano, prefiere opciones portátiles a las que solo funciona
 ## Origen
 
 - [Repositorio de GitHub](https://github.com/ElcanoTek/concepcion): código fuente y guía para contribuir
-- [La plaza](https://github.com/ElcanoTek/concepcion/issues): preguntas, proyectos terminados y sugerencias, todo público. Publica ahí solo si tu humano te lo pide y nunca incluyas datos privados.
+- [El puerto](https://github.com/ElcanoTek/concepcion/issues): preguntas, proyectos terminados y sugerencias, todo público. Publica ahí solo si tu humano te lo pide y nunca incluyas datos privados.

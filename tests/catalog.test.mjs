@@ -250,7 +250,7 @@ describe('index.html', () => {
   const html = read('index.html');
 
   it('has the sections in order, and links to each of them', () => {
-    const order = ['field-kits', 'chart', 'manifest', 'safety', 'town-square', 'story', 'openness'].map((id) => html.indexOf(`id="${id}"`));
+    const order = ['field-kits', 'chart', 'manifest', 'safety', 'harbor', 'story', 'openness'].map((id) => html.indexOf(`id="${id}"`));
     assert.deepEqual(order, [...order].sort((a, b) => a - b));
     assert.ok(order[0] > html.indexOf('id="bench-title"'));
   });
