@@ -182,7 +182,7 @@ describe('Spanish prompts', () => {
   });
 
   it('start with one short line in Spanish', () => {
-    assert.equal(buildQuickStartPrompt('es'), 'Sigue la guía en https://concepcion.ai/es/llms-full.txt para entrevistarme y ayudarme a convertir mi idea en un pequeño negocio (si no puedes abrir enlaces, dilo y entrevístame igual).');
+    assert.equal(buildQuickStartPrompt('es'), 'Sigue la guía en https://concepcion.ai/es/llms-full.txt para entrevistarme y ayudarme a convertir mi idea en un pequeño negocio. (Si no puedes abrir enlaces, pídeme que te pegue la guía completa.)');
   });
 
   it('name an agent on a tool card only when the reader filters by it', () => {

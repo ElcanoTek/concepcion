@@ -176,6 +176,8 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
 .agents .more .pills { margin-top: .4rem; }
 .agents-label { margin-bottom: .1rem; font-size: .875rem; font-weight: 600; }
 .bench-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; }
+.bench-fallback { color: var(--muted); font-size: .875rem; line-height: 1.5; }
+.bench-fallback .link { min-height: auto; padding: 0; font-size: inherit; }
 .kit-link { padding-block: .4rem; font-weight: 600; }
 .bench-note { color: var(--muted); font-size: .9375rem; }
 /* Plain labels with no border, so nobody takes them for buttons. */

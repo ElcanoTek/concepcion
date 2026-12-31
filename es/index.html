@@ -93,11 +93,12 @@
         <section class="bench" aria-labelledby="bench-title">
           <h2 id="bench-title">Dale esto a tu IA</h2>
           <p>Pega esto en cualquier chat de IA. Leerá la guía, te entrevistará y te propondrá un plan.</p>
-          <pre class="prompt quickstart" id="agent-prompt" tabindex="0" aria-label="Prompt para tu IA">Sigue la guía en https://concepcion.ai/es/llms-full.txt para entrevistarme y ayudarme a convertir mi idea en un pequeño negocio (si no puedes abrir enlaces, dilo y entrevístame igual).</pre>
+          <pre class="prompt quickstart" id="agent-prompt" tabindex="0" aria-label="Prompt para tu IA">Sigue la guía en https://concepcion.ai/es/llms-full.txt para entrevistarme y ayudarme a convertir mi idea en un pequeño negocio. (Si no puedes abrir enlaces, pídeme que te pegue la guía completa.)</pre>
           <div class="bench-actions">
             <button type="button" class="button primary" id="copy-prompt" hidden>Copiar prompt</button>
             <a class="kit-link" href="#field-kits">O parte de un kit ya hecho</a>
           </div>
+          <p class="bench-fallback">¿Tu IA no abre enlaces? <button type="button" class="link" id="copy-guide" hidden>Copiar guía completa</button><span id="guide-sep" hidden> o </span><a href="/es/llms-full.txt">ábrela en texto</a>.</p>
           <p class="bench-note">Para empezar no hace falta conectar nada. Tu agente puede planificar contigo primero y conectar herramientas después.</p>
           <div class="works-with" id="works-with" hidden>
             <p id="works-with-label">Funciona con</p>
