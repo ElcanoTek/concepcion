@@ -98,8 +98,8 @@ describe('catalog', () => {
     }
     assert.doesNotMatch(JSON.stringify(catalog.fieldKits), /\bfleet\b/i);
     for (const file of ['llms.txt', 'llms-full.txt']) assert.ok(read(file).includes(catalog.sponsor.disclosure), file);
-    for (const file of ['index.html', 'README.md']) {
-      assert.match(read(file), /advertising technology company[\s\S]*clearly marked as ours/, file);
+    for (const [file, label] of [['index.html', 'We clearly label our own tools'], ['README.md', 'clearly marked as ours']]) {
+      assert.match(read(file), new RegExp(`advertising technology company[\\s\\S]*${label}`), file);
       assert.doesNotMatch(read(file), /Made by Elcano\b|Elcano OSS|profitable B2B|stay out of the directory/, file);
     }
     assert.doesNotMatch(catalog.sponsor.disclosure, /profitable|B2B|left out/i);

@@ -54,7 +54,7 @@ Cada herramienta tiene un estado de conexión:
 
 ## Sobre el nombre
 
-Una concepción es el momento en que algo empieza. La Concepción fue también la nao de 90 toneles en la que Juan Sebastián Elcano zarpó como maestre en 1519. En 1521, sin gente suficiente, su tripulación la desmontó y la quemó frente a Bohol, y pasó lo que aún servía a la Trinidad y a la Victoria. Elcano trajo la Victoria de vuelta en 1522 y completó la primera vuelta al mundo.
+Una concepción es el momento en que algo empieza, y la Concepción fue la nao en la que Juan Sebastián Elcano zarpó de España como maestre en 1519. La nao cruzó el Pacífico, pero nunca volvió a casa: en 1521, sin gente suficiente, su tripulación rescató lo que aún servía y la quemó frente a Bohol. Elcano siguió adelante y en 1522 llegó a España al mando de la Victoria y completó la primera vuelta al mundo.
 
 ## Kits de campo
 
@@ -401,7 +401,7 @@ Un buzón para ti y tu agente. Reenvíale un recibo o el presupuesto de un prove
 
 ### 06 Captar clientes y crecer
 
-Mira qué funciona, haz seguimiento y encuentra al siguiente cliente.
+Mira qué funciona, escucha a tus clientes, mejora la oferta y encuentra al siguiente cliente.
 
 #### Google Business Profile
 

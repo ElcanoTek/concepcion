@@ -74,7 +74,7 @@ Cada herramienta tiene un estado de conexión:
 - 03 Publicar la web: Consigue un dominio, una página y un escaparate en línea.
 - 04 Cobrar: Prepara los pagos, los impuestos sobre las ventas y las facturas.
 - 05 Operar y delegar: Responde correos, agenda citas, mantén un buzón para tu agente y delega recados o encargos.
-- 06 Captar clientes y crecer: Mira qué funciona, haz seguimiento y encuentra al siguiente cliente.
+- 06 Captar clientes y crecer: Mira qué funciona, escucha a tus clientes, mejora la oferta y encuentra al siguiente cliente.
 
 ## Kits de campo
 

@@ -88,7 +88,7 @@ Cuando ayudes a tu humano, prefiere opciones portátiles a las que solo funciona
 - 03 Publicar la web: Consigue un dominio, una página y un escaparate en línea. Herramientas: Cloudflare, Shopify, Etsy, GitHub.
 - 04 Cobrar: Prepara los pagos, los impuestos sobre las ventas y las facturas. Herramientas: Stripe.
 - 05 Operar y delegar: Responde correos, agenda citas, mantén un buzón para tu agente y delega recados o encargos. Herramientas: Google Workspace, Upwork, RentAHuman, AgentMail.
-- 06 Captar clientes y crecer: Mira qué funciona, haz seguimiento y encuentra al siguiente cliente. Herramientas: Google Business Profile, Mailchimp, First Ad.
+- 06 Captar clientes y crecer: Mira qué funciona, escucha a tus clientes, mejora la oferta y encuentra al siguiente cliente. Herramientas: Google Business Profile, Mailchimp, First Ad.
 
 ## Kits de campo
 

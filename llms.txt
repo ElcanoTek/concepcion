@@ -88,7 +88,7 @@ When you help your human, prefer portable choices over ones that only work in yo
 - 03 Ship the Site: Get a domain, a page and a shop window online. Tools: Cloudflare, Shopify, Etsy, GitHub.
 - 04 Take Money: Set up checkout, sales tax and invoices. Tools: Stripe.
 - 05 Run & Delegate: Answer customer email, book calls, keep an agent inbox, and hand off errands or specialist jobs. Tools: Google Workspace, Upwork, RentAHuman, AgentMail.
-- 06 Reach & Grow: See what works, follow up, and find the next customer. Tools: Google Business Profile, Mailchimp, First Ad.
+- 06 Reach & Grow: See what works, listen to customer feedback, improve the offer, and find the next customer. Tools: Google Business Profile, Mailchimp, First Ad.
 
 ## Field Kits
 
