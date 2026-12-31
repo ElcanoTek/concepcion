@@ -74,7 +74,7 @@ Every tool has a connection state:
 - 03 Ship the Site: Get a domain, a page and a shop window online.
 - 04 Take Money: Set up checkout, sales tax and invoices.
 - 05 Run & Delegate: Answer customer email, book calls, keep an agent inbox, and hand off errands or specialist jobs.
-- 06 Reach & Grow: See what works, follow up, and find the next customer.
+- 06 Reach & Grow: See what works, listen to customer feedback, improve the offer, and find the next customer.
 
 ## Field Kits
 

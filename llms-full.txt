@@ -54,7 +54,7 @@ Every tool has a connection state:
 
 ## About the name
 
-Concepción is Spanish for "conception". It was also the 90-ton ship on which Juan Sebastián Elcano sailed as master in 1519. In 1521 her short-handed crew stripped her and burned her off Bohol, moving what they could use to the Trinidad and the Victoria. Elcano brought the Victoria home in 1522, completing the first trip around the world.
+Concepción is Spanish for "conception". It was also the ship on which Juan Sebastián Elcano left Spain as master in 1519. She crossed the Pacific but never made it home: in 1521 her short-handed crew salvaged what they could use and burned her off Bohol. Elcano kept going, and in 1522 he brought the Victoria back to Spain, completing the first circumnavigation of the globe.
 
 ## Field Kits
 
@@ -401,7 +401,7 @@ An inbox for you and your agent. Forward it a receipt or a supplier quote to wor
 
 ### 06 Reach & Grow
 
-See what works, follow up, and find the next customer.
+See what works, listen to customer feedback, improve the offer, and find the next customer.
 
 #### Google Business Profile
 

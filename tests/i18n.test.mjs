@@ -272,7 +272,7 @@ describe('the two pages', () => {
     for (const { name, url, summary } of es.openness.standards) {
       assert.ok(html.includes(`<a href="${url}" rel="noopener noreferrer">${name}</a><p>${summary}</p>`), name);
     }
-    assert.match(html, /tecnología publicitaria[\s\S]*claramente marcada como nuestra/);
+    assert.match(html, /tecnología publicitaria[\s\S]*Identificamos claramente nuestras propias herramientas/);
   });
 
   it('offer Spanish from the 404 page', () => {

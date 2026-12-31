@@ -87,10 +87,10 @@ EN = {
     "full_title": "the full agent guide",
     "full_intro": "Generated from {base}/catalog.json. Links last checked {checked}. {disclosure}",
     "name_title": "About the name",
-    "name_story": "Concepción is Spanish for \"conception\". It was also the 90-ton ship on which Juan Sebastián Elcano sailed as "
-    "master in 1519. In 1521 her short-handed crew stripped her and burned her off Bohol, moving what they could "
-    "use to the Trinidad and the Victoria. Elcano brought the Victoria home in 1522, completing the first trip "
-    "around the world.",
+    "name_story": "Concepción is Spanish for \"conception\". It was also the ship on which Juan Sebastián Elcano left Spain as "
+    "master in 1519. She crossed the Pacific but never made it home: in 1521 her short-handed crew salvaged what they "
+    "could use and burned her off Bohol. Elcano kept going, and in 1522 he brought the Victoria back to Spain, completing "
+    "the first circumnavigation of the globe.",
     "stages_full_title": "The six stages and their tools",
     "places_title": "Where each agent keeps things",
     "place_config": "{name}: MCP config in {file}",
@@ -196,9 +196,10 @@ ES = {
     "full_title": "la guía completa para agentes",
     "full_intro": "Generado a partir de {base}/catalog.json. Última revisión de los enlaces: {checked}. {disclosure}",
     "name_title": "Sobre el nombre",
-    "name_story": "Una concepción es el momento en que algo empieza. La Concepción fue también la nao de 90 toneles en la que Juan Sebastián Elcano zarpó como "
-    "maestre en 1519. En 1521, sin gente suficiente, su tripulación la desmontó y la quemó frente a Bohol, y pasó lo que aún servía "
-    "a la Trinidad y a la Victoria. Elcano trajo la Victoria de vuelta en 1522 y completó la primera vuelta al mundo.",
+    "name_story": "Una concepción es el momento en que algo empieza, y la Concepción fue la nao en la que Juan Sebastián Elcano zarpó de "
+    "España como maestre en 1519. La nao cruzó el Pacífico, pero nunca volvió a casa: en 1521, sin gente suficiente, su tripulación rescató "
+    "lo que aún servía y la quemó frente a Bohol. Elcano siguió adelante y en 1522 llegó a España al mando de la Victoria "
+    "y completó la primera vuelta al mundo.",
     "stages_full_title": "Las seis etapas y sus herramientas",
     "places_title": "Dónde guarda las cosas cada agente",
     "place_config": "{name}: configuración MCP en {file}",
