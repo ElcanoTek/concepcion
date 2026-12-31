@@ -2,7 +2,7 @@
 
 Turn an idea into a small business, with the AI you already use. At [concepcion.ai](https://concepcion.ai).
 
-Concepción is a hand-picked catalog of tools and starter kits for making a thing, selling it and getting paid. It works with Claude, ChatGPT, Grok, Gemini, Hermes and other AI agents. People browse it as a website. Agents read the same data as plain files. Everything comes in English at [/](https://concepcion.ai/) and in Spanish at [/es/](https://concepcion.ai/es/).
+Concepción is a hand-picked catalog of tools and starter kits for making a thing, selling it and getting paid. It works with Claude, ChatGPT, Gemini, Grok, Claude Code, Codex, Antigravity, Fleet, Hermes, Grok Build, OpenCode, OpenClaw and Crush. People browse it as a website. Agents read the same data as plain files. Everything comes in English at [/](https://concepcion.ai/) and in Spanish at [/es/](https://concepcion.ai/es/).
 
 The name is Spanish for "conception". It was also the ship Juan Sebastián Elcano sailed on as master in 1519, stripped and burned off Bohol two years later so the rest of the fleet could carry on.
 

@@ -37,7 +37,7 @@
   "openness": {
     "title": "Change your mind on Tuesday, and your shop stays open",
     "statement": "We do not want one giant platform, with its own private plugins, to rule the agent economy. So we favor open standards that travel. If you switch agents next month, your tools and your know-how should come along.",
-    "caveat": "Plenty of tools listed here are commercial, and not every agent supports every standard yet. Each card tells you whether a tool connects to the agent you picked.",
+    "caveat": "Plenty of tools listed here are commercial, and not every agent supports every standard yet. Each card lists the agents a tool connects to directly.",
     "standards": [
       {
         "name": "MCP",
@@ -270,7 +270,7 @@
       "connection": "direct",
       "difficulty": "beginner",
       "needs": "Any AI chat, or a terminal to install",
-      "blurb": "Turns your AI into a skeptical buyer with 10 seconds on a phone and a simplicity editor that strips unnecessary bloat before you spend a dollar.",
+      "blurb": "Turns your AI into an impatient, skeptical buyer—and a ruthless simplicity editor—to stress-test your idea and strip out bloat before you spend a dollar.",
       "keywords": [
         "teardown",
         "feedback",
@@ -341,7 +341,8 @@
         ],
         "auth": "none"
       },
-      "caution": "It drives a live browser. Keep it away from sessions that are logged in to your bank."
+      "caution": "It drives a live browser. Keep it away from sessions that are logged in to your bank.",
+      "starter": true
     },
     {
       "id": "printful",
@@ -807,7 +808,7 @@
         "forward",
         "private"
       ],
-      "url": "https://docs.agentmail.to/integrations/mcp",
+      "url": "https://agentmail.to",
       "harnesses": [
         "claude-app",
         "chatgpt",
@@ -827,7 +828,8 @@
         "auth": "oauth"
       },
       "caution": "Not for customers: use Google Workspace to email them. Mail can carry instructions aimed at your agent, so keep a person on the send button and store no passwords here.",
-      "note": "A young company, listed because keeping an agent out of your personal inbox is worth it. The free plan is enough. Do not pay for more until you hit a limit."
+      "note": "A young company, listed because keeping an agent out of your personal inbox is worth it. The free plan is enough. Do not pay for more until you hit a limit.",
+      "starter": true
     },
     {
       "id": "google-business-profile",
@@ -940,7 +942,8 @@
       ],
       "install": "npx skills add ElcanoTek/first-ad-skill",
       "caution": "You approve every dollar, daily cap, and ad before it goes live. Set a hard stop-loss before spending.",
-      "note": "Free MIT skill built by our sponsor ElcanoTek. Chat-app users can paste the raw SKILL.md directly into Claude, ChatGPT, Grok or Gemini."
+      "note": "Free MIT skill built by our sponsor ElcanoTek. Chat-app users can paste the raw SKILL.md directly into Claude, ChatGPT, Grok or Gemini.",
+      "starter": true
     }
   ],
   "fieldKits": [

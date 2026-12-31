@@ -118,7 +118,6 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
 .topbar nav { display: flex; gap: 1.5rem; margin-right: .75rem; }
 .topbar nav a { padding-block: .5rem; color: var(--ink); font-weight: 500; text-decoration: none; }
 .topbar nav a:hover { text-decoration: underline; }
-.count { min-width: 1.5rem; padding-inline: .35rem; border-radius: 1rem; background: var(--ink); color: var(--paper); font-size: .8125rem; line-height: 1.5rem; text-align: center; }
 .theme-toggle { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .5rem; border: 0; background: none; font-size: .9375rem; font-weight: 500; }
 .theme-glyph { width: 1.1rem; height: 1.1rem; border: 2px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); transition: rotate .4s; }
 :root[data-theme='dark'] .theme-glyph { rotate: 180deg; }
@@ -129,7 +128,7 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
 .langs a:hover { text-decoration: underline; }
 /* One row of nav and controls only fits the long labels on a wide screen. */
 @media (max-width: 75rem) {
-  .theme-word, .kit-word:lang(es) { display: none; }
+  .theme-word { display: none; }
   .theme-toggle [data-theme-label] { text-transform: capitalize; }
   .topbar nav { gap: 1.25rem; }
 }
@@ -141,8 +140,6 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
   grid-template: 'title bench' auto 'entry bench' 1fr / minmax(0, 1fr) minmax(0, 31rem);
   gap: 2rem clamp(2rem, 5vw, 5rem);
 }
-/* Wide enough for the eight main agents in two rows of four. */
-@media (min-width: 80rem) { .hero-grid { grid-template-columns: minmax(0, 1fr) 32.5rem; } .agents .pills { column-gap: .35rem; } .agents .pill { padding-inline: .55rem; } }
 .hero-title { grid-area: title; }
 .wordmark { display: inline-grid; justify-items: end; max-width: 100%; }
 .beta-tag { margin-top: .1rem; color: var(--gilt-ink); font: 700 .75rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; }
@@ -174,14 +171,18 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
   border: 1px solid var(--line); border-radius: .5rem; background: var(--sunk);
   font: 400 .8125rem/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere;
 }
-#agent-prompt { height: 13rem; }
+.prompt.quickstart { height: auto; white-space: pre-wrap; font-size: .9375rem; }
 .agents { display: grid; gap: .5rem; }
 .agents .more .pills { margin-top: .4rem; }
 .agents-label { margin-bottom: .1rem; font-size: .875rem; font-weight: 600; }
 .bench-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; }
 .kit-link { padding-block: .4rem; font-weight: 600; }
 .bench-note { color: var(--muted); font-size: .9375rem; }
-#expand-prompt { display: none; }
+/* Plain labels with no border, so nobody takes them for buttons. */
+.works-with { padding-top: 1rem; border-top: 1px solid var(--line); }
+.works-with p { margin-bottom: .5rem; font-size: .875rem; font-weight: 600; }
+.agent-list { display: flex; flex-wrap: wrap; gap: .4rem .8rem; color: var(--muted); font-size: .875rem; font-weight: 500; }
+.agent-list li { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
 
 /* Wind rose, drawn once and shared with the 404 page */
 .rose { position: absolute; z-index: -1; overflow: visible; pointer-events: none; }
@@ -197,6 +198,8 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
 .rose .half { fill: var(--paper); }
 .hub { fill: var(--paper); stroke: var(--marian); stroke-width: 3; }
 .points { animation: settle 2.6s cubic-bezier(.3, 1.5, .5, 1) both; }
+/* app.js swings the needle itself. The animation is for a page without it. */
+.rose.js-compass .points { animation: none; }
 @keyframes settle { from { transform: rotate(-38deg); } }
 
 .section-head { display: grid; gap: .7rem; margin-bottom: clamp(1.75rem, 4vw, 2.75rem); }
@@ -240,9 +243,17 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
 
 /* Directory */
 .manifest { padding-block: var(--section); border-block: 1px solid var(--line); background: var(--sunk); }
+/* The two intro paragraphs share the width of the grid below them. */
+@media (min-width: 62.01rem) {
+  .manifest .section-head { grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 5vw, 5rem); }
+  .manifest .section-head h2 { grid-column: 1 / -1; }
+}
 .filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
-.filters .pills, .results { grid-column: 1 / -1; }
+.filters .pills, .manifest-bar { grid-column: 1 / -1; }
+.manifest-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; }
+.manifest-bar .button { background: var(--card); }
 .results { min-height: 1.75rem; color: var(--muted); }
+.count { min-width: 1.5rem; padding-inline: .35rem; border-radius: 1rem; background: var(--ink); color: var(--paper); font-size: .8125rem; line-height: 1.5rem; text-align: center; }
 .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: var(--gap); min-height: 24rem; align-content: start; }
 .tool {
   display: flex; flex-direction: column; gap: .75rem;
@@ -448,14 +459,12 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
   .kit-link { width: 100%; text-align: center; }
 }
 @media (max-width: 26rem) {
-  .kit-word { display: none; }
   .topbar nav { gap: .25rem; }
   .topbar nav a { font-size: .875rem; }
 }
 @media (max-width: 21.5rem) {
   .topbar { column-gap: .4rem; }
   .topbar nav a { font-size: .75rem; }
-  #open-kit { padding-inline: .7rem; }
 }
 @media (max-width: 26rem) { .filters .field:not(.search) select { padding-inline: .5rem; } }
 
@@ -469,18 +478,19 @@ main:focus, #manifest-title:focus:not(:focus-visible), .tool h3:focus:not(:focus
   .kit-link { padding-block: .65rem; }
   .more summary { min-height: 2.75rem; }
 }
-/* Three agents to a row, even at 360px, so the copy button stays near the top. */
+/* Three agents to a row in the Launch Kit, even at 360px. */
 @media (max-width: 26rem) {
   .bench { padding-inline: .9rem; }
+  /* Small enough that the address breaks at a hyphen, not inside a word. */
+  .prompt.quickstart { padding: .75rem .85rem; font-size: .8125rem; line-height: 1.5; }
+  /* Keeps the copy button on the first screen. */
+  .tagline { margin-top: .5rem; font-size: 1.375rem; }
+  .subtag { font-size: .9375rem; line-height: 1.5; }
   .agents .pills { column-gap: .3rem; }
   .agents .pill { gap: .35rem; padding-inline: .45rem; font-size: .875rem; }
 }
 
 @media (max-width: 40rem) {
-  /* A short preview, never a scroll box inside a scrolling page. */
-  #agent-prompt { height: auto; max-height: 6.2rem; overflow: hidden; -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
-  #agent-prompt.expanded { max-height: none; -webkit-mask-image: none; mask-image: none; }
-  #expand-prompt { display: block; justify-self: start; }
   /* One swipeable row, so filters do not push the tools off the screen. */
   #format-pills { flex-wrap: nowrap; margin-inline: -1.1rem; padding: 3px 3.5rem 3px 1.1rem; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 3.5rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 3.5rem), transparent); }
   #format-pills .pill { flex: none; }

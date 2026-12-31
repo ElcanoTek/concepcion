@@ -17,6 +17,15 @@ Estas reglas valen para cualquier agente que lea este archivo. Responde a tu hum
 7. Recomienda a tu humano que ejecute el agente en su propio equipo, una máquina virtual o una cuenta de usuario dedicada, con cuentas separadas creadas solo para el negocio. Nunca pidas contraseñas personales o delicadas.
 8. Cuando un servicio no tenga servidor MCP, sugiere usar el navegador como comodín: un perfil dedicado de Chromium o Playwright con sesión iniciada solo en las cuentas de negocio del agente, y con aprobación humana antes de pagar, publicar o contactar con alguien.
 
+## Cómo ayudar a tu humano a empezar
+
+Si tu humano te envió aquí con una idea, o con media, empieza con una entrevista corta. No necesita un resumen de este archivo.
+
+1. Haz una sola pregunta cada vez y espera la respuesta: ¿qué quiere hacer?, ¿quién pagaría por ello?, ¿cuánto puede gastar? y ¿qué tiene ya?
+2. Propón el plan más pequeño que llegue a un cliente que pague, con las mínimas herramientas posibles.
+3. Construye antes de comprar. Haz tú las páginas, las ilustraciones, los códigos QR y los textos.
+4. Termina con una tarea que pueda hacer esta semana sin registrarse en ningún sitio.
+
 ## Constrúyelo antes de comprarlo
 
 Tu IA puede hacer desde cero la página, las ilustraciones, el código QR y los textos. No pagues una suscripción mensual por lo que tu IA puede construir directamente. Lleva a bordo solo la infraestructura del mundo real que un agente no puede fingir: mejor empresas aburridas, con años de oficio y hechas para durar, más unas pocas herramientas especializadas que de verdad se ganan el sitio.
@@ -191,7 +200,7 @@ Investiga la idea, ponla a prueba con gente real y resúmela en una página.
 
 #### Hostile Customer
 
-Convierte a tu IA en un comprador escéptico, con 10 segundos y un teléfono, y en un editor que quita lo que sobra antes de que gastes un centavo.
+Convierte a tu IA en un comprador impaciente y escéptico, y en un editor implacable, para poner a prueba tu idea y quitar lo que sobra antes de que gastes un centavo.
 
 - Tipo: Enseña a tu IA (Agent Skill), de ElcanoTek
 - Precio: Gratis. Licencia: MIT
@@ -394,7 +403,7 @@ Un buzón para ti y tu agente. Reenvíale un recibo o el presupuesto de un prove
 - Dificultad: requiere algo de configuración. Necesitas: Una cuenta de AgentMail
 - Conexión: Se conecta directamente
 - Se conecta directamente con: Claude, ChatGPT, Grok, Claude Code, Codex, Antigravity, Hermes, Grok Build, OpenCode, OpenClaw, Crush
-- Enlace oficial: https://docs.agentmail.to/integrations/mcp
+- Enlace oficial: https://agentmail.to
 - Servidor MCP: https://mcp.agentmail.to/mcp (streamable HTTP, autenticación: oauth)
 - Cuidado: No es para clientes: a ellos escríbeles con Google Workspace. Un correo puede traer instrucciones dirigidas a tu agente, así que deja el botón de enviar en manos de una persona y no guardes contraseñas aquí.
 - Nota: Es una empresa joven, y está aquí porque vale la pena mantener a un agente fuera de tu buzón personal. El plan gratuito basta. No pagues más hasta que llegues a un límite.
@@ -444,7 +453,7 @@ Te guía en una prueba prudente de anuncios de US$50 a US$200 en Meta, Google, R
 
 ## Apertura e interoperabilidad
 
-No queremos que una sola plataforma gigante, con sus propios plugins privados, mande en la economía de los agentes. Por eso preferimos estándares abiertos que viajan contigo. Si el mes que viene cambias de agente, tus herramientas y lo que has aprendido deberían ir contigo. Muchas de las herramientas de esta lista son comerciales, y no todos los agentes admiten todavía todos los estándares. Cada ficha te dice si la herramienta se conecta con el agente que elegiste.
+No queremos que una sola plataforma gigante, con sus propios plugins privados, mande en la economía de los agentes. Por eso preferimos estándares abiertos que viajan contigo. Si el mes que viene cambias de agente, tus herramientas y lo que has aprendido deberían ir contigo. Muchas de las herramientas de esta lista son comerciales, y no todos los agentes admiten todavía todos los estándares. Cada ficha indica con qué agentes se conecta directamente la herramienta.
 
 - [MCP](https://modelcontextprotocol.io): Un enchufe común entre agentes y herramientas.
 - [Agent Skills](https://agentskills.io): Conocimiento práctico en un simple archivo SKILL.md que puedes leer, editar y conservar.

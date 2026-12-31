@@ -85,7 +85,7 @@ Every tool has a connection state:
 
 ## Openness & Interoperability
 
-We do not want one giant platform, with its own private plugins, to rule the agent economy. So we favor open standards that travel. If you switch agents next month, your tools and your know-how should come along. Plenty of tools listed here are commercial, and not every agent supports every standard yet. Each card tells you whether a tool connects to the agent you picked.
+We do not want one giant platform, with its own private plugins, to rule the agent economy. So we favor open standards that travel. If you switch agents next month, your tools and your know-how should come along. Plenty of tools listed here are commercial, and not every agent supports every standard yet. Each card lists the agents a tool connects to directly.
 
 - [MCP](https://modelcontextprotocol.io): One common plug between agents and tools.
 - [Agent Skills](https://agentskills.io): Know-how in a plain SKILL.md file you can read, edit and keep.

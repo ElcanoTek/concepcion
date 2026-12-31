@@ -49,6 +49,55 @@ describe('page references', () => {
   });
 });
 
+describe('page layout', () => {
+  const { harnesses } = JSON.parse(read('src/data/catalog.json'));
+  for (const page of ['index.html', 'es/index.html']) {
+    const html = read(page);
+    const part = (pattern) => html.match(pattern)[0];
+
+    it(`${page} keeps the Launch Kit button with the tools, not in the header`, () => {
+      assert.doesNotMatch(part(/<header[\s\S]*?<\/header>/), /open-kit|data-kit-count/);
+      assert.match(part(/<section class="manifest"[\s\S]*?<\/section>/), /<div class="manifest-bar">[\s\S]*id="result-count"[\s\S]*id="open-kit"[\s\S]*data-kit-count[\s\S]*<ul class="tools"/);
+    });
+
+    it(`${page} has nothing to press in the hero but Copy`, () => {
+      const bench = part(/<section class="bench"[\s\S]*?<\/section>/);
+      assert.deepEqual([...bench.matchAll(/<(?:button|details|select)\b[^>]*id="([^"]+)"/g)].map((m) => m[1]), ['copy-prompt']);
+      assert.ok(!bench.match(/<pre[^>]*>([\s\S]*?)<\/pre>/)[1].includes('\n'), 'one line');
+    });
+
+    it(`${page} names every agent under the tagline`, () => {
+      const line = part(/<p class="subtag">[\s\S]*?<\/p>/);
+      const listed = line.match(/(?:Works with|Funciona con) (.+)\.<\/p>/)[1].split(/, | and | y /);
+      assert.deepEqual(listed, harnesses.map((h) => h.name));
+      const description = html.match(/<meta name="description" content="([^"]+)"/)[1];
+      assert.ok(description.includes('Fleet') && description.length <= 160, String(description.length));
+    });
+  }
+
+  it('swings the compass without inline styles, and leaves it still for reduced motion', () => {
+    const body = read('src/app.js').match(/function setUpCompass\(\) \{[\s\S]*?\n\}\n/)[0];
+    assert.match(body, /prefers-reduced-motion: reduce\)'\)\.matches\) return;/);
+    assert.match(body, /setAttribute\('transform', `rotate\(/);
+    assert.match(body, /needle\.settled \? 0 : requestAnimationFrame/);
+    assert.match(body, /passive: true/);
+    assert.doesNotMatch(body, /\.style\b|'style'/);
+    assert.match(read('src/styles.css'), /\.rose\.js-compass \.points \{ animation: none; \}/);
+  });
+
+  it('starts every Field Kit collapsed', () => {
+    assert.match(read('src/app.js'), /el\('details', \{ class: 'more' \},\s+el\('summary', \{\}, t\.seeInside/);
+  });
+
+  it('sets tool card connections from the directory filter alone', () => {
+    const app = read('src/app.js');
+    const body = (name) => app.match(new RegExp(`  function ${name}\\(\\) \\{[\\s\\S]*?\\n  \\}\\n`))[0];
+    assert.match(body('applyFilters'), /filters\.harness === 'all' \? ANY : filters\.harness[\s\S]*describeConnection/);
+    assert.doesNotMatch(body('applyFilters'), /kit\.harness/);
+    assert.doesNotMatch(body('renderKit'), /connection/i);
+  });
+});
+
 describe('sitemap', () => {
   it('lists both pages and every agent file', () => {
     for (const path of ['', 'es/', ...AGENT_FILES]) assert.ok(read('sitemap.xml').includes(`<loc>https://concepcion.ai/${path}</loc>`), path);
